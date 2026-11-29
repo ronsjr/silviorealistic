@@ -1,25 +1,35 @@
 ---
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import logo from '../assets/marca/logo.png';
 import { site } from '../data/site';
-import { url } from '../lib/url';
 import { fotosDaCategoria } from '../lib/portfolio';
+import { idiomaDe, urlInicio, type Alternativas } from '../i18n/idiomas';
+import { textosDe } from '../i18n/textos';
+import { categoriasOrdenadas, textosDaCategoria, urlDaCategoria } from '../i18n/conteudo';
 import BotaoWhatsapp from './BotaoWhatsapp.astro';
 import Icone from './Icone.astro';
+import SeletorIdioma from './SeletorIdioma.astro';
 
-const categorias = (await getCollection('categorias'))
-  .sort((a, b) => a.data.ordem - b.data.ordem)
-  .map((categoria) => ({
-    id: categoria.id,
-    titulo: categoria.data.titulo,
-    total: fotosDaCategoria(categoria.id).length,
-  }));
+interface Props {
+  /** A mesma página nos outros idiomas (seletor de idioma). */
+  alternativas: Alternativas;
+}
+
+const { alternativas } = Astro.props;
+const idioma = idiomaDe(Astro.url);
+const t = textosDe(idioma);
+const inicio = urlInicio(idioma);
+
+const categorias = (await categoriasOrdenadas()).map((categoria) => ({
+  url: urlDaCategoria(categoria, idioma),
+  titulo: textosDaCategoria(categoria, idioma).titulo,
+  total: fotosDaCategoria(categoria.id).length,
+}));
 ---
 
 <header class="cabecalho">
   <div class="contem barra">
-    <a class="marca" href={url()} aria-label={`${site.nome}, página inicial`}>
+    <a class="marca" href={inicio} aria-label={t.geral.paginaInicial(site.nome)}>
       <Image
         class="marca-logo"
         src={logo}
@@ -32,34 +42,37 @@ const categorias = (await getCollection('categorias'))
       <span class="marca-texto">{site.nome}</span>
     </a>
 
-    <button
-      class="botao-menu"
-      type="button"
-      aria-haspopup="dialog"
-      aria-controls="menu"
-      aria-expanded="false"
-    >
-      <span class="botao-menu-rotulo">Menu</span>
-      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
-        <path
-          d="M3 7h18M3 12h18M3 17h18"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"></path>
-      </svg>
-    </button>
+    <div class="barra-acoes">
+      <SeletorIdioma alternativas={alternativas} />
+      <button
+        class="botao-menu"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="menu"
+        aria-expanded="false"
+      >
+        <span class="botao-menu-rotulo">{t.menu.botao}</span>
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+          <path
+            d="M3 7h18M3 12h18M3 17h18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<dialog id="menu" class="menu" aria-label="Menu principal">
+<dialog id="menu" class="menu" aria-label={t.menu.rotulo}>
   <div class="menu-conteudo">
     <div class="menu-topo">
-      <a class="menu-marca" href={url()}>
+      <a class="menu-marca" href={inicio}>
         <Image src={logo} width={44} height={44} densities={[2, 3]} alt="" />
         <span>{site.nome}</span>
       </a>
-      <button class="menu-fechar" type="button" aria-label="Fechar menu">
+      <button class="menu-fechar" type="button" aria-label={t.menu.fechar}>
         <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
           <path
             d="M5 5l14 14M19 5L5 19"
@@ -71,17 +84,17 @@ const categorias = (await getCollection('categorias'))
       </button>
     </div>
 
-    <nav aria-label="Principal">
+    <nav aria-label={t.menu.navegacao}>
       {/* Sem o título visível "Trabalhos" (pedido do mantenedor); o rótulo fica
           só para leitores de tela. */}
-      <ul class="menu-categorias" aria-label="Trabalhos">
+      <ul class="menu-categorias" aria-label={t.menu.trabalhos}>
         {
           categorias.map((categoria) => (
             <li>
-              <a href={url(`trabalhos/${categoria.id}/`)}>
+              <a href={categoria.url}>
                 <span class="nome">{categoria.titulo}</span>
                 {/* Sem contador de fotos (impreciso: há muito mais trabalhos que os do site). */}
-                {categoria.total === 0 && <span class="total">em breve</span>}
+                {categoria.total === 0 && <span class="total">{t.menu.emBreve}</span>}
               </a>
             </li>
           ))
@@ -89,14 +102,14 @@ const categorias = (await getCollection('categorias'))
       </ul>
 
       <ul class="menu-links">
-        <li><a href={url('#sobre')}>Sobre</a></li>
-        <li><a href={url('#cursos')}>Cursos</a></li>
+        <li><a href={urlInicio(idioma, t.ancoras.sobre)}>{t.menu.sobre}</a></li>
+        <li><a href={urlInicio(idioma, t.ancoras.cursos)}>{t.menu.cursos}</a></li>
         <!-- Sem item "Orçamento": o botão "Pedir orçamento" logo abaixo já cumpre o papel. -->
       </ul>
     </nav>
 
     <div class="menu-rodape">
-      <BotaoWhatsapp rotulo="Pedir orçamento" />
+      <BotaoWhatsapp rotulo={t.whatsapp.orcamento} />
       <a
         class="botao botao--vazado"
         href={site.instagram.url}
@@ -160,10 +173,12 @@ const categorias = (await getCollection('categorias'))
     backdrop-filter: blur(10px);
   }
 
+  /* gap: respiro mínimo entre o nome e o seletor de idioma em telas estreitas. */
   .barra {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem;
     height: 100%;
   }
 
@@ -173,6 +188,20 @@ const categorias = (await getCollection('categorias'))
     gap: 0.75rem;
     min-height: 2.75rem;
     text-decoration: none;
+  }
+
+  /* Seletor de idioma e botão do menu, à direita. No celular, mais juntos
+     (os dois já têm respiro interno). */
+  .barra-acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .barra-acoes {
+      gap: 0.75rem;
+    }
   }
 
   .marca-logo {

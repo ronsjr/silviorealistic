@@ -1,0 +1,40 @@
+---
+// Página de erro 404, nos três idiomas. O GitHub Pages só serve um 404.html
+// (o da raiz, em português); ele leva os endereços /en/... e /es/... para
+// /en/404/ e /es/404/ (ver src/pages/404.astro).
+import Base from '../../layouts/Base.astro';
+import { idiomaDe, urlInicio } from '../../i18n/idiomas';
+import { textosDe } from '../../i18n/textos';
+
+const idioma = idiomaDe(Astro.url);
+const t = textosDe(idioma);
+---
+
+<Base titulo={t.erro.titulo} erro>
+  <slot name="head" slot="head" />
+  <section class="contem erro">
+    <h1>{t.erro.titulo}</h1>
+    <p>{t.erro.texto}</p>
+    <a class="botao" href={urlInicio(idioma)}>{t.erro.voltar}</a>
+  </section>
+</Base>
+
+<style>
+  .erro {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    padding-top: calc(var(--topo) + 3rem);
+    padding-bottom: 6rem;
+    min-height: 70svh;
+    align-content: center;
+  }
+
+  h1 {
+    font-size: var(--t-2xl);
+  }
+
+  p {
+    color: var(--nevoa);
+  }
+</style>

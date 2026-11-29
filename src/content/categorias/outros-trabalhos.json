@@ -32,5 +32,65 @@
       "titulo": "O Menino, a Toupeira, a Raposa e o Cavalo",
       "resumo": "Personagens do livro de Charlie Mackesy."
     }
+  },
+  "traducoes": {
+    "en": {
+      "slug": "other-work",
+      "titulo": "Other work",
+      "descricao": "Anime, restorations and work in other styles.",
+      "descricoes": {
+        "provisorio-01.jpg": "Naruto, done at a convention",
+        "provisorio-02.jpg": "Restorations in progress",
+        "provisorio-03.jpg": "\"Si vis pacem\" in graffiti style",
+        "provisorio-04.jpg": "The Boy, the Mole, the Fox and the Horse"
+      },
+      "info": {
+        "provisorio-01.jpg": {
+          "titulo": "Naruto",
+          "resumo": "Done at an anime event: 38 hours of work."
+        },
+        "provisorio-02.jpg": {
+          "titulo": "Restorations",
+          "resumo": "Tattoo restoration, in progress."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Si vis pacem, para bellum",
+          "resumo": "\"If you want peace, prepare for war.\""
+        },
+        "provisorio-04.jpg": {
+          "titulo": "The Boy, the Mole, the Fox and the Horse",
+          "resumo": "Characters from Charlie Mackesy's book."
+        }
+      }
+    },
+    "es": {
+      "slug": "otros-trabajos",
+      "titulo": "Otros trabajos",
+      "descricao": "Anime, restauraciones y trabajos en otros estilos.",
+      "descricoes": {
+        "provisorio-01.jpg": "Naruto, hecho en una convención",
+        "provisorio-02.jpg": "Restauraciones en proceso",
+        "provisorio-03.jpg": "\"Si vis pacem\" en estilo grafiti",
+        "provisorio-04.jpg": "El niño, el topo, el zorro y el caballo"
+      },
+      "info": {
+        "provisorio-01.jpg": {
+          "titulo": "Naruto",
+          "resumo": "Hecho en un evento de anime: 38 horas de trabajo."
+        },
+        "provisorio-02.jpg": {
+          "titulo": "Restauraciones",
+          "resumo": "Restauración de tatuaje, en proceso."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Si vis pacem, para bellum",
+          "resumo": "\"Si quieres la paz, prepárate para la guerra.\""
+        },
+        "provisorio-04.jpg": {
+          "titulo": "El niño, el topo, el zorro y el caballo",
+          "resumo": "Personajes del libro de Charlie Mackesy."
+        }
+      }
+    }
   }
 }

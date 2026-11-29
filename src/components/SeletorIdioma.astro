@@ -1,0 +1,190 @@
+---
+// Seletor de idioma do cabeçalho, ao lado do menu: leva à mesma página nos
+// outros idiomas (na home, à home; numa categoria, à mesma categoria).
+// - Celular (abaixo de 48rem): botão com a sigla do idioma atual, que abre uma
+//   lista com as três siglas (<details> nativo; fecha ao tocar fora ou com Esc).
+// - A partir de 48rem: as três siglas lado a lado.
+// Cada sigla tem o nome do idioma como rótulo acessível (no próprio idioma,
+// atributo lang); o idioma atual fica em ouro, marcado com aria-current.
+import { configIdioma, idiomaDe, idiomas, type Alternativas } from '../i18n/idiomas';
+import { textosDe } from '../i18n/textos';
+
+interface Props {
+  alternativas: Alternativas;
+}
+
+const { alternativas } = Astro.props;
+const atual = idiomaDe(Astro.url);
+const t = textosDe(atual);
+const opcoes = idiomas.map((idioma) => ({
+  ...configIdioma[idioma],
+  href: alternativas[idioma],
+  atual: idioma === atual,
+}));
+---
+
+<nav class="idiomas" aria-label={t.geral.idioma}>
+  <details class="suspenso">
+    <summary aria-label={`${t.geral.idioma}: ${configIdioma[atual].nome}`}>
+      <span aria-hidden="true">{configIdioma[atual].sigla}</span>
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </summary>
+    <ul class="lista-suspensa">
+      {
+        opcoes.map((opcao) => (
+          <li>
+            <a
+              href={opcao.href}
+              hreflang={opcao.html}
+              lang={opcao.html}
+              aria-current={opcao.atual ? 'page' : undefined}
+              aria-label={opcao.nome}
+            >
+              {opcao.sigla}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </details>
+
+  <ul class="lista-linha">
+    {
+      opcoes.map((opcao) => (
+        <li>
+          <a
+            href={opcao.href}
+            hreflang={opcao.html}
+            lang={opcao.html}
+            aria-current={opcao.atual ? 'page' : undefined}
+            aria-label={opcao.nome}
+          >
+            {opcao.sigla}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  // Lista suspensa do celular: fecha ao tocar fora dela ou com Esc (aí o foco
+  // volta para o botão).
+  const suspenso = document.querySelector<HTMLDetailsElement>('.idiomas .suspenso');
+  if (suspenso) {
+    document.addEventListener('click', (evento) => {
+      if (suspenso.open && !suspenso.contains(evento.target as Node)) suspenso.open = false;
+    });
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key !== 'Escape' || !suspenso.open) return;
+      suspenso.open = false;
+      suspenso.querySelector('summary')?.focus();
+    });
+  }
+</script>
+
+<style>
+  .idiomas a,
+  .idiomas summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+
+  .idiomas a {
+    color: var(--nevoa);
+  }
+
+  .idiomas a:hover {
+    color: var(--osso);
+  }
+
+  .idiomas a[aria-current='page'] {
+    color: var(--ouro);
+  }
+
+  /* ---------- Celular: lista suspensa ---------- */
+  .suspenso {
+    position: relative;
+  }
+
+  /* Mesmo estilo do botão "Menu" ao lado (Osso, ouro no hover). */
+  .suspenso summary {
+    gap: 0.3rem;
+    padding: 0 0.25rem;
+    border-radius: var(--raio);
+    color: var(--osso);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .suspenso summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .suspenso summary:hover,
+  .suspenso[open] summary {
+    color: var(--ouro);
+  }
+
+  .suspenso svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+  }
+
+  .suspenso[open] svg {
+    transform: rotate(180deg);
+  }
+
+  .lista-suspensa {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    display: grid;
+    min-width: 4.5rem;
+    padding-block: 0.25rem;
+    border: 1px solid var(--grafite);
+    border-radius: var(--raio);
+    background: var(--carvao);
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.45);
+  }
+
+  .lista-suspensa a {
+    width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .suspenso svg {
+      transition: none;
+    }
+  }
+
+  /* ---------- A partir de 48rem: as três siglas lado a lado ---------- */
+  .lista-linha {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .suspenso {
+      display: none;
+    }
+
+    .lista-linha {
+      display: flex;
+      align-items: center;
+    }
+  }
+</style>

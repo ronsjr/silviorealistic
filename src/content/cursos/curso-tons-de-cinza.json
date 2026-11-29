@@ -4,5 +4,19 @@
   "descricao": "Treinamento completo de realismo em preto e cinza: sombreamento, texturas e detalhes precisos, com informações para quem está começando e para quem já tatua. Legendado em inglês, espanhol e português, com certificado personalizado e bônus de um curso de tatuagem colorida.",
   "link": "https://go.hotmart.com/K84144028M?dp=1",
   "capa": "../../assets/cursos/capa-curso-tons-de-cinza.jpg",
-  "ordem": 1
+  "ordem": 1,
+  "traducoes": {
+    "en": {
+      "tipo": "Online course",
+      "titulo": "Online tattoo course: Shades of grey",
+      "descricao": "Complete training in black and grey realism: shading, textures and precise details, for those who are just starting out and for those who already tattoo. Subtitled in English, Spanish and Portuguese, with a personalized certificate and a bonus color tattoo course.",
+      "aviso": "Sales page in Portuguese."
+    },
+    "es": {
+      "tipo": "Curso en línea",
+      "titulo": "Curso de tatuaje en línea: Tonos de gris",
+      "descricao": "Formación completa en realismo en negro y gris: sombreado, texturas y detalles precisos, para quien está empezando y para quien ya tatúa. Subtitulado en inglés, español y portugués, con certificado personalizado y un curso de tatuaje a color de regalo.",
+      "aviso": "Página de venta en portugués."
+    }
+  }
 }

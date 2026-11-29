@@ -1,0 +1,12 @@
+---
+// Páginas das categorias (espanhol). O conteúdo fica em
+// src/components/paginas/Categoria.astro; o slug traduzido vem do JSON da categoria.
+import Categoria from '../../../components/paginas/Categoria.astro';
+import { caminhosDasCategorias } from '../../../i18n/conteudo';
+
+export function getStaticPaths() {
+  return caminhosDasCategorias('es');
+}
+---
+
+<Categoria {...Astro.props} />

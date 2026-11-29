@@ -192,5 +192,327 @@
       "titulo": "Kobe Bryant",
       "resumo": "Na foto, cicatrizado há 2 anos."
     }
+  },
+  "traducoes": {
+    "en": {
+      "slug": "color-realism",
+      "titulo": "Color realism",
+      "descricao": "Portraits, characters and animals in vivid color, with volume, light and texture.",
+      "descricoes": {
+        "provisorio-10.jpg": "Hand and female face",
+        "provisorio-11.jpg": "Portrait of a girl as Harley Quinn",
+        "provisorio-12.jpg": "Woman with glasses underwater",
+        "provisorio-13.jpg": "Catrina (Mexican skull)",
+        "provisorio-14.jpg": "Female portrait with a crucifix",
+        "provisorio-15.jpg": "Portrait of the rapper Orochi",
+        "provisorio-16.jpg": "Portrait of an elderly woman on the chest",
+        "provisorio-17.jpg": "Tiger on the leg",
+        "provisorio-18.jpg": "Zombie woman with glowing eyes",
+        "provisorio-19.jpg": "Female portrait with an orange background",
+        "provisorio-20.jpg": "Indigenous man with pizza",
+        "provisorio-21.jpg": "Bear on the calf",
+        "provisorio-22.jpg": "Portrait of a boy",
+        "provisorio-23.jpg": "Cheshire Cat (Alice)",
+        "provisorio-24.jpg": "Swallows and a grenade (couple)",
+        "provisorio-25.jpg": "Darth Maul",
+        "provisorio-26.jpg": "Neymar",
+        "provisorio-27.jpg": "Tiger on the shoulder",
+        "provisorio-28.jpg": "Portrait of a girl with glasses",
+        "provisorio-29.jpg": "Colorful creature on the leg (project)",
+        "provisorio-30.jpg": "Ape (Planet of the Apes)",
+        "provisorio-31.jpg": "Color leg piece done at a convention",
+        "provisorio-32.jpg": "Kobe and a child, healed for 2 years",
+        "provisorio-01.jpg": "Joker (Heath Ledger) on the leg",
+        "provisorio-02.jpg": "The Mask",
+        "provisorio-03.jpg": "Kizaru (One Piece)",
+        "provisorio-04.jpg": "Van Gogh, The Starry Night on the shoulder",
+        "provisorio-05.jpg": "Woman wrapped in plastic",
+        "provisorio-06.jpg": "Wanda (Scarlet Witch)",
+        "provisorio-07.jpg": "Leonardo da Vinci",
+        "provisorio-08.jpg": "Woman with a necklace underwater",
+        "provisorio-09.jpg": "Manon Blackbeak (Throne of Glass)"
+      },
+      "info": {
+        "provisorio-10.jpg": {
+          "titulo": "Face and hand",
+          "resumo": "27 hours of work."
+        },
+        "provisorio-11.jpg": {
+          "titulo": "Harley Quinn",
+          "resumo": "Portrait from a photograph, with features of the character."
+        },
+        "provisorio-12.jpg": {
+          "titulo": "Woman with glasses underwater"
+        },
+        "provisorio-13.jpg": {
+          "titulo": "Catrina",
+          "resumo": "Done in 3 sessions, based on AI-generated artwork."
+        },
+        "provisorio-14.jpg": {
+          "titulo": "Portrait with a crucifix",
+          "resumo": "Done at a convention: 3 days, 24 hours of work, based on an AI-generated image."
+        },
+        "provisorio-15.jpg": {
+          "titulo": "Orochi",
+          "resumo": "Portrait of the rapper."
+        },
+        "provisorio-16.jpg": {
+          "titulo": "Portrait from a photograph",
+          "resumo": "A 10-hour session."
+        },
+        "provisorio-17.jpg": {
+          "titulo": "Tiger"
+        },
+        "provisorio-18.jpg": {
+          "titulo": "Zombie woman"
+        },
+        "provisorio-19.jpg": {
+          "titulo": "Portrait with an orange background"
+        },
+        "provisorio-20.jpg": {
+          "titulo": "Indigenous man",
+          "resumo": "Done in 3 sessions. 90% healed in the photo."
+        },
+        "provisorio-21.jpg": {
+          "titulo": "Bear"
+        },
+        "provisorio-22.jpg": {
+          "titulo": "Portrait of a boy",
+          "resumo": "Portrait from a photograph."
+        },
+        "provisorio-23.jpg": {
+          "titulo": "Cheshire Cat",
+          "resumo": "The cat from \"Alice in Wonderland\", in 2 sessions."
+        },
+        "provisorio-24.jpg": {
+          "titulo": "Ubi amor, ibi dolor",
+          "resumo": "Artwork created for a couple: \"where there is love, there is pain\"."
+        },
+        "provisorio-25.jpg": {
+          "titulo": "Darth Maul",
+          "resumo": "Star Wars character."
+        },
+        "provisorio-26.jpg": {
+          "titulo": "Neymar"
+        },
+        "provisorio-27.jpg": {
+          "titulo": "Tiger"
+        },
+        "provisorio-28.jpg": {
+          "titulo": "Portrait",
+          "resumo": "Done in 2 sessions. In the photo, the face is healed and the rest is freshly done."
+        },
+        "provisorio-29.jpg": {
+          "titulo": "Colorful creature"
+        },
+        "provisorio-30.jpg": {
+          "titulo": "Ape"
+        },
+        "provisorio-31.jpg": {
+          "titulo": "Color leg piece",
+          "resumo": "Done over 3 consecutive days at a convention. Healed in the photo."
+        },
+        "provisorio-32.jpg": {
+          "titulo": "Kobe Bryant",
+          "resumo": "Healed for 2 years in the photo."
+        },
+        "provisorio-01.jpg": {
+          "titulo": "Joker",
+          "resumo": "Color realism in 4 sessions."
+        },
+        "provisorio-02.jpg": {
+          "titulo": "The Mask",
+          "resumo": "Done at a convention in São Paulo: 2 days, 19 hours of work."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Kizaru — Borsalino",
+          "resumo": "One Piece character, from a scene in the Egghead arc."
+        },
+        "provisorio-04.jpg": {
+          "titulo": "Van Gogh — The Starry Night",
+          "resumo": "A reinterpretation of Van Gogh's painting, in 16 hours of work."
+        },
+        "provisorio-05.jpg": {
+          "titulo": "Woman wrapped in plastic",
+          "resumo": "AI-generated artwork, tattooed in color realism."
+        },
+        "provisorio-06.jpg": {
+          "titulo": "Wanda",
+          "resumo": "Marvel's Scarlet Witch."
+        },
+        "provisorio-07.jpg": {
+          "titulo": "Leonardo da Vinci",
+          "resumo": "Portrait of the Renaissance artist and inventor."
+        },
+        "provisorio-08.jpg": {
+          "titulo": "Woman underwater",
+          "resumo": "32 hours of dedication."
+        },
+        "provisorio-09.jpg": {
+          "titulo": "Manon Blackbeak",
+          "resumo": "Character from the book \"Throne of Glass\"."
+        }
+      }
+    },
+    "es": {
+      "slug": "realismo-a-color",
+      "titulo": "Realismo a color",
+      "descricao": "Retratos, personajes y animales en colores vivos, con volumen, luz y textura.",
+      "descricoes": {
+        "provisorio-10.jpg": "Mano y rostro femenino",
+        "provisorio-11.jpg": "Retrato de una niña como Harley Quinn",
+        "provisorio-12.jpg": "Mujer con lentes bajo el agua",
+        "provisorio-13.jpg": "Catrina (calavera mexicana)",
+        "provisorio-14.jpg": "Retrato femenino con crucifijo",
+        "provisorio-15.jpg": "Retrato del rapero Orochi",
+        "provisorio-16.jpg": "Retrato de una señora en el pecho",
+        "provisorio-17.jpg": "Tigre en la pierna",
+        "provisorio-18.jpg": "Mujer zombi de ojos ardientes",
+        "provisorio-19.jpg": "Retrato femenino con fondo naranja",
+        "provisorio-20.jpg": "Indígena con pizza",
+        "provisorio-21.jpg": "Oso en la pantorrilla",
+        "provisorio-22.jpg": "Retrato de un niño",
+        "provisorio-23.jpg": "Gato de Cheshire (Alicia)",
+        "provisorio-24.jpg": "Golondrinas y granada (pareja)",
+        "provisorio-25.jpg": "Darth Maul",
+        "provisorio-26.jpg": "Neymar",
+        "provisorio-27.jpg": "Tigre en el hombro",
+        "provisorio-28.jpg": "Retrato de una niña con lentes",
+        "provisorio-29.jpg": "Criatura colorida en la pierna (proyecto)",
+        "provisorio-30.jpg": "Simio (El planeta de los simios)",
+        "provisorio-31.jpg": "Pierna a color hecha en una convención",
+        "provisorio-32.jpg": "Kobe y un niño, cicatrizado hace 2 años",
+        "provisorio-01.jpg": "Joker (Heath Ledger) en la pierna",
+        "provisorio-02.jpg": "La máscara",
+        "provisorio-03.jpg": "Kizaru (One Piece)",
+        "provisorio-04.jpg": "Van Gogh, La noche estrellada en el hombro",
+        "provisorio-05.jpg": "Mujer envuelta en plástico",
+        "provisorio-06.jpg": "Wanda (Bruja Escarlata)",
+        "provisorio-07.jpg": "Leonardo da Vinci",
+        "provisorio-08.jpg": "Mujer con collar bajo el agua",
+        "provisorio-09.jpg": "Manon Picos Negros (Trono de cristal)"
+      },
+      "info": {
+        "provisorio-10.jpg": {
+          "titulo": "Rostro y mano",
+          "resumo": "27 horas de trabajo."
+        },
+        "provisorio-11.jpg": {
+          "titulo": "Harley Quinn",
+          "resumo": "Retrato a partir de una fotografía, con rasgos del personaje."
+        },
+        "provisorio-12.jpg": {
+          "titulo": "Mujer con lentes bajo el agua"
+        },
+        "provisorio-13.jpg": {
+          "titulo": "Catrina",
+          "resumo": "Hecha en 3 sesiones, a partir de un arte creado con inteligencia artificial."
+        },
+        "provisorio-14.jpg": {
+          "titulo": "Retrato con crucifijo",
+          "resumo": "Hecho en una convención: 3 días, 24 horas de trabajo, a partir de una imagen creada con inteligencia artificial."
+        },
+        "provisorio-15.jpg": {
+          "titulo": "Orochi",
+          "resumo": "Retrato del rapero."
+        },
+        "provisorio-16.jpg": {
+          "titulo": "Retrato a partir de una fotografía",
+          "resumo": "Sesión de 10 horas."
+        },
+        "provisorio-17.jpg": {
+          "titulo": "Tigre"
+        },
+        "provisorio-18.jpg": {
+          "titulo": "Mujer zombi"
+        },
+        "provisorio-19.jpg": {
+          "titulo": "Retrato con fondo naranja"
+        },
+        "provisorio-20.jpg": {
+          "titulo": "Indígena",
+          "resumo": "Hecho en 3 sesiones. En la foto, cicatrizado al 90 %."
+        },
+        "provisorio-21.jpg": {
+          "titulo": "Oso"
+        },
+        "provisorio-22.jpg": {
+          "titulo": "Retrato de un niño",
+          "resumo": "Retrato a partir de una fotografía."
+        },
+        "provisorio-23.jpg": {
+          "titulo": "Gato de Cheshire",
+          "resumo": "El gato de \"Alicia en el país de las maravillas\", en 2 sesiones."
+        },
+        "provisorio-24.jpg": {
+          "titulo": "Ubi amor, ibi dolor",
+          "resumo": "Arte creado para una pareja: \"donde hay amor, hay dolor\"."
+        },
+        "provisorio-25.jpg": {
+          "titulo": "Darth Maul",
+          "resumo": "Personaje de Star Wars."
+        },
+        "provisorio-26.jpg": {
+          "titulo": "Neymar"
+        },
+        "provisorio-27.jpg": {
+          "titulo": "Tigre"
+        },
+        "provisorio-28.jpg": {
+          "titulo": "Retrato",
+          "resumo": "Hecho en 2 sesiones. En la foto, el rostro cicatrizado y el resto recién hecho."
+        },
+        "provisorio-29.jpg": {
+          "titulo": "Criatura colorida"
+        },
+        "provisorio-30.jpg": {
+          "titulo": "Simio"
+        },
+        "provisorio-31.jpg": {
+          "titulo": "Pierna a color",
+          "resumo": "Hecha en 3 días seguidos en una convención. En la foto, cicatrizada."
+        },
+        "provisorio-32.jpg": {
+          "titulo": "Kobe Bryant",
+          "resumo": "En la foto, cicatrizado hace 2 años."
+        },
+        "provisorio-01.jpg": {
+          "titulo": "Joker",
+          "resumo": "Realismo a color en 4 sesiones."
+        },
+        "provisorio-02.jpg": {
+          "titulo": "La máscara",
+          "resumo": "Hecho en una convención en São Paulo: 2 días, 19 horas de trabajo."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Kizaru — Borsalino",
+          "resumo": "Personaje de One Piece, de una escena del arco de Egghead."
+        },
+        "provisorio-04.jpg": {
+          "titulo": "Van Gogh — La noche estrellada",
+          "resumo": "Reinterpretación de la obra de Van Gogh, en 16 horas de trabajo."
+        },
+        "provisorio-05.jpg": {
+          "titulo": "Mujer envuelta en plástico",
+          "resumo": "Arte creado con inteligencia artificial y tatuado en realismo a color."
+        },
+        "provisorio-06.jpg": {
+          "titulo": "Wanda",
+          "resumo": "La Bruja Escarlata, de Marvel."
+        },
+        "provisorio-07.jpg": {
+          "titulo": "Leonardo da Vinci",
+          "resumo": "Retrato del artista e inventor del Renacimiento."
+        },
+        "provisorio-08.jpg": {
+          "titulo": "Mujer bajo el agua",
+          "resumo": "32 horas de dedicación."
+        },
+        "provisorio-09.jpg": {
+          "titulo": "Manon Picos Negros",
+          "resumo": "Personaje del libro \"Trono de cristal\"."
+        }
+      }
+    }
   }
 }

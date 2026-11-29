@@ -4,6 +4,8 @@
 // e Ampliar (abre o lightbox; ver src/lib/lightbox.ts).
 // O <li> da foto precisa de position: relative.
 import Icone from './Icone.astro';
+import { idiomaDe } from '../i18n/idiomas';
+import { textosDe } from '../i18n/textos';
 
 interface Props {
   instagram?: string;
@@ -21,6 +23,7 @@ interface Props {
 
 const { instagram, ampliada, rotulo, info, rotuloInstagram } = Astro.props;
 const idPainel = `info-${Math.random().toString(36).slice(2, 9)}`;
+const t = textosDe(idiomaDe(Astro.url));
 ---
 
 <div class="cantos">
@@ -29,8 +32,8 @@ const idPainel = `info-${Math.random().toString(36).slice(2, 9)}`;
       <button
         type="button"
         class="canto abre-info"
-        title="Sobre esta obra"
-        aria-label={`Sobre esta obra: ${info.titulo}`}
+        title={t.foto.sobreObra}
+        aria-label={`${t.foto.sobreObra}: ${info.titulo}`}
         aria-expanded="false"
         aria-controls={idPainel}
       >
@@ -49,7 +52,7 @@ const idPainel = `info-${Math.random().toString(36).slice(2, 9)}`;
         href={instagram}
         target="_blank"
         rel="noopener noreferrer"
-        title="Ver no Instagram"
+        title={t.foto.verNoInstagram}
         {...(rotuloInstagram ? { 'aria-label': rotuloInstagram } : { tabindex: '-1', 'aria-hidden': 'true' })}
       >
         <span class="circulo">
@@ -61,7 +64,7 @@ const idPainel = `info-${Math.random().toString(36).slice(2, 9)}`;
   <button
     type="button"
     class="canto ampliar"
-    title="Ampliar"
+    title={t.foto.ampliar}
     aria-label={rotulo}
     data-src={ampliada.src}
     data-largura={ampliada.largura}
@@ -77,10 +80,10 @@ const idPainel = `info-${Math.random().toString(36).slice(2, 9)}`;
 
 {
   info && (
-    <div class="painel" id={idPainel} role="region" aria-label="Sobre esta obra" hidden>
+    <div class="painel" id={idPainel} role="region" aria-label={t.foto.sobreObra} hidden>
       <p class="painel-titulo">{info.titulo}</p>
       {info.resumo && <p class="painel-resumo">{info.resumo}</p>}
-      <button type="button" class="painel-fechar" aria-label="Fechar">
+      <button type="button" class="painel-fechar" aria-label={t.foto.fechar}>
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
           <path d="M6 6l12 12M18 6 6 18" />
         </svg>

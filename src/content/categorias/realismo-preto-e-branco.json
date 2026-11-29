@@ -106,5 +106,187 @@
       "titulo": "Família",
       "resumo": "Família de leões."
     }
+  },
+  "traducoes": {
+    "en": {
+      "slug": "black-and-grey-realism",
+      "titulo": "Black and grey realism",
+      "descricao": "Portraits and scenes in shades of grey, with contrast and depth.",
+      "descricoes": {
+        "provisorio-10.jpg": "Stone pharaoh (Egypt)",
+        "provisorio-11.jpg": "Lion \"Leadership\"",
+        "provisorio-12.jpg": "Jaguar in shades of grey",
+        "provisorio-13.jpg": "Frank (Donnie Darko)",
+        "provisorio-14.jpg": "Healed samurai panda",
+        "provisorio-15.jpg": "Eagle",
+        "provisorio-16.jpg": "Healed jaguar and tiger (forearm)",
+        "provisorio-17.jpg": "Ronin (samurai)",
+        "provisorio-18.jpg": "Lion family",
+        "provisorio-01.jpg": "Jesus",
+        "provisorio-02.jpg": "\"He is risen\" (newspaper)",
+        "provisorio-03.jpg": "Elephant",
+        "provisorio-04.jpg": "Santos Dumont (Le Petit Journal)",
+        "provisorio-05.jpg": "Parachute",
+        "provisorio-06.jpg": "Screaming woman with a newspaper",
+        "provisorio-07.jpg": "Wolf on the shoulder",
+        "provisorio-08.jpg": "Lion's eye (4 sessions)",
+        "provisorio-09.jpg": "Tribute: two portraits"
+      },
+      "info": {
+        "provisorio-10.jpg": {
+          "titulo": "Stone pharaoh"
+        },
+        "provisorio-11.jpg": {
+          "titulo": "Strength and leadership"
+        },
+        "provisorio-12.jpg": {
+          "titulo": "Jaguar",
+          "resumo": "Shades of grey on brown skin."
+        },
+        "provisorio-13.jpg": {
+          "titulo": "Frank (Donnie Darko)",
+          "resumo": "The rabbit from the film \"Donnie Darko\"."
+        },
+        "provisorio-14.jpg": {
+          "titulo": "Samurai panda",
+          "resumo": "Healed in the photo."
+        },
+        "provisorio-15.jpg": {
+          "titulo": "Eagle"
+        },
+        "provisorio-16.jpg": {
+          "titulo": "Jaguar and tiger",
+          "resumo": "Healed in the photo."
+        },
+        "provisorio-17.jpg": {
+          "titulo": "Ronin"
+        },
+        "provisorio-18.jpg": {
+          "titulo": "Family",
+          "resumo": "A family of lions."
+        },
+        "provisorio-01.jpg": {
+          "titulo": "Jesus"
+        },
+        "provisorio-02.jpg": {
+          "titulo": "He is risen!",
+          "resumo": "A newspaper headline with the verse Luke 24:6."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Elephant"
+        },
+        "provisorio-04.jpg": {
+          "titulo": "Santos Dumont",
+          "resumo": "A tribute to the father of aviation, on an old newspaper page."
+        },
+        "provisorio-05.jpg": {
+          "titulo": "Parachute"
+        },
+        "provisorio-06.jpg": {
+          "titulo": "Screaming woman with a newspaper"
+        },
+        "provisorio-07.jpg": {
+          "titulo": "Wolf"
+        },
+        "provisorio-08.jpg": {
+          "titulo": "Lion",
+          "resumo": "Done in 4 sessions."
+        },
+        "provisorio-09.jpg": {
+          "titulo": "Tribute",
+          "resumo": "Two portraits, in 2 sessions."
+        }
+      }
+    },
+    "es": {
+      "slug": "realismo-en-blanco-y-negro",
+      "titulo": "Realismo en blanco y negro",
+      "descricao": "Retratos y escenas en tonos de gris, con contraste y profundidad.",
+      "descricoes": {
+        "provisorio-10.jpg": "Faraón de piedra (Egipto)",
+        "provisorio-11.jpg": "León \"Liderazgo\"",
+        "provisorio-12.jpg": "Jaguar en tonos de gris",
+        "provisorio-13.jpg": "Frank (Donnie Darko)",
+        "provisorio-14.jpg": "Panda samurái cicatrizado",
+        "provisorio-15.jpg": "Águila",
+        "provisorio-16.jpg": "Jaguar y tigre cicatrizados (antebrazo)",
+        "provisorio-17.jpg": "Ronin (samurái)",
+        "provisorio-18.jpg": "Familia de leones",
+        "provisorio-01.jpg": "Jesús",
+        "provisorio-02.jpg": "\"He is risen\" (periódico)",
+        "provisorio-03.jpg": "Elefante",
+        "provisorio-04.jpg": "Santos Dumont (Le Petit Journal)",
+        "provisorio-05.jpg": "Paracaídas",
+        "provisorio-06.jpg": "Mujer gritando con periódico",
+        "provisorio-07.jpg": "Lobo en el hombro",
+        "provisorio-08.jpg": "Ojo de león (4 sesiones)",
+        "provisorio-09.jpg": "Homenaje: dos retratos"
+      },
+      "info": {
+        "provisorio-10.jpg": {
+          "titulo": "Faraón de piedra"
+        },
+        "provisorio-11.jpg": {
+          "titulo": "Fuerza y liderazgo"
+        },
+        "provisorio-12.jpg": {
+          "titulo": "Jaguar",
+          "resumo": "Tonos de gris en piel morena."
+        },
+        "provisorio-13.jpg": {
+          "titulo": "Frank (Donnie Darko)",
+          "resumo": "El conejo de la película \"Donnie Darko\"."
+        },
+        "provisorio-14.jpg": {
+          "titulo": "Panda samurái",
+          "resumo": "En la foto, cicatrizado."
+        },
+        "provisorio-15.jpg": {
+          "titulo": "Águila"
+        },
+        "provisorio-16.jpg": {
+          "titulo": "Jaguar y tigre",
+          "resumo": "En la foto, cicatrizados."
+        },
+        "provisorio-17.jpg": {
+          "titulo": "Ronin"
+        },
+        "provisorio-18.jpg": {
+          "titulo": "Familia",
+          "resumo": "Familia de leones."
+        },
+        "provisorio-01.jpg": {
+          "titulo": "Jesús"
+        },
+        "provisorio-02.jpg": {
+          "titulo": "¡Ha resucitado!",
+          "resumo": "Titular de periódico con el versículo Lucas 24:6."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Elefante"
+        },
+        "provisorio-04.jpg": {
+          "titulo": "Santos Dumont",
+          "resumo": "Homenaje al padre de la aviación, en una página de periódico antiguo."
+        },
+        "provisorio-05.jpg": {
+          "titulo": "Paracaídas"
+        },
+        "provisorio-06.jpg": {
+          "titulo": "Mujer gritando con periódico"
+        },
+        "provisorio-07.jpg": {
+          "titulo": "Lobo"
+        },
+        "provisorio-08.jpg": {
+          "titulo": "León",
+          "resumo": "Hecho en 4 sesiones."
+        },
+        "provisorio-09.jpg": {
+          "titulo": "Homenaje",
+          "resumo": "Dos retratos, en 2 sesiones."
+        }
+      }
+    }
   }
 }

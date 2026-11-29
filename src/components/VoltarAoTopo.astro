@@ -1,9 +1,19 @@
 ---
 // Botão flutuante de voltar ao topo (canto inferior direito). Aparece assim
 // que a página sai do topo e some quando o topo volta a estar todo visível.
+import { idiomaDe } from '../i18n/idiomas';
+import { textosDe } from '../i18n/textos';
+
+const t = textosDe(idiomaDe(Astro.url));
 ---
 
-<a class="topo-botao" href="#conteudo" aria-label="Voltar ao topo da página" title="Voltar ao topo" data-oculto>
+<a
+  class="topo-botao"
+  href="#conteudo"
+  aria-label={t.geral.voltarAoTopo}
+  title={t.geral.voltarAoTopoTitulo}
+  data-oculto
+>
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
     <path d="M12 19V5M6 11l6-6 6 6"></path>
   </svg>

@@ -31,5 +31,63 @@
     "provisorio-04.jpg": {
       "titulo": "Pitbull"
     }
+  },
+  "traducoes": {
+    "en": {
+      "slug": "pet-portraits",
+      "titulo": "Pet portraits",
+      "descricao": "Portraits of pets, capturing each one's look and personality.",
+      "descricoes": {
+        "provisorio-01.jpg": "Yorkshire terrier and cat \"Flor and Zezinho\"",
+        "provisorio-02.jpg": "Yorkshire terrier \"Miguel\"",
+        "provisorio-03.jpg": "Mixed-breed dog \"Caramelo\"",
+        "provisorio-04.jpg": "Pit bull"
+      },
+      "info": {
+        "provisorio-01.jpg": {
+          "titulo": "Flor and Zezinho",
+          "resumo": "A Yorkshire terrier and a cat, in 3 sessions."
+        },
+        "provisorio-02.jpg": {
+          "titulo": "Miguel",
+          "resumo": "A tribute to a Yorkshire terrier."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Caramelo",
+          "resumo": "Portrait of a mixed-breed dog."
+        },
+        "provisorio-04.jpg": {
+          "titulo": "Pit bull"
+        }
+      }
+    },
+    "es": {
+      "slug": "mascotas",
+      "titulo": "Mascotas",
+      "descricao": "Retratos de mascotas, con la mirada y la personalidad de cada una.",
+      "descricoes": {
+        "provisorio-01.jpg": "Yorkshire y gato \"Flor y Zezinho\"",
+        "provisorio-02.jpg": "Yorkshire \"Miguel\"",
+        "provisorio-03.jpg": "Perro mestizo \"Caramelo\"",
+        "provisorio-04.jpg": "Pitbull"
+      },
+      "info": {
+        "provisorio-01.jpg": {
+          "titulo": "Flor y Zezinho",
+          "resumo": "Yorkshire y gato, en 3 sesiones."
+        },
+        "provisorio-02.jpg": {
+          "titulo": "Miguel",
+          "resumo": "Homenaje a un yorkshire."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Caramelo",
+          "resumo": "Retrato de un perro mestizo."
+        },
+        "provisorio-04.jpg": {
+          "titulo": "Pitbull"
+        }
+      }
+    }
   }
 }

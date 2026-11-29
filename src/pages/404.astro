@@ -1,32 +1,19 @@
 ---
-import Base from '../layouts/Base.astro';
+// Página de erro. O GitHub Pages serve este 404.html (em português) para
+// qualquer endereço inexistente; nos endereços em inglês ou espanhol, o script
+// leva à página de erro daquele idioma (/en/404/, /es/404/).
+import NaoEncontrada from '../components/paginas/NaoEncontrada.astro';
+import { configIdioma, idiomaPadrao, idiomas } from '../i18n/idiomas';
 import { url } from '../lib/url';
+
+const destinos = idiomas
+  .filter((idioma) => idioma !== idiomaPadrao)
+  .map((idioma) => [url(configIdioma[idioma].prefixo), url(`${configIdioma[idioma].prefixo}404/`)]);
 ---
 
-<Base titulo="Página não encontrada">
-  <section class="contem erro">
-    <h1>Página não encontrada</h1>
-    <p>O endereço que você abriu não existe ou foi movido.</p>
-    <a class="botao" href={url()}>Voltar ao início</a>
-  </section>
-</Base>
-
-<style>
-  .erro {
-    display: grid;
-    gap: 1.25rem;
-    justify-items: start;
-    padding-top: calc(var(--topo) + 3rem);
-    padding-bottom: 6rem;
-    min-height: 70svh;
-    align-content: center;
-  }
-
-  h1 {
-    font-size: var(--t-2xl);
-  }
-
-  p {
-    color: var(--nevoa);
-  }
-</style>
+<NaoEncontrada>
+  <script is:inline slot="head" define:vars={{ destinos }}>
+    const destino = destinos.find(([prefixo]) => location.pathname.startsWith(prefixo));
+    if (destino) location.replace(destino[1]);
+  </script>
+</NaoEncontrada>

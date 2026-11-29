@@ -112,6 +112,23 @@ Fotos casadas com os posts por imagem (dHash, distância 0) e pela capa em alta 
 | Logo | Versão branca oficial do rodapé de intenzetattooink.com (403 x 92 px depois de cortar a margem transparente), cores originais mantidas | O Silvio tem autorização da marca. O site oficial foi achado pelo Linktree da conta `@intenzetattooink` (o domínio intenzeink.com está à venda). Não recolorir: marcas costumam vetar logo alterado. |
 | Outras marcas das legendas | Cheyenne (máquina), Kwadron (agulhas), Tropical Derme e Rattori ficam de fora | Só a Intenze aparece como patrocínio nas legendas; outras só com confirmação do Silvio. |
 
+## 2026-11-29 — Site em três idiomas
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Idiomas | Português (principal, na raiz), inglês (EUA, `/en/`) e espanhol (`/es/`), em todas as páginas | Pedido do mantenedor. Feito com o `noindex` ainda ligado, antes que os buscadores indexem só o português. |
+| Implementação | Roteamento próprio (sem o `i18n` do Astro): o idioma vem do prefixo da URL; rotas curtas por idioma em `src/pages/` e o conteúdo das páginas em `src/components/paginas/` | Menos comportamento implícito no build estático; a árvore de `src/pages/` mostra as URLs de cada idioma. Os componentes leem o idioma da URL, sem passar props por toda a árvore. |
+| URLs | Slugs e segmento traduzidos (`/en/work/color-realism/`, `/es/trabajos/realismo-a-color/`); âncoras da home também | Recomendação aceita: ajudam nas buscas em cada idioma e ficam naturais para o visitante. |
+| Onde ficam as traduções | Interface em `src/i18n/textos.ts` (tipado: falta de texto vira erro); conteúdo no bloco `traducoes` de cada JSON | O texto de cada foto fica junto, nos três idiomas, no mesmo arquivo. Falta de tradução cai no português e gera aviso no terminal, para nunca quebrar o site. |
+| Ferramenta local `montar-site.mjs` | Passa a manter o bloco `traducoes` ao reescrever os JSONs, ligando cada texto ao link do post | Ela recria os JSONs do zero e renumera as fotos; sem isso, uma nova rodada apagaria as traduções. |
+| Seletor de idioma | No cabeçalho, ao lado do menu: no celular, lista suspensa a partir da sigla atual; a partir de 48rem, as três siglas lado a lado. Leva à mesma página no outro idioma. Saiu do menu lateral | Pedido do mantenedor: idioma sempre à vista também no celular. Três alvos de toque de 44 px não cabem ao lado da logo e do nome, mas um botão com a sigla cabe (até em 320 px). No menu ficaria repetido. |
+| Espanhol | Neutro (latino-americano), tratando por "tú"; termos de tatuagem usados na região (cover up, manga, realismo a color, en blanco y negro) | Público provável: turistas da América Latina no Rio. |
+| WhatsApp | Mensagem pronta no idioma do visitante | O atendimento oficial é em português; o mantenedor pode rever (ex.: avisar isso no site). |
+| Cursos nas traduções | Mostrados, com aviso de idioma: o curso tem legendas em inglês e espanhol; o e-book e as duas páginas de venda são só em português (conferido na Hotmart em 2026-11-29) | Evita frustrar quem não lê português, sem esconder os produtos. |
+| Erro 404 | O 404.html da raiz (português) leva `/en/...` e `/es/...` para `/en/404/` e `/es/404/` | O GitHub Pages só serve um 404 por site. |
+| Encaixe de textos | O ajuste de fonte dos tiles virou `src/lib/encaixar.ts`, usado também na faixa de patrocínio (papel e link numa linha) | Pedido do mantenedor: as traduções podem ser mais longas e precisam caber sozinhas. |
+| CMS | Não haverá | Decisão do mantenedor. |
+
 ## Pendências
 
 - Texto da marca d'água definitivo.
@@ -119,5 +136,7 @@ Fotos casadas com os posts por imagem (dHash, distância 0) e pela capa em alta 
 - Logo em alta resolução ou vetor (a atual tem 150 px).
 - Patrocínio confirmado (faixa "Patrocínio", 2026-11-29). Falta só a data de início, se o Silvio quiser mostrar ("desde ..."). O link da bio para o Monster Crawling estava morto em 2026-11-24.
 - Retrato para a seção Sobre.
+- Revisão das traduções (inglês e espanhol) por alguém fluente, se o mantenedor quiser; hoje são do Claude.
+- Atendimento em outros idiomas: decidir se o site avisa que o atendimento é em português.
 - Registrar o domínio novo e conectar ao GitHub Pages.
 - Node 20 saiu de suporte em abril de 2026. Quando o mantenedor decidir atualizar o Node da máquina, reavaliar a migração para o Astro mais recente.

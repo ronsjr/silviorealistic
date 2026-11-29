@@ -43,5 +43,85 @@
       "titulo": "Anjo",
       "resumo": "Costas em preto e branco, com composição na espiral de Fibonacci."
     }
+  },
+  "traducoes": {
+    "en": {
+      "slug": "sleeves-and-back-pieces",
+      "titulo": "Sleeves and back pieces",
+      "descricao": "Arms, legs and backs fully covered in a single project.",
+      "descricoes": {
+        "provisorio-01.jpg": "Joker (Joaquin Phoenix) on the back: 35 h, 1st place",
+        "provisorio-02.jpg": "Full sleeve with a car on fire",
+        "provisorio-03.jpg": "Full color sleeve (\"my best work\")",
+        "provisorio-04.jpg": "Back piece: Joker and Batman (\"Bathomer\")",
+        "provisorio-05.jpg": "Sleeve with an owl, a map and a compass",
+        "provisorio-06.jpg": "Angel (Fibonacci) on the back"
+      },
+      "info": {
+        "provisorio-01.jpg": {
+          "titulo": "Joker (Joaquin Phoenix)",
+          "resumo": "Back piece done in a single 35-hour session. 1st place in a competition."
+        },
+        "provisorio-02.jpg": {
+          "titulo": "Arm sleeve",
+          "resumo": "It tells the client's life story."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "My best work",
+          "resumo": "Full sleeve in color realism."
+        },
+        "provisorio-04.jpg": {
+          "titulo": "Bathomer",
+          "resumo": "Back piece with the Joker and Batman."
+        },
+        "provisorio-05.jpg": {
+          "titulo": "This arm tells a story",
+          "resumo": "Each part of the sleeve holds memories of a life journey."
+        },
+        "provisorio-06.jpg": {
+          "titulo": "Angel",
+          "resumo": "Black and grey back piece, composed on the Fibonacci spiral."
+        }
+      }
+    },
+    "es": {
+      "slug": "mangas-y-espaldas",
+      "titulo": "Mangas y espaldas",
+      "descricao": "Brazos, piernas y espaldas completos en un solo proyecto.",
+      "descricoes": {
+        "provisorio-01.jpg": "Joker (Joaquin Phoenix) en la espalda: 35 h, 1.er lugar",
+        "provisorio-02.jpg": "Manga completa con auto en llamas",
+        "provisorio-03.jpg": "Manga completa a color (\"mi mejor obra\")",
+        "provisorio-04.jpg": "Espalda: Joker y Batman (\"Bathomer\")",
+        "provisorio-05.jpg": "Brazo con búho, mapa y brújula",
+        "provisorio-06.jpg": "Ángel (Fibonacci) en la espalda"
+      },
+      "info": {
+        "provisorio-01.jpg": {
+          "titulo": "Joker (Joaquin Phoenix)",
+          "resumo": "Espalda completa hecha en una única sesión de 35 horas. Primer lugar en un concurso."
+        },
+        "provisorio-02.jpg": {
+          "titulo": "Manga de brazo",
+          "resumo": "Cuenta la historia de vida del cliente."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Mi mejor obra",
+          "resumo": "Manga completa en realismo a color."
+        },
+        "provisorio-04.jpg": {
+          "titulo": "Bathomer",
+          "resumo": "Espalda con el Joker y Batman."
+        },
+        "provisorio-05.jpg": {
+          "titulo": "Este brazo cuenta una historia",
+          "resumo": "Cada parte de la manga guarda recuerdos de un camino recorrido."
+        },
+        "provisorio-06.jpg": {
+          "titulo": "Ángel",
+          "resumo": "Espalda en blanco y negro, con composición en la espiral de Fibonacci."
+        }
+      }
+    }
   }
 }

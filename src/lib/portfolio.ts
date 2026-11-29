@@ -49,21 +49,6 @@ export function linkDoPost(
 }
 
 /**
- * Texto alternativo de uma foto: o que ela mostra (campo "descricoes" da
- * categoria), a categoria e o autor. Não aparece na tela, nem ao passar o
- * mouse; serve a leitores de tela e buscadores.
- */
-export function textoAlternativo(
-  dados: { titulo: string; descricoes: Record<string, string> },
-  nome: string,
-  autor: string,
-  posicao: number,
-): string {
-  const descricao = dados.descricoes[nome] ?? `Trabalho ${posicao}`;
-  return `${descricao} (${dados.titulo}), tatuagem de ${autor}`;
-}
-
-/**
  * Colunas de uma grade (celular, tablet e desktop) escolhidas para que a última
  * linha feche sem lacuna: o número de fotos precisa ser divisível por elas.
  * Poucas fotos (até 8) usam no máximo 4 colunas; mais fotos, até 6.

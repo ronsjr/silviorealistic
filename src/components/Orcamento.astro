@@ -1,12 +1,16 @@
 ---
 import BotaoWhatsapp from './BotaoWhatsapp.astro';
+import { idiomaDe } from '../i18n/idiomas';
+import { textosDe } from '../i18n/textos';
+
+const t = textosDe(idiomaDe(Astro.url));
 ---
 
 <!-- O botão "Ver o Instagram" fica no topo da home (pedido do mantenedor). -->
-<section class="orcamento" id="orcamento" aria-labelledby="titulo-orcamento">
+<section class="orcamento" id={t.ancoras.orcamento} aria-labelledby="titulo-orcamento">
   <div class="contem">
-    <h2 id="titulo-orcamento">Peça o seu orçamento</h2>
-    <p>Conte a ideia, o tamanho e o local do corpo. O Silvio responde pelo WhatsApp.</p>
+    <h2 id="titulo-orcamento">{t.orcamento.titulo}</h2>
+    <p>{t.orcamento.texto}</p>
     <div class="acoes">
       <BotaoWhatsapp />
     </div>

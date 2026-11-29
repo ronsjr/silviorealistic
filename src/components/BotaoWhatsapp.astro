@@ -1,15 +1,18 @@
 ---
 import Icone from './Icone.astro';
 import { linkWhatsapp } from '../data/site';
+import { idiomaDe } from '../i18n/idiomas';
+import { textosDe } from '../i18n/textos';
 
 interface Props {
   rotulo?: string;
 }
 
-const { rotulo = 'Chamar no WhatsApp' } = Astro.props;
+const t = textosDe(idiomaDe(Astro.url));
+const { rotulo = t.whatsapp.padrao } = Astro.props;
 ---
 
-<a class="botao" href={linkWhatsapp()} target="_blank" rel="noopener noreferrer">
+<a class="botao" href={linkWhatsapp(t.site.mensagemWhatsapp)} target="_blank" rel="noopener noreferrer">
   <Icone nome="whatsapp" />
   <span>{rotulo}</span>
 </a>

@@ -5,6 +5,15 @@ import '@fontsource/cinzel/latin-600.css';
 import '../styles/global.css';
 import { site } from '../data/site';
 import { url } from '../lib/url';
+import {
+  alternativasDoInicio,
+  configIdioma,
+  idiomaDe,
+  idiomaPadrao,
+  idiomas,
+  type Alternativas,
+} from '../i18n/idiomas';
+import { textosDe } from '../i18n/textos';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import VoltarAoTopo from '../components/VoltarAoTopo.astro';
@@ -12,33 +21,60 @@ import VoltarAoTopo from '../components/VoltarAoTopo.astro';
 interface Props {
   titulo?: string;
   descricao?: string;
+  /** A mesma página em cada idioma (seletor e hreflang). Padrão: as homes. */
+  alternativas?: Alternativas;
+  /** Página de erro: sem canonical nem hreflang, e fora dos buscadores. */
+  erro?: boolean;
 }
 
-const { titulo, descricao = site.descricao } = Astro.props;
-const tituloCompleto = titulo
-  ? `${titulo} | ${site.nome}`
-  : `${site.nome} | Tatuagem realista no Rio de Janeiro`;
+const idioma = idiomaDe(Astro.url);
+const t = textosDe(idioma);
+const {
+  titulo,
+  descricao = t.site.descricao,
+  alternativas = alternativasDoInicio(),
+  erro = false,
+} = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${site.nome}` : `${site.nome} | ${t.site.tituloInicio}`;
+const absoluto = (caminho: string) => new URL(caminho, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={configIdioma[idioma].html}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
-    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    {(site.noindex || erro) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#13110d" />
     <link rel="icon" href={url('favicon.png')} type="image/png" />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    {
+      !erro && (
+        <>
+          <link rel="canonical" href={absoluto(alternativas[idioma])} />
+          {idiomas.map((outro) => (
+            <link rel="alternate" hreflang={configIdioma[outro].html} href={absoluto(alternativas[outro])} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={absoluto(alternativas[idiomaPadrao])} />
+        </>
+      )
+    }
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descricao} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={configIdioma[idioma].og} />
+    {
+      idiomas
+        .filter((outro) => outro !== idioma)
+        .map((outro) => <meta property="og:locale:alternate" content={configIdioma[outro].og} />)
+    }
+    <slot name="head" />
   </head>
   <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <Cabecalho />
+    <a class="pular" href="#conteudo">{t.geral.pular}</a>
+    <Cabecalho alternativas={alternativas} />
     <main id="conteudo">
       <slot />
     </main>

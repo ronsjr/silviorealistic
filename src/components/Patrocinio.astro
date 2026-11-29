@@ -5,33 +5,42 @@
 // uma marca, então a faixa já aceita várias: uma por linha no celular, lado a
 // lado a partir de 48rem.
 // Logo oficial de cada marca, com as cores originais (não recolorir).
+// O papel e o link ficam numa linha só; se a tradução não couber, a fonte
+// daquele texto diminui (src/lib/encaixar.ts), como nos tiles das categorias.
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import { idiomaDe } from '../i18n/idiomas';
+import { textosDe } from '../i18n/textos';
+import { textosDoPatrocinio } from '../i18n/conteudo';
 
-const patrocinios = (await getCollection('patrocinios')).sort((a, b) => a.data.ordem - b.data.ordem);
+const idioma = idiomaDe(Astro.url);
+const t = textosDe(idioma);
+const patrocinios = (await getCollection('patrocinios'))
+  .sort((a, b) => a.data.ordem - b.data.ordem)
+  .map((patrocinio) => ({ ...patrocinio.data, ...textosDoPatrocinio(patrocinio, idioma) }));
 ---
 
 {
   patrocinios.length > 0 && (
-    <section class="patrocinio" id="patrocinio" aria-labelledby="titulo-patrocinio">
+    <section class="patrocinio" id={t.ancoras.patrocinio} aria-labelledby="titulo-patrocinio">
       <div class="contem grade">
-        <h2 id="titulo-patrocinio">Patrocínio</h2>
+        <h2 id="titulo-patrocinio">{t.patrocinio.titulo}</h2>
         <ul class="marcas">
           {patrocinios.map((patrocinio) => (
             <li class="marca">
               <Image
                 class="logo"
-                src={patrocinio.data.logo}
+                src={patrocinio.logo}
                 height={88}
-                alt={patrocinio.data.nome}
+                alt={patrocinio.nome}
                 loading="lazy"
                 decoding="async"
               />
               <div class="texto">
-                <p class="papel">{patrocinio.data.papel}</p>
-                <p class="descricao">{patrocinio.data.descricao}</p>
-                <a class="link" href={patrocinio.data.link} target="_blank" rel="noopener noreferrer">
-                  {patrocinio.data.rotuloLink}
+                <p class="papel encaixa">{patrocinio.papel}</p>
+                <p class="descricao">{patrocinio.descricao}</p>
+                <a class="link encaixa" href={patrocinio.link} target="_blank" rel="noopener noreferrer">
+                  {patrocinio.rotuloLink}
                 </a>
               </div>
             </li>
@@ -41,6 +50,13 @@ const patrocinios = (await getCollection('patrocinios')).sort((a, b) => a.data.o
     </section>
   )
 }
+
+<script>
+  import { encaixarTextos } from '../lib/encaixar';
+
+  const faixa = document.querySelector<HTMLElement>('.patrocinio');
+  if (faixa) encaixarTextos(faixa.querySelectorAll<HTMLElement>('.encaixa'), faixa);
+</script>
 
 <style>
   .patrocinio {
@@ -56,15 +72,21 @@ const patrocinios = (await getCollection('patrocinios')).sort((a, b) => a.data.o
     margin-bottom: 1rem;
   }
 
+  /* minmax(0, ...) e min-width: 0 em toda a cadeia: nenhuma coluna cresce por
+     causa de um texto longo; o excesso fica no próprio texto, onde o script
+     mede e reduz a fonte. */
   .marcas {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
 
   .marca {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
     justify-items: start;
+    min-width: 0;
   }
 
   .logo {
@@ -74,8 +96,16 @@ const patrocinios = (await getCollection('patrocinios')).sort((a, b) => a.data.o
 
   .texto {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
     justify-items: start;
+    justify-self: stretch;
+  }
+
+  /* Uma linha só; se não couber, o script reduz a fonte (src/lib/encaixar.ts). */
+  .encaixa {
+    max-width: 100%;
+    white-space: nowrap;
   }
 
   .papel {
@@ -114,7 +144,7 @@ const patrocinios = (await getCollection('patrocinios')).sort((a, b) => a.data.o
 
     .grade {
       display: grid;
-      grid-template-columns: 1fr 2fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
       gap: 2rem;
       align-items: center;
     }
@@ -129,6 +159,10 @@ const patrocinios = (await getCollection('patrocinios')).sort((a, b) => a.data.o
       gap: 1.5rem 3rem;
     }
 
+    .marca {
+      max-width: 100%;
+    }
+
     .logo {
       height: 2.75rem;
     }
@@ -138,7 +172,7 @@ const patrocinios = (await getCollection('patrocinios')).sort((a, b) => a.data.o
      link quebraria em duas linhas. */
   @media (min-width: 64rem) {
     .marca {
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
       gap: 1.75rem;
     }

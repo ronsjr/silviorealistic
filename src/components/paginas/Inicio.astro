@@ -1,0 +1,604 @@
+---
+// Página inicial, nos três idiomas (rotas em src/pages/index.astro,
+// src/pages/en/index.astro e src/pages/es/index.astro). O idioma vem da URL.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Orcamento from '../Orcamento.astro';
+import Cursos from '../Cursos.astro';
+import Patrocinio from '../Patrocinio.astro';
+import BotaoWhatsapp from '../BotaoWhatsapp.astro';
+import BotoesFoto from '../BotoesFoto.astro';
+import Icone from '../Icone.astro';
+import { site } from '../../data/site';
+import {
+  colunasPara,
+  destaquesDaHome,
+  fotosDaCategoria,
+  linkDoPost,
+  versaoAmpliada,
+} from '../../lib/portfolio';
+import { idiomaDe } from '../../i18n/idiomas';
+import { textosDe } from '../../i18n/textos';
+import { categoriasOrdenadas, textosDaCategoria, urlDaCategoria } from '../../i18n/conteudo';
+
+const idioma = idiomaDe(Astro.url);
+const t = textosDe(idioma);
+const categorias = await categoriasOrdenadas();
+const textosPorId = new Map(
+  categorias.map((categoria) => [categoria.id, textosDaCategoria(categoria, idioma)]),
+);
+
+// Capa do tile: a foto indicada em "capa" no JSON da categoria (ex.: para não
+// repetir uma foto da faixa do topo) ou, sem ela, a primeira da galeria.
+const lista = categorias.map((categoria) => {
+  const fotos = fotosDaCategoria(categoria.id);
+  const capa = fotos.find((foto) => foto.nome === categoria.data.capa) ?? fotos[0];
+  return {
+    url: urlDaCategoria(categoria, idioma),
+    titulo: textosPorId.get(categoria.id)!.titulo,
+    total: fotos.length,
+    capa: capa?.imagem,
+  };
+});
+
+// Colunas dos tiles conforme o número de categorias, para a última linha fechar.
+const colunasTiles = colunasPara(lista.length);
+
+// Só as categorias marcadas com "destaqueNaHome" abastecem a faixa de abertura.
+// Cada foto leva o link do post no Instagram e a versão ampliada (lightbox).
+const dadosPorId = new Map(categorias.map((categoria) => [categoria.id, categoria.data]));
+const destaques = await Promise.all(
+  destaquesDaHome(
+    categorias
+      .filter((categoria) => categoria.data.destaqueNaHome)
+      .map((categoria) => ({ id: categoria.id, titulo: textosPorId.get(categoria.id)!.titulo })),
+  ).map(async (destaque, indice) => {
+    const textos = textosPorId.get(destaque.categoriaId)!;
+    return {
+      ...destaque,
+      instagram: linkDoPost(dadosPorId.get(destaque.categoriaId)!, destaque.nome),
+      alt: textos.altDa(destaque.nome, indice + 1),
+      descricao: textos.descricaoDa(destaque.nome),
+      info: textos.infoDa(destaque.nome),
+      ampliada: await versaoAmpliada(destaque.imagem),
+    };
+  }),
+);
+
+const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
+---
+
+<Base>
+  <section class="hero">
+    <div class="contem hero-grade">
+      <div class="hero-texto">
+        <h1>
+          <span class="linha"><span>{primeiroNome}</span></span>
+          <span class="linha"><span>{demaisNomes.join(' ')}</span></span>
+        </h1>
+        <p class="hero-sub">{t.site.descricao}</p>
+        <!-- Celular: os três empilhados. A partir de 48rem: "Ver trabalhos" e
+             "Ver o Instagram" lado a lado, "Pedir orçamento" embaixo, na largura dos dois. -->
+        <div class="acoes">
+          <a class="botao botao--vazado" href={`#${t.ancoras.trabalhos}`}>{t.inicio.verTrabalhos}</a>
+          <a
+            class="botao botao--vazado"
+            href={site.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icone nome="instagram" />
+            <span>{t.inicio.verInstagram}</span>
+          </a>
+          <BotaoWhatsapp rotulo={t.whatsapp.orcamento} />
+        </div>
+      </div>
+
+      {
+        destaques.length > 0 && (
+          <div class="carrossel">
+            <ul
+              class="destaques"
+              id="destaques"
+              aria-label={t.inicio.destaques}
+              data-lightbox={JSON.stringify(t.lightbox)}
+            >
+              {destaques.map((destaque, indice) => (
+                <li style={`--i:${indice}`}>
+                  {/* Na faixa a foto não é link (tocar nela só pausa o carrossel);
+                      os botões de canto ampliam, mostram o "info" ou levam ao Instagram. */}
+                  <div class="foto">
+                    <Image
+                      src={destaque.imagem}
+                      widths={[360, 540, 720, 960]}
+                      sizes="(min-width: 64rem) 22vw, (min-width: 48rem) 34vw, 64vw"
+                      alt={destaque.alt}
+                      loading={indice < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </div>
+                  <BotoesFoto
+                    instagram={destaque.instagram}
+                    ampliada={destaque.ampliada}
+                    rotulo={t.foto.ampliarTrabalho(indice + 1, destaques.length)}
+                    info={destaque.info}
+                    rotuloInstagram={t.foto.verNoInstagramDe(
+                      destaque.descricao ?? t.foto.trabalho(indice + 1, destaques.length),
+                    )}
+                  />
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              class="seta seta--anterior"
+              data-direcao="-1"
+              aria-controls="destaques"
+              aria-label={t.inicio.anteriores}
+              aria-disabled="true"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                <path d="m14.5 6-6 6 6 6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="seta seta--proxima"
+              data-direcao="1"
+              aria-controls="destaques"
+              aria-label={t.inicio.proximas}
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                <path d="m9.5 6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="trabalhos" id={t.ancoras.trabalhos} aria-labelledby="titulo-trabalhos">
+    <div class="contem">
+      <h2 id="titulo-trabalhos">{t.inicio.trabalhos}</h2>
+      <ul
+        class="grade"
+        style={`--col-celular:${colunasTiles.celular};--col-tablet:${colunasTiles.tablet};--col-desktop:${colunasTiles.desktop}`}
+      >
+        {
+          lista.map((categoria) => (
+            <li>
+              <a class="tile" href={categoria.url}>
+                {categoria.capa ? (
+                  <Image
+                    class="tile-foto"
+                    src={categoria.capa}
+                    widths={[360, 540, 720]}
+                    sizes={`(min-width: 80rem) ${Math.ceil(100 / colunasTiles.desktop)}vw, (min-width: 48rem) ${Math.ceil(100 / colunasTiles.tablet)}vw, 50vw`}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span class="tile-foto" aria-hidden="true" />
+                )}
+                <span class="tile-texto">
+                  <span class="tile-nome">{categoria.titulo}</span>
+                  {categoria.total === 0 && <span class="tile-total">{t.inicio.emBreve}</span>}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sobre" id={t.ancoras.sobre} aria-labelledby="titulo-sobre">
+    <div class="contem sobre-grade">
+      <h2 id="titulo-sobre">{t.inicio.sobre}</h2>
+      <div class="sobre-texto">
+        {t.inicio.sobreTexto.map((paragrafo) => <p>{paragrafo}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <Patrocinio />
+
+  <Cursos />
+
+  <Orcamento />
+</Base>
+
+<script>
+  import { iniciarLightbox } from '../../lib/lightbox';
+  import { iniciarCarrossel } from '../../lib/carrossel';
+  import { encaixarTextos } from '../../lib/encaixar';
+
+  // Faixa de fotos da abertura: "Ampliar" abre o lightbox (só as fotos
+  // originais; as cópias do carrossel apontam para elas) e, no celular e no
+  // tablet, a faixa anda sozinha como carrossel contínuo (src/lib/carrossel.ts).
+  const faixa = document.querySelector<HTMLElement>('#destaques');
+  const setas = document.querySelectorAll<HTMLButtonElement>('.seta');
+
+  if (faixa) {
+    const abrir = iniciarLightbox(faixa);
+    iniciarCarrossel(faixa, setas, abrir);
+  }
+
+  // Nome da categoria sobre a capa: se não couber entre os respiros, reduz a
+  // fonte só daquele nome (a palavra nunca é cortada nem quebrada).
+  const grade = document.querySelector<HTMLElement>('.grade');
+  if (grade) encaixarTextos(grade.querySelectorAll<HTMLElement>('.tile-nome'), grade);
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    padding-top: calc(var(--topo) + 1.5rem);
+    padding-bottom: 3rem;
+  }
+
+  .hero-grade {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .hero-texto {
+    display: grid;
+    gap: 1.25rem;
+    align-content: center;
+  }
+
+  h1 {
+    font-size: clamp(3.75rem, 0.5rem + 17vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+
+  .linha {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  .linha > span {
+    display: inline-block;
+  }
+
+  .hero-sub {
+    font-size: var(--t-lg);
+    max-width: 28ch;
+  }
+
+  /* No celular os botões ocupam a largura toda (itens de grid se esticam). */
+  .hero .acoes {
+    display: grid;
+    margin-top: 0.5rem;
+  }
+
+  /* A partir de 48rem: duas colunas iguais (largura do maior botão) e o
+     último botão ("Pedir orçamento") ocupando as duas. */
+  @media (min-width: 48rem) {
+    .hero .acoes {
+      grid-template-columns: repeat(2, 1fr);
+      width: fit-content;
+    }
+
+    .hero .acoes > :global(:last-child) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Fotos de abertura: faixa que se arrasta no celular, mosaico no desktop. */
+  .destaques {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: calc(var(--margem) * -1);
+    padding-inline: var(--margem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margem);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .destaques::-webkit-scrollbar {
+    display: none;
+  }
+
+  .destaques li {
+    position: relative;
+    flex: 0 0 64%;
+    scroll-snap-align: start;
+  }
+
+  .destaques .foto {
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--carvao);
+  }
+
+  /* Carrossel contínuo (celular e tablet): sem encaixe foto a foto, que
+     brigaria com o movimento. As cópias (para o giro sem fim) somem no
+     mosaico do desktop. */
+  .destaques.continuo {
+    scroll-snap-type: none;
+  }
+
+    .destaques img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Setas da faixa (só enquanto ela rola, abaixo de 64rem): sinalizam que há
+     mais fotos para os lados e rolam uma foto por vez. Na ponta, a seta
+     daquele lado fica apagada. */
+  .carrossel {
+    position: relative;
+  }
+
+  .seta {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: -1.375rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--osso) 45%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tinta) 70%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--osso);
+    cursor: pointer;
+    transition:
+      opacity 0.2s,
+      border-color 0.18s,
+      color 0.18s;
+  }
+
+  .seta svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .seta--anterior {
+    left: 0.5rem;
+  }
+
+  .seta--proxima {
+    right: 0.5rem;
+  }
+
+  @media (hover: hover) {
+    .seta:hover {
+      border-color: var(--ouro);
+      color: var(--ouro);
+    }
+  }
+
+  .seta[aria-disabled='true'] {
+    opacity: 0.3;
+    border-color: color-mix(in srgb, var(--osso) 45%, transparent);
+    color: var(--osso);
+    cursor: default;
+  }
+
+  /* Único movimento automático da página: o nome sobe de dentro da máscara
+     e as fotos surgem em sequência. */
+  @media (prefers-reduced-motion: no-preference) {
+    .linha > span {
+      transform: translateY(105%);
+      animation: sobe 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+    }
+
+    .linha:nth-child(2) > span {
+      animation-delay: 0.12s;
+    }
+
+    .hero-sub,
+    .hero .acoes {
+      animation: surge 0.8s ease 0.4s both;
+    }
+
+    .destaques li {
+      animation: surge 0.9s ease both;
+      animation-delay: calc(0.35s + var(--i) * 0.09s);
+    }
+
+    .seta {
+      animation: surge 0.8s ease 0.7s backwards;
+    }
+  }
+
+  @keyframes sobe {
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes surge {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .destaques li {
+      flex-basis: 34%;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      padding-top: calc(var(--topo) + 3rem);
+      padding-bottom: 5rem;
+    }
+
+    .hero-grade {
+      grid-template-columns: 5fr 7fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .destaques {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .destaques li.copia {
+      display: none;
+    }
+
+    .destaques li:nth-child(3n + 2) {
+      transform: translateY(2.5rem);
+    }
+
+    .seta {
+      display: none;
+    }
+  }
+
+  /* ---------- Trabalhos (categorias) ---------- */
+  .trabalhos {
+    padding-block: 3rem;
+  }
+
+  .trabalhos h2,
+  .sobre h2 {
+    font-size: var(--t-secao);
+    color: var(--ouro);
+    margin-bottom: 1.25rem;
+  }
+
+  .grade {
+    display: grid;
+    /* Colunas pelo número de categorias (colunasPara), para a última linha fechar. */
+    grid-template-columns: repeat(var(--col-celular), minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .tile {
+    /* Respiro entre o nome da categoria e as bordas da foto (dos dois lados). */
+    --respiro: 0.9rem;
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 2px;
+    background: var(--carvao);
+    text-decoration: none;
+  }
+
+  .tile-foto {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--tinta) 92%, transparent) 0%,
+      color-mix(in srgb, var(--tinta) 35%, transparent) 38%,
+      transparent 62%
+    );
+  }
+
+  .tile-texto {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: grid;
+    /* minmax(0, 1fr): a coluna nunca cresce além do respiro por causa de uma
+       palavra longa; o excesso fica no próprio nome, onde o script mede. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+    padding: var(--respiro);
+  }
+
+  /* Se o nome não couber, o script da página reduz a fonte só dele. */
+  .tile-nome {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.5rem, 1rem + 2.4vw, 2.5rem);
+    line-height: 1.05;
+  }
+
+  .tile-total {
+    color: var(--nevoa);
+    font-size: var(--t-sm);
+  }
+
+  .tile:hover .tile-foto,
+  .tile:focus-visible .tile-foto {
+    transform: scale(1.05);
+  }
+
+  @media (min-width: 48rem) {
+    .trabalhos {
+      padding-block: 4.5rem;
+    }
+
+    .grade {
+      grid-template-columns: repeat(var(--col-tablet), minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .tile {
+      --respiro: 1.25rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .grade {
+      grid-template-columns: repeat(var(--col-desktop), minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- Sobre ---------- */
+  .sobre {
+    padding-block: 2rem 4.5rem;
+  }
+
+  .sobre-texto {
+    display: grid;
+    gap: 1rem;
+    font-size: var(--t-lg);
+    line-height: 1.5;
+  }
+
+  @media (min-width: 48rem) {
+    .sobre {
+      padding-block: 3rem 6rem;
+    }
+
+    .sobre-grade {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+    }
+  }
+</style>

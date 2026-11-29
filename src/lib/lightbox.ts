@@ -7,6 +7,9 @@ import 'photoswipe/style.css';
  * tem link do Instagram, pelo clique nela ([data-ampliar]). O X do PhotoSwipe
  * fecha.
  *
+ * Os rótulos (no idioma da página) vêm do atributo data-lightbox da lista,
+ * gravado no servidor a partir de src/i18n/textos.ts.
+ *
  * Devolve abrir(indice, origem?): abre a foto de número "indice"; "origem" é o
  * <li> de onde a animação parte (ex.: uma cópia no carrossel da home).
  */
@@ -15,6 +18,19 @@ export function iniciarLightbox(lista: HTMLElement) {
     li.querySelector('.ampliar'),
   );
   if (itens.length === 0) return;
+
+  const rotulos: Partial<Record<'fechar' | 'zoom' | 'anterior' | 'proxima' | 'erro', string>> =
+    JSON.parse(lista.dataset.lightbox ?? '{}');
+  // Só os rótulos presentes (um valor vazio apagaria o padrão do PhotoSwipe).
+  const titulos = Object.fromEntries(
+    Object.entries({
+      closeTitle: rotulos.fechar,
+      zoomTitle: rotulos.zoom,
+      arrowPrevTitle: rotulos.anterior,
+      arrowNextTitle: rotulos.proxima,
+      errorMsg: rotulos.erro,
+    }).filter(([, valor]) => valor),
+  );
 
   const lightbox = new PhotoSwipeLightbox({
     dataSource: itens.map((li) => {
@@ -33,11 +49,7 @@ export function iniciarLightbox(lista: HTMLElement) {
     bgOpacity: 0.96,
     wheelToZoom: true,
     padding: { top: 24, bottom: 24, left: 8, right: 8 },
-    closeTitle: 'Fechar (Esc)',
-    zoomTitle: 'Ampliar',
-    arrowPrevTitle: 'Anterior',
-    arrowNextTitle: 'Próxima',
-    errorMsg: 'Não foi possível carregar a imagem.',
+    ...titulos,
   });
 
   // Miniatura já carregada como prévia e texto alternativo, lidos na hora de

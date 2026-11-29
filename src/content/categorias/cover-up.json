@@ -43,5 +43,85 @@
       "titulo": "Coração anatômico",
       "resumo": "Fechamento e cobertura, em andamento."
     }
+  },
+  "traducoes": {
+    "en": {
+      "slug": "cover-ups",
+      "titulo": "Cover-ups",
+      "descricao": "Old tattoos covered by a new design.",
+      "descricoes": {
+        "provisorio-01.jpg": "Healed cover-up: warrior on the shoulder",
+        "provisorio-02.jpg": "Scar camouflage: night scene on the leg",
+        "provisorio-03.jpg": "Cover-up: scene with a castle",
+        "provisorio-04.jpg": "Cover-up in progress",
+        "provisorio-05.jpg": "Cover-up with a house and the moon",
+        "provisorio-06.jpg": "Anatomical heart on the shoulder: sleeve + cover-up"
+      },
+      "info": {
+        "provisorio-01.jpg": {
+          "titulo": "Healed cover-up",
+          "resumo": "Cover-up based on AI-generated artwork. Healed in the photo."
+        },
+        "provisorio-02.jpg": {
+          "titulo": "Scar camouflage",
+          "resumo": "The client's first tattoo, camouflaging scars, in 3 sessions."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Without a sound",
+          "resumo": "A scene composed from several images, with freehand blur."
+        },
+        "provisorio-04.jpg": {
+          "titulo": "Sunflower cover-up",
+          "resumo": "In progress: one more session to finish."
+        },
+        "provisorio-05.jpg": {
+          "titulo": "Little house and moon",
+          "resumo": "In progress: 5 sessions done, 1 to go."
+        },
+        "provisorio-06.jpg": {
+          "titulo": "Anatomical heart",
+          "resumo": "Sleeve and cover-up, in progress."
+        }
+      }
+    },
+    "es": {
+      "slug": "cover-up",
+      "titulo": "Cover up",
+      "descricao": "Tatuajes antiguos cubiertos con un nuevo diseño.",
+      "descricoes": {
+        "provisorio-01.jpg": "Cover up cicatrizado: guerrero en el hombro",
+        "provisorio-02.jpg": "Camuflaje de cicatrices: escena nocturna en la pierna",
+        "provisorio-03.jpg": "Cover up: escenario con castillo",
+        "provisorio-04.jpg": "Cover up en proceso",
+        "provisorio-05.jpg": "Cover up con casa y luna",
+        "provisorio-06.jpg": "Corazón anatómico en el hombro: manga + cover up"
+      },
+      "info": {
+        "provisorio-01.jpg": {
+          "titulo": "Cover up cicatrizado",
+          "resumo": "Cover up a partir de un arte creado con inteligencia artificial. En la foto, cicatrizado."
+        },
+        "provisorio-02.jpg": {
+          "titulo": "Camuflaje de cicatrices",
+          "resumo": "Primer tatuaje del cliente, para disimular cicatrices, en 3 sesiones."
+        },
+        "provisorio-03.jpg": {
+          "titulo": "Sin hacer ruido",
+          "resumo": "Escenario compuesto a partir de varias imágenes, con desenfoque a mano alzada."
+        },
+        "provisorio-04.jpg": {
+          "titulo": "Cover up con girasol",
+          "resumo": "En proceso: falta una sesión para terminar."
+        },
+        "provisorio-05.jpg": {
+          "titulo": "Casita y luna",
+          "resumo": "En proceso: 5 sesiones hechas, falta 1."
+        },
+        "provisorio-06.jpg": {
+          "titulo": "Corazón anatómico",
+          "resumo": "Manga y cover up, en proceso."
+        }
+      }
+    }
   }
 }
