@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Orcamento from '../components/Orcamento.astro';
 import Cursos from '../components/Cursos.astro';
+import Patrocinio from '../components/Patrocinio.astro';
 import BotaoWhatsapp from '../components/BotaoWhatsapp.astro';
 import BotoesFoto from '../components/BotoesFoto.astro';
 import Icone from '../components/Icone.astro';
@@ -193,6 +194,8 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
       </div>
     </div>
   </section>
+
+  <Patrocinio />
 
   <Cursos />
 

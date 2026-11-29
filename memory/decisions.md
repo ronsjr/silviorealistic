@@ -102,12 +102,22 @@ Fotos casadas com os posts por imagem (dHash, distância 0) e pela capa em alta 
 | Menu lateral sem o título "Trabalhos" | A lista de categorias aparece direto, sem o título dourado acima (o rótulo "Trabalhos" fica só para leitores de tela). Demais itens e botões mantidos | Pedido do mantenedor. |
 | Barra do Astro | Mantida no dev (só aparece no `npm run dev`, não vai para produção) | O mantenedor quer aprender a usar. |
 
+## 2026-11-29 — Faixa de patrocínio
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Formato | Faixa pequena na home, entre "Sobre" e "Cursos" (não uma seção inteira): título "Patrocínio" em `--t-lg`, logo, papel ("Artista Pro Team"), uma frase e um link | Pedido do mantenedor: seção menor. Depois do "Sobre" porque completa a apresentação sem atrasar as fotos. |
+| Patrocínio, não "Intenze" | Coleção `patrocinios` (um JSON por marca); a faixa aceita várias e some sem nenhuma | O Silvio está aberto a outros patrocínios (não é exclusivo). Hoje só a Intenze. |
+| Prova do Pro Team | Link para o post da `@intenzebrazil` de 07/07/2025 ("Tattoos feitas pelos nossos artistas Pro Team"), em coautoria com o Silvio | Confirmação vinda da própria marca. Nos posts do Silvio, 76 de 99 legendas citam a Intenze (2021 a 2026), com "patrocínio" e #intenzeproteam. Na internet não há página pública do programa nem lista de artistas. |
+| Logo | Versão branca oficial do rodapé de intenzetattooink.com (403 x 92 px depois de cortar a margem transparente), cores originais mantidas | O Silvio tem autorização da marca. O site oficial foi achado pelo Linktree da conta `@intenzetattooink` (o domínio intenzeink.com está à venda). Não recolorir: marcas costumam vetar logo alterado. |
+| Outras marcas das legendas | Cheyenne (máquina), Kwadron (agulhas), Tropical Derme e Rattori ficam de fora | Só a Intenze aparece como patrocínio nas legendas; outras só com confirmação do Silvio. |
+
 ## Pendências
 
 - Texto da marca d'água definitivo.
 - Categorias, textos e fotos originais do Silvio. Marca d'água atual: `@silviorealistictattoo`.
 - Logo em alta resolução ou vetor (a atual tem 150 px).
-- Confirmar com o Silvio antes de usar no site: "artista patrocinado pela Intenze" (consta na página do curso dele). Os links da bio para a Intenze e o Monster Crawling estavam mortos em 2026-11-24.
+- Patrocínio confirmado (faixa "Patrocínio", 2026-11-29). Falta só a data de início, se o Silvio quiser mostrar ("desde ..."). O link da bio para o Monster Crawling estava morto em 2026-11-24.
 - Retrato para a seção Sobre.
 - Registrar o domínio novo e conectar ao GitHub Pages.
 - Node 20 saiu de suporte em abril de 2026. Quando o mantenedor decidir atualizar o Node da máquina, reavaliar a migração para o Astro mais recente.

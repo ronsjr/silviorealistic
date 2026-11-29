@@ -1,0 +1,146 @@
+---
+// Faixa "Patrocínio" da home, logo depois do "Sobre": de propósito menor que
+// uma seção normal (título menor, pouco respiro). Lista as marcas de
+// src/content/patrocinios/ (hoje só a Intenze). O Silvio não é exclusivo de
+// uma marca, então a faixa já aceita várias: uma por linha no celular, lado a
+// lado a partir de 48rem.
+// Logo oficial de cada marca, com as cores originais (não recolorir).
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+const patrocinios = (await getCollection('patrocinios')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+
+{
+  patrocinios.length > 0 && (
+    <section class="patrocinio" id="patrocinio" aria-labelledby="titulo-patrocinio">
+      <div class="contem grade">
+        <h2 id="titulo-patrocinio">Patrocínio</h2>
+        <ul class="marcas">
+          {patrocinios.map((patrocinio) => (
+            <li class="marca">
+              <Image
+                class="logo"
+                src={patrocinio.data.logo}
+                height={88}
+                alt={patrocinio.data.nome}
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="texto">
+                <p class="papel">{patrocinio.data.papel}</p>
+                <p class="descricao">{patrocinio.data.descricao}</p>
+                <a class="link" href={patrocinio.data.link} target="_blank" rel="noopener noreferrer">
+                  {patrocinio.data.rotuloLink}
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .patrocinio {
+    padding-block: 1.75rem 1.25rem;
+    border-block: 1px solid var(--grafite);
+    background: var(--carvao);
+  }
+
+  /* Menor que os títulos de seção (--t-secao): a faixa é um complemento do "Sobre". */
+  h2 {
+    font-size: var(--t-lg);
+    color: var(--ouro);
+    margin-bottom: 1rem;
+  }
+
+  .marcas {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .marca {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+
+  .logo {
+    width: auto;
+    height: 2.25rem;
+  }
+
+  .texto {
+    display: grid;
+    gap: 0.2rem;
+    justify-items: start;
+  }
+
+  .papel {
+    font-family: var(--fonte-titulo);
+    font-size: var(--t-lg);
+    line-height: 1.2;
+  }
+
+  .descricao {
+    color: var(--nevoa);
+    font-size: var(--t-sm);
+    line-height: 1.45;
+  }
+
+  /* Link de texto com área de toque de 44 px. */
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--ouro);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+    transition: color 0.18s;
+  }
+
+  .link:hover {
+    color: var(--osso);
+  }
+
+  /* Mesma grade do "Sobre" (título à esquerda, conteúdo à direita). */
+  @media (min-width: 48rem) {
+    .patrocinio {
+      padding-block: 1.75rem;
+    }
+
+    .grade {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    h2 {
+      margin-bottom: 0;
+    }
+
+    .marcas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 3rem;
+    }
+
+    .logo {
+      height: 2.75rem;
+    }
+  }
+
+  /* Logo ao lado do texto só no desktop; no tablet a coluna é estreita e o
+     link quebraria em duas linhas. */
+  @media (min-width: 64rem) {
+    .marca {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1.75rem;
+    }
+  }
+</style>

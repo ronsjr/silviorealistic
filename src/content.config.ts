@@ -44,4 +44,21 @@ const cursos = defineCollection({
     }),
 });
 
-export const collections = { categorias, cursos };
+// Um patrocinador = um arquivo JSON em src/content/patrocinios/ (faixa
+// "Patrocínio" da home, depois do "Sobre"). O logo é o oficial da marca, sem
+// alterar cores, em src/assets/patrocinio/. Sem nenhum arquivo, a faixa some.
+const patrocinios = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/patrocinios' }),
+  schema: ({ image }) =>
+    z.object({
+      nome: z.string(), // texto alternativo do logo
+      papel: z.string(), // ex.: "Artista Pro Team"
+      descricao: z.string(),
+      logo: image(),
+      link: z.string().url(),
+      rotuloLink: z.string(),
+      ordem: z.number(),
+    }),
+});
+
+export const collections = { categorias, cursos, patrocinios };

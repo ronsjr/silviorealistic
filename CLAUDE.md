@@ -45,6 +45,7 @@ Requer Node 20 (o da máquina de desenvolvimento). Sem Docker: o site é estáti
 - **Páginas de categoria**: sem o link de texto "Todos os trabalhos" acima do título; no lugar, um botão redondo com seta (←) na mesma linha do título, à direita, centralizado na altura da 1ª linha mesmo quando o título quebra; leva a `#trabalhos` da home. "Outras categorias": uma por linha, com o floreio ❧ em ouro como marcador e pouco espaço entre as linhas, no celular e no desktop.
 - **Voltar ao topo**: botão redondo fixo no canto inferior direito (componente `VoltarAoTopo`, no layout `Base`), visível sempre que o topo da página não está todo à vista (qualquer rolagem), em todas as páginas e tamanhos. No fim da página ele sobe o quanto o rodapé aparece (variável `--subir`), para não cobrir a faixa de crédito.
 - **Títulos de seção** ("Trabalhos", "Sobre", "Cursos e e-book", "Outras categorias") em ouro, no tamanho `--t-secao`.
+- **Faixa "Patrocínio"** (componente `Patrocinio`, na home entre "Sobre" e "Cursos"): de propósito menor que uma seção (título em ouro no `--t-lg`, pouco respiro, fundo Carvão entre linhas). Mesma grade do "Sobre" a partir de 48rem (título à esquerda); logo ao lado do texto só a partir de 64rem (no tablet, empilhado). Faixa de patrocínio e não só da Intenze: o Silvio não é exclusivo, então cada marca é um arquivo e a faixa aceita várias. Logo oficial com as cores originais (não recolorir).
 - Como as fotos são verticais, **não usar hero com foto horizontal em tela cheia** (corta a foto). Dois movimentos automáticos: a entrada do nome no hero e o carrossel da faixa de fotos no celular e no tablet (regra revista pelo mantenedor em 2026-11-29); nenhum com "reduzir movimento" ligado. Evitar rótulos em caixa-alta, numeração decorativa e setas nos botões.
 - **Rodapé** em todas as páginas: só a faixa de crédito "Copyright © ano Silvio Muniz | Powered by Raccoon Digital", no formato usado nos outros projetos do mantenedor (uma linha, fonte fluida). A linha com o nome e o Instagram saiu por ser repetitiva (pedido do mantenedor).
 - **Logo**: o arquivo recebido tem só 150 px, então não passa de ~80 px na tela (cabeçalho no topo da página; menu e ícones menores). **Não aparece no rodapé**. Pedir ao Silvio uma versão grande ou em vetor e rodar `npm run logo`.
@@ -70,6 +71,7 @@ Requer Node 20 (o da máquina de desenvolvimento). Sem Docker: o site é estáti
 - As imagens de teste (`teste-*.jpg`, geradas por `npm run imagens:teste`) foram removidas do repositório; o script continua disponível. Elas somem sozinhas de uma categoria que tenha fotos reais.
 - As fotos `provisorio-*.jpg` são **placeholders** tirados do perfil público do Instagram, até o Silvio mandar os originais. **Substituir pelas fotos reais** (e apagar estas, inclusive em `originals/`) assim que chegarem.
   - Todas vêm de posts do perfil, cada uma com o link do seu post (70 fotos em 2026-11-29). São montadas pelo `originals/_posts-instagram/ferramentas/montar-site.mjs` a partir do catálogo local (capa do post em alta; nos 3 cover ups com "COBERTURA" escrito na capa, um quadro do vídeo; nos 3 reels "PRO TEAM", recorte acima da faixa do patrocinador). Depois: `npm run imagens -- <categorias> --forcar`.
+- **Patrocínios**: `src/content/patrocinios/*.json` (`nome`, que vira o texto alternativo do logo, `papel`, `descricao`, `logo`, `link`, `rotuloLink`, `ordem`), com os logos em `src/assets/patrocinio/`. Hoje só a Intenze Tattoo Ink: o Silvio é artista Pro Team, confirmado pela própria marca num post da `@intenzebrazil` (07/07/2025, em coautoria com ele), que é o link da faixa. O Silvio tem autorização para usar o logo; a versão branca veio do site oficial (intenzetattooink.com), com o original em `originals/patrocinio/`.
 - **Cursos**: `src/content/cursos/*.json` (`tipo`, `titulo`, `descricao`, `link`, `capa`, `ordem`), com as capas em `src/assets/cursos/`. Títulos e descrições foram extraídos das páginas dos produtos na Hotmart (pontuação dos títulos ajustada) e os links são os da bio do Instagram, que levam à Hotmart. Aparecem na seção "Cursos e e-book" da home e no menu.
 
 ## Regras de imagens (obrigatórias)
@@ -112,10 +114,12 @@ silviorealistic/
 └── src/
     ├── assets/marca/logo.png           logo do estúdio (fundo transparente)
     ├── assets/cursos/                  capas dos cursos (extraídas da Hotmart)
+    ├── assets/patrocinio/              logos oficiais dos patrocinadores
     ├── assets/portfolio/<categoria>/   fotos publicáveis
-    ├── components/          Cabecalho, Rodape, Orcamento, Cursos, BotaoWhatsapp, BotoesFoto, VoltarAoTopo, Icone
+    ├── components/          Cabecalho, Rodape, Orcamento, Cursos, Patrocinio, BotaoWhatsapp, BotoesFoto, VoltarAoTopo, Icone
     ├── content/categorias/  uma categoria por JSON
     ├── content/cursos/      um curso ou e-book por JSON
+    ├── content/patrocinios/ um patrocinador por JSON
     ├── data/site.ts         nome, Instagram, WhatsApp, noindex
     ├── layouts/Base.astro
     ├── lib/                 url.ts, portfolio.ts, lightbox.ts, carrossel.ts
