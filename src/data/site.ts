@@ -8,9 +8,9 @@ export const site = {
     url: 'https://www.instagram.com/silviorealistictattoo/',
   },
   // Número de WhatsApp no formato internacional, só dígitos: 55 + DDD + número.
-  // Vazio até o Silvio confirmar qual número usar: enquanto vazio, o botão abre
-  // o WhatsApp com a mensagem pronta, sem destinatário definido.
-  whatsapp: '',
+  // Informado pelo mantenedor em 2026-11-29 (+55 21 98155-7164). Se ficar
+  // vazio, o botão abre o WhatsApp com a mensagem pronta, sem destinatário.
+  whatsapp: '5521981557164',
   mensagemWhatsapp: 'Olá, Silvio! Vi o seu portfólio e gostaria de fazer um orçamento.',
   // Site em construção: bloqueia a indexação em buscadores.
   // Mudar para false SÓ no lançamento.

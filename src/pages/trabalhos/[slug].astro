@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Orcamento from '../../components/Orcamento.astro';
 import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
-import { fotosDaCategoria } from '../../lib/portfolio';
+import BotoesFoto from '../../components/BotoesFoto.astro';
+import { fotosDaCategoria, linkDoPost, versaoAmpliada } from '../../lib/portfolio';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -24,16 +25,13 @@ export async function getStaticPaths() {
 const { categoria, outras } = Astro.props;
 const { titulo, descricao } = categoria.data;
 
-// Versão ampliada de cada foto, usada pelo lightbox (zoom com pinça e arrasto).
+// Para cada foto: o link do post no Instagram (ou o padrão da categoria) e a
+// versão ampliada, usada pelo lightbox (zoom com pinça e arrasto).
 const itens = await Promise.all(
   fotosDaCategoria(categoria.id).map(async (foto) => ({
     ...foto,
-    ampliada: await getImage({
-      src: foto.imagem,
-      width: Math.min(1600, foto.imagem.width),
-      format: 'webp',
-      quality: 82,
-    }),
+    instagram: linkDoPost(categoria.data, foto.nome),
+    ampliada: await versaoAmpliada(foto.imagem),
   })),
 );
 ---
@@ -51,11 +49,17 @@ const itens = await Promise.all(
         <ul class="galeria" id="galeria">
           {itens.map((foto, indice) => (
             <li>
+              {/* Clicar na foto leva ao post no Instagram. Sem link, ela amplia. */}
               <a
-                href={foto.ampliada.src}
-                data-pswp-width={foto.ampliada.attributes.width}
-                data-pswp-height={foto.ampliada.attributes.height}
-                aria-label={`Ampliar trabalho ${indice + 1} de ${itens.length}`}
+                class="foto"
+                href={foto.instagram ?? foto.ampliada.src}
+                {...(foto.instagram
+                  ? {
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                      'aria-label': `Ver o trabalho ${indice + 1} de ${itens.length} no Instagram`,
+                    }
+                  : { 'data-ampliar': '', 'aria-label': `Ampliar trabalho ${indice + 1} de ${itens.length}` })}
               >
                 <Image
                   src={foto.imagem}
@@ -66,6 +70,11 @@ const itens = await Promise.all(
                   decoding="async"
                 />
               </a>
+              <BotoesFoto
+                instagram={foto.instagram}
+                ampliada={foto.ampliada}
+                rotulo={`Ampliar trabalho ${indice + 1} de ${itens.length}`}
+              />
             </li>
           ))}
         </ul>
@@ -97,25 +106,11 @@ const itens = await Promise.all(
 </Base>
 
 <script>
-  import PhotoSwipeLightbox from 'photoswipe/lightbox';
-  import 'photoswipe/style.css';
+  import { iniciarLightbox } from '../../lib/lightbox';
 
-  if (document.querySelector('#galeria')) {
-    const lightbox = new PhotoSwipeLightbox({
-      gallery: '#galeria',
-      children: 'a',
-      pswpModule: () => import('photoswipe'),
-      bgOpacity: 0.96,
-      wheelToZoom: true,
-      padding: { top: 24, bottom: 24, left: 8, right: 8 },
-      closeTitle: 'Fechar (Esc)',
-      zoomTitle: 'Ampliar',
-      arrowPrevTitle: 'Anterior',
-      arrowNextTitle: 'Próxima',
-      errorMsg: 'Não foi possível carregar a imagem.',
-    });
-    lightbox.init();
-  }
+  // Clicar na foto leva ao Instagram; o botão "Ampliar" abre o lightbox.
+  const galeria = document.querySelector<HTMLElement>('#galeria');
+  if (galeria) iniciarLightbox(galeria);
 </script>
 
 <style>
@@ -159,11 +154,12 @@ const itens = await Promise.all(
   }
 
   .galeria li {
+    position: relative;
     break-inside: avoid;
     margin-bottom: 0.5rem;
   }
 
-  .galeria a {
+  .foto {
     display: block;
     border-radius: 2px;
     overflow: hidden;
@@ -176,7 +172,7 @@ const itens = await Promise.all(
     transition: filter 0.25s;
   }
 
-  .galeria a:hover img {
+  .foto:hover img {
     filter: brightness(1.12);
   }
 
@@ -192,7 +188,7 @@ const itens = await Promise.all(
   }
 
   .outras h2 {
-    font-size: var(--t-lg);
+    font-size: var(--t-secao);
     color: var(--ouro);
     margin-bottom: 1rem;
   }

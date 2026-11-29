@@ -42,9 +42,36 @@ Registro das decisões e do motivo. Conteúdo estritamente técnico (o repositó
 | Imagens de teste | Geradas localmente (`teste-*.jpg`) | Desenvolver o layout sem usar fotos de terceiros. Remover quando entrarem as reais. |
 | Deploy | GitHub Actions com `withastro/action` em Node 20 | A ação usa Node 24 por padrão; fixado em 20 para igualar o ambiente local. |
 
+## 2026-11-29 — Fluxo de publicação
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Aprovação antes de publicar | Alterações ficam locais (servidor `npm run dev`) até o mantenedor aprovar; só então commit e push na `main` | Pedido do mantenedor: o push na `main` publica direto no GitHub Pages, e ele quer ver o resultado antes. Mantido o deploy automático no push (sem mudar o workflow), porque o controle passa a ser o momento do push. |
+| Fotos por categoria | Cover up e Fechamentos com as capas dos stories dos destaques "COBERTURA" (27 stories) e "Fechamentos" (10) do Instagram; 15 selecionadas e recortadas. As 9 capas de reels foram todas para Realismo | Pedido do mantenedor. Sem login o Instagram entrega os dados do destaque (capa e vídeo de cada story, até 720x1280; usadas só as capas) mas **não** o link do post original dos stories compartilhados, então a classificação veio do destaque em que cada story está. O segundo destaque já pediu login na tela, mas os dados vieram na carga da página. Continua provisório: substituir pelos originais do Silvio. |
+| Botões no celular | Abaixo de 48rem, os botões da abertura, dos cursos e do orçamento ocupam a largura do conteúdo (`.acoes` vira grid); a partir de 48rem voltam ao tamanho natural | Pedido do mantenedor. Alvo de toque maior e alinhamento limpo no celular. |
+| Frase do orçamento | A partir de 48rem o parágrafo não tem o limite global de 62ch | Pedido do mantenedor: a frase quebrava de linha mesmo com espaço sobrando no desktop. |
+| Faixa de fotos da home | Só categorias com `destaqueNaHome` (hoje Realismo) e setas sobre a faixa abaixo de 64rem: botões redondos translúcidos (tinta 70%, contorno osso, hover ouro só com mouse), rolam uma foto por vez até a posição de encaixe, e a seta da ponta fica apagada (`aria-disabled`, para não perder o foco). Sem barra de rolagem | Pedido do mantenedor: as fotos de realismo colorido têm mais apelo, e o visitante não percebia que a faixa rola. Setas sobre as fotos (e não abaixo) porque abaixo da faixa ficariam fora da primeira tela do celular. |
+
+| Link de cada foto para o Instagram | Links por foto em `posts` (JSON da categoria) e `instagramPadrao` como reserva. Clicar na foto abre o post; botões de canto Instagram e Ampliar (PhotoSwipe aberto por `dataSource` + `loadAndOpen`, animando a partir da miniatura do `<li>`) | Pedido do mantenedor. Dados no JSON da categoria (e não no nome do arquivo) porque o script de imagens converte o nome para minúsculas e o código do post diferencia maiúsculas. Na faixa da home as fotos continuam levando à página da categoria. |
+| Realismo com links | As 9 fotos de Realismo trocadas pelas capas em alta das páginas dos posts (720 a 2268 px, antes 360 px), todas com link. Saiu a do carro (post fora dos 12 visíveis sem login) e a da luva azul (mesma tatuagem de um reel "PRO TEAM", que tem foto mais limpa). Entraram os dois "PRO TEAM", recortados acima da faixa do patrocinador | Pedido do mantenedor: trocar fotos sem link por outras com link, sem depender dele. |
+| Cover up e Fechamentos | Mantidas as fotos dos destaques, linkando para o próprio destaque (`instagramPadrao`) | Sem login o perfil mostra só os 12 posts mais recentes (a API pública responde 404, "mostrar mais" e a aba de reels não carregam além disso, e a busca na web não indexa os posts). Nenhum dos 12 é cover up ou fechamento (conferido pelas legendas). Substituir quando o mantenedor mandar a lista completa de links (extraída no Chrome logado dele). |
+| Tiles das categorias | Sem contador de trabalhos; respiro fixo (`--respiro`, 0,9rem e 1,25rem) e o nome reduz a fonte só quando não cabe (script com `ResizeObserver`; coluna `minmax(0, 1fr)` para o excesso ser medido no próprio nome) | Pedido do mantenedor: o contador ficava impreciso (há muito mais trabalhos) e "Fechamentos" cortava o "s" em alguns celulares. Conferido de 320 a 1440 px. |
+| Títulos de seção | Token `--t-secao` (26 px no celular a 36 px no desktop; antes 20 a 24 px) | Pedido do mantenedor: mais destaque. |
+| Rodapé | Só a faixa de crédito | Pedido do mantenedor: a linha com nome e Instagram ficava repetitiva. |
+| Botões da abertura | "Ver o Instagram" saiu da seção de orçamento e foi para a abertura da home, abaixo de "Ver trabalhos" (celular) ou ao lado dele (a partir de 48rem), com "Pedir orçamento" embaixo, na largura dos dois | Pedido do mantenedor ("passe o botão"). A seção de orçamento, que aparece também nas páginas de categoria, ficou só com o WhatsApp; lá as fotos já levam ao Instagram. |
+| Faixa da home com botões de canto | As fotos da faixa ganharam os mesmos botões da galeria e o clique leva ao post (antes levava à página da categoria). Botões em componente (`BotoesFoto`) e lightbox em função compartilhada (`src/lib/lightbox.ts`) | Pedido do mantenedor. Um único código para galeria e home. |
+| Número de WhatsApp | `5521981557164`, informado pelo mantenedor em 2026-11-29 | Era a pendência que impedia número real no código. O número já é público nas legendas dos posts do Silvio. |
+| Fotos a partir de links | Link recebido: tirar os parâmetros de rastreamento (`utm_source`, `evlk`), abrir a página do post sem login, conferir o dono e a legenda, ver a capa para escolher a categoria e seguir o fluxo do CLAUDE.md. Primeiro caso: `DXrPOX8tg4i` (retrato de pet, Realismo) | Pedido do mantenedor. O `evlk` identifica quem compartilhou o link; não vai para o site. |
+| Comando de coleta de links | Guardado em `dev-ops/_shared/instagram-coletar-links-perfil.md` (pasta do ecossistema, fora do repositório) e referenciado no CLAUDE.md. A 1ª versão falhou com "copy is not defined" (o `copy()` do console não existe dentro de função assíncrona); a atual guarda a lista em `window.linksInstagram` e a cópia é um 2º comando. Rolagem por `scrollIntoView` no último post (funciona também no modo celular do DevTools) | Pedido do mantenedor: será usado de novo e em outros projetos. |
+| Segundo link recebido | `DEkRPVtxX5g` foi enviado como "acho que realismo", mas a legenda diz "FECHAMENTO DE BRAÇO": entrou em Fechamentos, como 1ª foto (capa). É o braço com o carro em chamas que tinha saído de Realismo por falta de link | A legenda do post define a categoria. |
+
+### Links dos posts (Realismo)
+
+Fotos casadas com os posts por imagem (dHash, distância 0) e pela capa em alta da página de cada post, em 2026-11-29. Os links ficam em `src/content/categorias/realismo.json`. O reel `DEtW32WRvNr` (mesma tatuagem da `provisorio-03`) e o `DgNcatxtDYi` (mesma tatuagem da `provisorio-04`) ficaram de fora por repetirem trabalhos.
+
 ## Pendências
 
-- Número de WhatsApp de orçamento do Silvio (confirmar com ele) e o texto da marca d'água definitivo.
+- Texto da marca d'água definitivo.
 - Categorias, textos e fotos originais do Silvio. Marca d'água atual: `@silviorealistictattoo`.
 - Logo em alta resolução ou vetor (a atual tem 150 px).
 - Confirmar com o Silvio antes de usar no site: "artista patrocinado pela Intenze" (consta na página do curso dele). Os links da bio para a Intenze e o Monster Crawling estavam mortos em 2026-11-24.

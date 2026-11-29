@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 
 // Todas as fotos publicáveis ficam em src/assets/portfolio/<categoria>/.
 // Para ganhar uma foto nova basta colocá-la na pasta (via scripts/processar-imagens.mjs).
@@ -34,6 +35,32 @@ export function fotosDaCategoria(slug: string): Foto[] {
 
   const reais = todas.filter((foto) => !foto.nome.startsWith('teste-'));
   return reais.length > 0 ? reais : todas;
+}
+
+/**
+ * Link do post no Instagram de uma foto: o dela (campo "posts" da categoria)
+ * ou o padrão da categoria ("instagramPadrao").
+ */
+export function linkDoPost(
+  dados: { posts: Record<string, string>; instagramPadrao?: string },
+  nome: string,
+): string | undefined {
+  return dados.posts[nome] ?? dados.instagramPadrao;
+}
+
+/** Versão ampliada da foto (até 1600 px, WebP), usada pelo lightbox. */
+export async function versaoAmpliada(imagem: ImageMetadata) {
+  const ampliada = await getImage({
+    src: imagem,
+    width: Math.min(1600, imagem.width),
+    format: 'webp',
+    quality: 82,
+  });
+  return {
+    src: ampliada.src,
+    largura: Number(ampliada.attributes.width),
+    altura: Number(ampliada.attributes.height),
+  };
 }
 
 /**

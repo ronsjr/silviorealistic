@@ -49,7 +49,7 @@ const cursos = (await getCollection('cursos')).sort((a, b) => a.data.ordem - b.d
   }
 
   h2 {
-    font-size: var(--t-lg);
+    font-size: var(--t-secao);
     color: var(--ouro);
     margin-bottom: 1.25rem;
   }
@@ -94,13 +94,19 @@ const cursos = (await getCollection('cursos')).sort((a, b) => a.data.ordem - b.d
     color: var(--nevoa);
   }
 
+  /* No celular o botão ocupa a largura toda. */
   .texto .botao {
+    justify-self: stretch;
     margin-top: 0.5rem;
   }
 
   @media (min-width: 48rem) {
     .cursos {
       padding-block: 3rem 6rem;
+    }
+
+    .texto .botao {
+      justify-self: start;
     }
 
     .item {

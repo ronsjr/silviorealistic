@@ -1,0 +1,54 @@
+import PhotoSwipeLightbox from 'photoswipe/lightbox';
+import 'photoswipe/style.css';
+
+/**
+ * Lightbox (PhotoSwipe) das fotos de uma lista: um <li> por foto, cada um com
+ * os botões de canto (BotoesFoto). Abre pelo botão "Ampliar" ou, se a foto não
+ * tem link do Instagram, pelo clique nela ([data-ampliar]). O X do PhotoSwipe
+ * fecha.
+ */
+export function iniciarLightbox(lista: HTMLElement) {
+  const itens = [...lista.querySelectorAll<HTMLLIElement>(':scope > li')].filter((li) =>
+    li.querySelector('.ampliar'),
+  );
+  if (itens.length === 0) return;
+
+  const lightbox = new PhotoSwipeLightbox({
+    dataSource: itens.map((li) => {
+      const botao = li.querySelector<HTMLButtonElement>('.ampliar')!;
+      return {
+        src: botao.dataset.src,
+        width: Number(botao.dataset.largura),
+        height: Number(botao.dataset.altura),
+        // O <li> contém a miniatura: o PhotoSwipe anima a partir dela.
+        element: li,
+      };
+    }),
+    pswpModule: () => import('photoswipe'),
+    bgOpacity: 0.96,
+    wheelToZoom: true,
+    padding: { top: 24, bottom: 24, left: 8, right: 8 },
+    closeTitle: 'Fechar (Esc)',
+    zoomTitle: 'Ampliar',
+    arrowPrevTitle: 'Anterior',
+    arrowNextTitle: 'Próxima',
+    errorMsg: 'Não foi possível carregar a imagem.',
+  });
+
+  // Miniatura já carregada como prévia e texto alternativo, lidos na hora de
+  // abrir (as fotos usam carregamento preguiçoso).
+  lightbox.addFilter('itemData', (dados) => {
+    const img = (dados.element as HTMLElement | undefined)?.querySelector('img');
+    return img ? { ...dados, msrc: img.currentSrc || img.src, alt: img.alt } : dados;
+  });
+
+  lightbox.init();
+
+  itens.forEach((li, indice) => {
+    li.querySelector('.ampliar')?.addEventListener('click', () => lightbox.loadAndOpen(indice));
+    li.querySelector('[data-ampliar]')?.addEventListener('click', (evento) => {
+      evento.preventDefault();
+      lightbox.loadAndOpen(indice);
+    });
+  });
+}

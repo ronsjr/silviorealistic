@@ -25,7 +25,7 @@ Requer Node 20 (o da máquina de desenvolvimento). Sem Docker: o site é estáti
 
 - **Astro 5.x** (site estático, sem framework de UI), fixado na linha 5.18.x porque a máquina usa **Node 20** e o mantenedor não quer instalar nem trocar versões de Node. **Não atualizar para uma major nova do Astro** (a 7.x exige Node >= 22.23.4) sem decisão dele. No GitHub Actions usar também Node 20, igual ao local.
 - **CSS puro** com variáveis (design tokens em `src/styles/global.css`), mais estilos escopados em cada componente `.astro`. **Sem React e sem Tailwind**, por decisão.
-- JavaScript só onde é necessário: lightbox da galeria (**PhotoSwipe**, com zoom por pinça). O resto é HTML/CSS.
+- JavaScript só onde é necessário: lightbox da galeria (**PhotoSwipe**, com zoom por pinça), as setas da faixa de fotos da home e o ajuste do nome das categorias nos tiles. O resto é HTML/CSS.
 - Fontes **dentro do site** via Fontsource (Gloock nos títulos, Hanken Grotesk no texto, Cinzel no nome da marca), sem chamadas ao Google.
 - O `npm install` mostra um aviso de engine do `undici@8` (dependência interna do Astro usada só pelo recurso experimental de fontes, que não usamos). É inofensivo no Node 20.
 - Histórico e motivos das decisões: `memory/decisions.md`.
@@ -34,28 +34,39 @@ Requer Node 20 (o da máquina de desenvolvimento). Sem Docker: o site é estáti
 
 - **Mobile first**: o CSS base é o do celular e as telas maiores ampliam com `min-width` (48rem e 80rem). Alvos de toque com no mínimo 44 px. Respeitar `prefers-reduced-motion`.
 - **Tema escuro** e neutro, porque o trabalho do Silvio é **realismo colorido, muito vivo, em fotos verticais** (braços e pernas): a moldura não pode competir com as fotos. O fundo é um preto **quente**, derivado dos tons da logo (a umbra escura do emblema `#342711` clareia até o ouro `#d8b442`): Tinta `#13110d` (fundo), Carvão `#1c1913`, Grafite `#352e20` (linhas), Osso `#ece7dd` (texto), Névoa `#aaa292` (texto secundário). O **Ouro `#dfc053`** marca as ações: botão principal (cheio em ouro), títulos de seção, foco, hover e seleção. O site continua predominantemente escuro.
-- **Navegação**: cabeçalho fixo com a logo (grande no topo da página, encolhe ao rolar) e o **menu lateral** (`<dialog>` nativo, no componente `Cabecalho`) que lista todas as categorias de qualquer página. Não há botão de orçamento no cabeçalho: o pedido fica no corpo da página e no menu, então escala para muitas categorias sem exigir rolagem. A home mostra o trabalho logo na primeira tela: nome grande e fotos de destaque (faixa que se arrasta no celular, mosaico no desktop), depois as categorias em tiles com foto.
+- **Navegação**: cabeçalho fixo com a logo (grande no topo da página, encolhe ao rolar) e o **menu lateral** (`<dialog>` nativo, no componente `Cabecalho`) que lista todas as categorias de qualquer página. Não há botão de orçamento no cabeçalho: o pedido fica no corpo da página e no menu, então escala para muitas categorias sem exigir rolagem. A home mostra o trabalho logo na primeira tela: nome grande e fotos de destaque (faixa que se arrasta abaixo de 64rem, sem barra de rolagem e com setas para os lados que rolam uma foto por vez e se apagam nas pontas; mosaico no desktop), depois as categorias em tiles com foto. Os tiles mostram só o nome (sem contador de trabalhos, que seria impreciso), com respiro fixo dos dois lados (`--respiro`); se o nome não couber, um script reduz a fonte só daquele nome.
+- **Abertura da home**: botões "Ver trabalhos", "Ver o Instagram" e "Pedir orçamento" (WhatsApp). No celular, empilhados na largura toda; a partir de 48rem, os dois primeiros lado a lado (colunas iguais) e "Pedir orçamento" embaixo, na largura dos dois. A seção "Peça o seu orçamento" tem só o botão de WhatsApp.
+- **Fotos com link** (galeria `trabalhos/[slug]` e faixa da abertura da home): clicar na foto abre o post no Instagram (nova aba). Cada foto tem dois botões de canto (componente `BotoesFoto`): Instagram (atalho visual para o mesmo link) e Ampliar (abre o PhotoSwipe, com X para fechar; `src/lib/lightbox.ts`). Foto sem link amplia ao clicar.
+- **Títulos de seção** ("Trabalhos", "Sobre", "Cursos e e-book", "Outras categorias") em ouro, no tamanho `--t-secao`.
 - Como as fotos são verticais, **não usar hero com foto horizontal em tela cheia** (corta a foto). Um único movimento automático: a entrada do nome no hero. Evitar rótulos em caixa-alta, numeração decorativa e setas nos botões.
-- **Rodapé** em todas as páginas termina com a faixa de crédito "Copyright © ano Silvio Muniz | Powered by Raccoon Digital", no formato usado nos outros projetos do mantenedor (uma linha, fonte fluida).
-- **Logo**: o arquivo recebido tem só 150 px, então não passa de ~80 px na tela (cabeçalho no topo da página; menu e ícones menores). **Não aparece no rodapé** (lá só o nome). Pedir ao Silvio uma versão grande ou em vetor e rodar `npm run logo`.
-- **Nome da marca** ("SILVIO MUNIZ" no cabeçalho, menu e rodapé) em Cinzel, letras romanas como a faixa da logo; títulos em Gloock; texto em Hanken Grotesk.
+- **Rodapé** em todas as páginas: só a faixa de crédito "Copyright © ano Silvio Muniz | Powered by Raccoon Digital", no formato usado nos outros projetos do mantenedor (uma linha, fonte fluida). A linha com o nome e o Instagram saiu por ser repetitiva (pedido do mantenedor).
+- **Logo**: o arquivo recebido tem só 150 px, então não passa de ~80 px na tela (cabeçalho no topo da página; menu e ícones menores). **Não aparece no rodapé**. Pedir ao Silvio uma versão grande ou em vetor e rodar `npm run logo`.
+- **Nome da marca** ("SILVIO MUNIZ" no cabeçalho e no menu) em Cinzel, letras romanas como a faixa da logo; títulos em Gloock; texto em Hanken Grotesk.
 - Botões: cheio (Osso) com hover invertido, como o botão de WhatsApp de outros projetos do mantenedor. Classes globais `.botao` e `.botao--vazado`.
 
 ## Conteúdo
 
-- **Categorias**: um arquivo `src/content/categorias/<slug>.json` com `titulo`, `descricao` e `ordem`. O `<slug>` vira a URL (`/trabalhos/<slug>/`) e o nome da pasta de fotos.
-- **Fotos**: `src/assets/portfolio/<slug>/*.jpg`. Basta colocar o arquivo na pasta que ele aparece na galeria (ordem alfabética). A primeira foto da categoria é a capa do tile; a home mostra até 6 fotos de destaque (uma de cada categoria por rodada).
+- **Categorias**: um arquivo `src/content/categorias/<slug>.json` com `titulo`, `descricao`, `ordem` e, opcionais:
+  - `destaqueNaHome`: as fotos da categoria abastecem a faixa de abertura da home (hoje só Realismo, por ter mais apelo visual);
+  - `posts`: link do post no Instagram de cada foto (`"provisorio-01.jpg": "https://www.instagram.com/.../reel/CODIGO/"`);
+  - `instagramPadrao`: link usado pelas fotos sem post próprio (hoje, o destaque de stories da categoria).
+  O `<slug>` vira a URL (`/trabalhos/<slug>/`) e o nome da pasta de fotos.
+- **Lista de links do perfil**: o comando de console que coleta os links de todos os posts (rodado pelo mantenedor no Chrome logado) está em `scripts/coletar-links-instagram.js`, com o passo a passo no cabeçalho. Duas etapas: colar o arquivo no console (rola o perfil e guarda a lista em `window.linksInstagram`) e depois digitar `copy(linksInstagram)`. Para outros projetos, há uma cópia comentada em `dev-ops/_shared/instagram-coletar-links-perfil.md` (fora deste repositório); se mudar o comando, atualizar as duas.
+- **Adicionar foto a partir de um link de post** (fluxo combinado com o mantenedor). Tirar do link os parâmetros de rastreamento (tudo depois do `?`). Classificar pela legenda e pela capa (o mantenedor pode sugerir a categoria; a legenda manda: o primeiro "acho que realismo" era um fechamento de braço). a página do post abre sem login e traz a capa em alta (de 720 a ~2268 px) e a legenda. Baixar a capa para `originals/_posts-instagram/<codigo>.jpg`, copiar (recortada, se tiver faixa ou texto por cima) para `originals/<categoria>/provisorio-NN.jpg`, rodar `npm run imagens -- <categoria>` e registrar o link em `posts`.
+- **Fotos**: `src/assets/portfolio/<slug>/*.jpg`. Basta colocar o arquivo na pasta que ele aparece na galeria (ordem alfabética). A primeira foto da categoria é a capa do tile; a home mostra até 6 fotos de destaque, das categorias com `destaqueNaHome` (uma de cada por rodada).
 - **Dados gerais** (nome, Instagram, WhatsApp, `noindex`): `src/data/site.ts`.
 - As categorias atuais (Realismo, Cover up, Fechamentos) e seus textos são **provisórios**, inspirados nos destaques do Instagram. O Silvio define as definitivas.
 - As imagens de teste (`teste-*.jpg`, geradas por `npm run imagens:teste`) foram removidas do repositório; o script continua disponível. Elas somem sozinhas de uma categoria que tenha fotos reais.
-- As fotos `provisorio-*.jpg` são capas de reels baixadas do perfil público do Instagram (360 px), usadas **como placeholders** até o Silvio mandar os originais. A publicação foi autorizada pelo mantenedor em 2026-11-24. Estão distribuídas de forma arbitrária entre as 3 categorias provisórias. **Substituir pelas fotos reais** (e apagar estas) assim que chegarem.
+- As fotos `provisorio-*.jpg` são **placeholders** tirados do perfil público do Instagram, até o Silvio mandar os originais. **Substituir pelas fotos reais** (e apagar estas, inclusive em `originals/`) assim que chegarem.
+  - **Realismo** (10): capas em alta dos reels do perfil (9 dos 12 posts visíveis sem login e 1 enviado pelo mantenedor), cada uma com o link do seu post em `posts`. As `provisorio-03` e `-08` são reels "PRO TEAM" recortados acima da faixa do patrocinador. As `provisorio-01` e `-09` são a mesma tatuagem (Coringa: recém-feita e cicatrizada). Capas brutas em `originals/_posts-instagram/`.
+  - **Cover up** (8) e **Fechamentos** (7 das 8; a primeira, `DEkRPVtxX5g`, é um post com link enviado pelo mantenedor): capas dos stories dos destaques "COBERTURA" e "Fechamentos" (vídeos, 528 a 1170 px de largura), recortadas para tirar moldura de post compartilhado, figurinhas e textos. Autorizado pelo mantenedor em 2026-11-29. Sem login não dá para saber o post de origem, então essas fotos linkam para o destaque (`instagramPadrao`). **Substituir** por fotos de posts com link assim que o mantenedor mandar a lista de links do perfil. As capas brutas estão em `originals/_destaques-instagram/` e os recortes em `originals/cover-up/` e `originals/fechamentos/` (locais, fora do git).
 - **Cursos**: `src/content/cursos/*.json` (`tipo`, `titulo`, `descricao`, `link`, `capa`, `ordem`), com as capas em `src/assets/cursos/`. Títulos e descrições foram extraídos das páginas dos produtos na Hotmart (pontuação dos títulos ajustada) e os links são os da bio do Instagram, que levam à Hotmart. Aparecem na seção "Cursos e e-book" da home e no menu.
 
 ## Regras de imagens (obrigatórias)
 
 O repositório é público e o risco real é cópia indevida das fotos. Portanto:
 
-1. **Originais em alta resolução ficam só em `originals/`**, ignorada pelo git. Nunca commitar. As fotos vêm do próprio Silvio. Não raspar o Instagram; a única exceção são as capas provisórias descritas em "Conteúdo", baixadas uma vez, sem login, e a substituir.
+1. **Originais em alta resolução ficam só em `originals/`**, ignorada pelo git. Nunca commitar. As fotos vêm do próprio Silvio. Não raspar o Instagram em massa; as únicas exceções são as imagens provisórias descritas em "Conteúdo" (capas de posts e stories do perfil do Silvio, uma a uma, sem login), autorizadas pelo mantenedor.
 2. O fluxo é `originals/<categoria>/foto.jpg` → `npm run imagens` → `src/assets/portfolio/<categoria>/foto.jpg`. O script **remove todos os metadados** (inclusive GPS, validado em teste), aplica a rotação do EXIF, reduz para no máximo 1600 px e aplica **marca d'água** discreta (`@silviorealistictattoo`, mudável por `MARCA_DAGUA`). Aceita jpg, jpeg, png e webp.
 3. Só `src/assets/` é versionado. O Astro ainda converte para WebP no build.
 4. Sem licença open source no repositório (todos os direitos reservados por padrão).
@@ -64,14 +75,15 @@ O repositório é público e o risco real é cópia indevida das fotos. Portanto
 ## Contato
 
 - Apenas **botões de WhatsApp** (link `wa.me`, não flutuante) e **link do Instagram**. Sem formulário e sem backend.
-- O número de WhatsApp fica em `src/data/site.ts` e está **vazio** até o Silvio confirmar qual usar. Não colocar número real no código sem essa confirmação.
+- O número de WhatsApp fica em `src/data/site.ts`: +55 21 98155-7164, informado pelo mantenedor em 2026-11-29 (é o mesmo das legendas dos posts do Silvio). Os botões abrem o WhatsApp com a mensagem pronta.
 
 ## Hospedagem e deploy
 
 - **GitHub Pages**, com deploy por GitHub Actions (`.github/workflows/deploy.yml`) a cada push na `main`.
+- **Publicar só com aprovação (regra obrigatória)**: como o push na `main` vai direto para produção, o Claude **não faz commit nem push sem o "pode publicar" explícito do mantenedor**, a cada rodada de alterações (uma aprovação não vale para a próxima). Fluxo: alterar os arquivos → deixar o `npm run dev` rodando e passar o link local (http://localhost:4321/silviorealistic/) → o mantenedor confere → ajustes, se houver → após a aprovação, `npm run build` para garantir que o build passa, depois commit e push. Para conferir o resultado final igual ao de produção: `npm run build` + `npm run preview`.
 - URL provisória: `https://ronsjr.github.io/silviorealistic/`. Por isso o `astro.config.mjs` usa `site` e `base`. Todos os links internos devem usar o helper `url()` de `src/lib/url.ts`.
 - Domínio: **ainda não existe**; será registrado um novo depois. O `silviorealistictattoo.com.br` (estacionado na Hostinger) **não será usado**. Ao conectar o novo: criar `public/CNAME`, ajustar `site`, remover `base` e apontar o DNS.
-- Enquanto o site estiver em construção: `noindex` ligado (flag em `src/data/site.ts`) e **nenhum número de WhatsApp real** no código. Desligar o `noindex` só no lançamento.
+- Enquanto o site estiver em construção: `noindex` ligado (flag em `src/data/site.ts`). Desligar o `noindex` só no lançamento.
 - Plano B se o GitHub Pages não servir: **Cloudflare Pages** (aceita repositório privado).
 
 ## CMS (futuro)
@@ -85,18 +97,18 @@ silviorealistic/
 ├── CLAUDE.md
 ├── memory/                  decisões e contexto (versionado, só conteúdo técnico)
 ├── originals/               fotos originais, LOCAL, ignorada pelo git
-├── scripts/                 processar-imagens.mjs, gerar-imagens-teste.mjs, preparar-logo.mjs
+├── scripts/                 processar-imagens.mjs, gerar-imagens-teste.mjs, preparar-logo.mjs, coletar-links-instagram.js (console do Chrome)
 ├── public/                  favicon.png, apple-touch-icon.png (e CNAME no futuro)
 └── src/
     ├── assets/marca/logo.png           logo do estúdio (fundo transparente)
     ├── assets/cursos/                  capas dos cursos (extraídas da Hotmart)
     ├── assets/portfolio/<categoria>/   fotos publicáveis
-    ├── components/          Cabecalho, Rodape, Orcamento, Cursos, BotaoWhatsapp, Icone
+    ├── components/          Cabecalho, Rodape, Orcamento, Cursos, BotaoWhatsapp, BotoesFoto, Icone
     ├── content/categorias/  uma categoria por JSON
     ├── content/cursos/      um curso ou e-book por JSON
     ├── data/site.ts         nome, Instagram, WhatsApp, noindex
     ├── layouts/Base.astro
-    ├── lib/                 url.ts, portfolio.ts
+    ├── lib/                 url.ts, portfolio.ts, lightbox.ts
     ├── pages/               index, trabalhos/[slug], 404
     └── styles/global.css    tokens e estilos base
 ```

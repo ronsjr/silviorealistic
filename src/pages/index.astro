@@ -5,9 +5,11 @@ import Base from '../layouts/Base.astro';
 import Orcamento from '../components/Orcamento.astro';
 import Cursos from '../components/Cursos.astro';
 import BotaoWhatsapp from '../components/BotaoWhatsapp.astro';
+import BotoesFoto from '../components/BotoesFoto.astro';
+import Icone from '../components/Icone.astro';
 import { site } from '../data/site';
 import { url } from '../lib/url';
-import { fotosDaCategoria, destaquesDaHome } from '../lib/portfolio';
+import { fotosDaCategoria, destaquesDaHome, linkDoPost, versaoAmpliada } from '../lib/portfolio';
 
 const categorias = (await getCollection('categorias')).sort((a, b) => a.data.ordem - b.data.ordem);
 
@@ -21,7 +23,20 @@ const lista = categorias.map((categoria) => {
   };
 });
 
-const destaques = destaquesDaHome(lista.map(({ id, titulo }) => ({ id, titulo })));
+// Só as categorias marcadas com "destaqueNaHome" abastecem a faixa de abertura.
+// Cada foto leva o link do post no Instagram e a versão ampliada (lightbox).
+const dadosPorId = new Map(categorias.map((categoria) => [categoria.id, categoria.data]));
+const destaques = await Promise.all(
+  destaquesDaHome(
+    categorias
+      .filter((categoria) => categoria.data.destaqueNaHome)
+      .map((categoria) => ({ id: categoria.id, titulo: categoria.data.titulo })),
+  ).map(async (destaque) => ({
+    ...destaque,
+    instagram: linkDoPost(dadosPorId.get(destaque.categoriaId)!, destaque.nome),
+    ampliada: await versaoAmpliada(destaque.imagem),
+  })),
+);
 
 const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
 ---
@@ -35,30 +50,85 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
           <span class="linha"><span>{demaisNomes.join(' ')}</span></span>
         </h1>
         <p class="hero-sub">{site.descricao}</p>
+        <!-- Celular: os três empilhados. A partir de 48rem: "Ver trabalhos" e
+             "Ver o Instagram" lado a lado, "Pedir orçamento" embaixo, na largura dos dois. -->
         <div class="acoes">
           <a class="botao botao--vazado" href="#trabalhos">Ver trabalhos</a>
+          <a
+            class="botao botao--vazado"
+            href={site.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icone nome="instagram" />
+            <span>Ver o Instagram</span>
+          </a>
           <BotaoWhatsapp rotulo="Pedir orçamento" />
         </div>
       </div>
 
       {
         destaques.length > 0 && (
-          <ul class="destaques" aria-label="Alguns trabalhos">
-            {destaques.map((destaque, indice) => (
-              <li style={`--i:${indice}`}>
-                <a href={url(`trabalhos/${destaque.categoriaId}/`)}>
-                  <Image
-                    src={destaque.imagem}
-                    widths={[360, 540, 720, 960]}
-                    sizes="(min-width: 64rem) 22vw, (min-width: 48rem) 34vw, 64vw"
-                    alt={`Trabalho de ${destaque.categoria}`}
-                    loading={indice < 3 ? 'eager' : 'lazy'}
-                    decoding="async"
+          <div class="carrossel">
+            <ul class="destaques" id="destaques" aria-label="Alguns trabalhos">
+              {destaques.map((destaque, indice) => (
+                <li style={`--i:${indice}`}>
+                  {/* Como na galeria: a foto leva ao post; os cantos ampliam ou levam ao Instagram. */}
+                  <a
+                    class="foto"
+                    href={destaque.instagram ?? destaque.ampliada.src}
+                    {...(destaque.instagram
+                      ? {
+                          target: '_blank',
+                          rel: 'noopener noreferrer',
+                          'aria-label': `Ver o trabalho ${indice + 1} de ${destaques.length} no Instagram`,
+                        }
+                      : {
+                          'data-ampliar': '',
+                          'aria-label': `Ampliar trabalho ${indice + 1} de ${destaques.length}`,
+                        })}
+                  >
+                    <Image
+                      src={destaque.imagem}
+                      widths={[360, 540, 720, 960]}
+                      sizes="(min-width: 64rem) 22vw, (min-width: 48rem) 34vw, 64vw"
+                      alt={`Trabalho de ${destaque.categoria}`}
+                      loading={indice < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </a>
+                  <BotoesFoto
+                    instagram={destaque.instagram}
+                    ampliada={destaque.ampliada}
+                    rotulo={`Ampliar trabalho ${indice + 1} de ${destaques.length}`}
                   />
-                </a>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              class="seta seta--anterior"
+              data-direcao="-1"
+              aria-controls="destaques"
+              aria-label="Fotos anteriores"
+              aria-disabled="true"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                <path d="m14.5 6-6 6 6 6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="seta seta--proxima"
+              data-direcao="1"
+              aria-controls="destaques"
+              aria-label="Próximas fotos"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                <path d="m9.5 6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
         )
       }
     </div>
@@ -87,11 +157,7 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
                 )}
                 <span class="tile-texto">
                   <span class="tile-nome">{categoria.titulo}</span>
-                  <span class="tile-total">
-                    {categoria.total > 0
-                      ? `${categoria.total} ${categoria.total === 1 ? 'trabalho' : 'trabalhos'}`
-                      : 'Em breve'}
-                  </span>
+                  {categoria.total === 0 && <span class="tile-total">Em breve</span>}
                 </span>
               </a>
             </li>
@@ -120,6 +186,68 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
 
   <Orcamento />
 </Base>
+
+<script>
+  import { iniciarLightbox } from '../lib/lightbox';
+
+  // Setas da faixa de fotos da abertura: cada clique rola uma foto; a seta
+  // da ponta alcançada fica apagada (aria-disabled, para não perder o foco).
+  const faixa = document.querySelector<HTMLElement>('#destaques');
+  const setas = document.querySelectorAll<HTMLButtonElement>('.seta');
+
+  if (faixa) {
+    // Fotos da faixa: clique leva ao Instagram; botão "Ampliar" abre o lightbox.
+    iniciarLightbox(faixa);
+
+    const atualiza = () => {
+      const fim = faixa.scrollWidth - faixa.clientWidth - 2;
+      setas.forEach((seta) => {
+        const naPonta = Number(seta.dataset.direcao) < 0 ? faixa.scrollLeft <= 2 : faixa.scrollLeft >= fim;
+        seta.setAttribute('aria-disabled', String(naPonta));
+      });
+    };
+
+    setas.forEach((seta) =>
+      seta.addEventListener('click', () => {
+        if (seta.getAttribute('aria-disabled') === 'true') return;
+        // Posição de rolagem em que cada foto fica alinhada no início da faixa.
+        const fotos = [...faixa.children] as HTMLElement[];
+        const posicoes = fotos.map((foto) => foto.offsetLeft - fotos[0].offsetLeft);
+        const atual = faixa.scrollLeft;
+        const destino =
+          Number(seta.dataset.direcao) > 0
+            ? (posicoes.find((p) => p > atual + 2) ?? faixa.scrollWidth)
+            : (posicoes.filter((p) => p < atual - 2).pop() ?? 0);
+        const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        faixa.scrollTo({ left: destino, behavior: suave ? 'smooth' : 'auto' });
+      }),
+    );
+
+    faixa.addEventListener('scroll', atualiza, { passive: true });
+    addEventListener('resize', atualiza);
+    atualiza();
+  }
+
+  // Nome da categoria sobre a capa: se não couber entre os respiros, reduz a
+  // fonte só daquele nome (a palavra nunca é cortada nem quebrada).
+  const grade = document.querySelector<HTMLElement>('.grade');
+  const nomes = document.querySelectorAll<HTMLElement>('.tile-nome');
+
+  const encaixa = () =>
+    nomes.forEach((nome) => {
+      nome.style.fontSize = '';
+      for (let i = 0; i < 4 && nome.scrollWidth > nome.clientWidth; i++) {
+        const atual = parseFloat(getComputedStyle(nome).fontSize);
+        const proporcao = nome.clientWidth / nome.scrollWidth;
+        nome.style.fontSize = `${Math.floor(atual * proporcao * 10) / 10 - 0.2}px`;
+      }
+    });
+
+  if (grade && nomes.length > 0) {
+    document.fonts.ready.then(encaixa);
+    new ResizeObserver(encaixa).observe(grade);
+  }
+</script>
 
 <style>
   /* ---------- Hero ---------- */
@@ -160,8 +288,23 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
     max-width: 28ch;
   }
 
+  /* No celular os botões ocupam a largura toda (itens de grid se esticam). */
   .hero .acoes {
+    display: grid;
     margin-top: 0.5rem;
+  }
+
+  /* A partir de 48rem: duas colunas iguais (largura do maior botão) e o
+     último botão ("Pedir orçamento") ocupando as duas. */
+  @media (min-width: 48rem) {
+    .hero .acoes {
+      grid-template-columns: repeat(2, 1fr);
+      width: fit-content;
+    }
+
+    .hero .acoes > :global(:last-child) {
+      grid-column: 1 / -1;
+    }
   }
 
   /* Fotos de abertura: faixa que se arrasta no celular, mosaico no desktop. */
@@ -182,11 +325,12 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
   }
 
   .destaques li {
+    position: relative;
     flex: 0 0 64%;
     scroll-snap-align: start;
   }
 
-  .destaques a {
+  .destaques .foto {
     display: block;
     aspect-ratio: 3 / 4;
     overflow: hidden;
@@ -198,6 +342,66 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Setas da faixa (só enquanto ela rola, abaixo de 64rem): sinalizam que há
+     mais fotos para os lados e rolam uma foto por vez. Na ponta, a seta
+     daquele lado fica apagada. */
+  .carrossel {
+    position: relative;
+  }
+
+  .seta {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: -1.375rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--osso) 45%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tinta) 70%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--osso);
+    cursor: pointer;
+    transition:
+      opacity 0.2s,
+      border-color 0.18s,
+      color 0.18s;
+  }
+
+  .seta svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .seta--anterior {
+    left: 0.5rem;
+  }
+
+  .seta--proxima {
+    right: 0.5rem;
+  }
+
+  @media (hover: hover) {
+    .seta:hover {
+      border-color: var(--ouro);
+      color: var(--ouro);
+    }
+  }
+
+  .seta[aria-disabled='true'] {
+    opacity: 0.3;
+    border-color: color-mix(in srgb, var(--osso) 45%, transparent);
+    color: var(--osso);
+    cursor: default;
   }
 
   /* Único movimento automático da página: o nome sobe de dentro da máscara
@@ -220,6 +424,10 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
     .destaques li {
       animation: surge 0.9s ease both;
       animation-delay: calc(0.35s + var(--i) * 0.09s);
+    }
+
+    .seta {
+      animation: surge 0.8s ease 0.7s backwards;
     }
   }
 
@@ -266,6 +474,10 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
     .destaques li:nth-child(3n + 2) {
       transform: translateY(2.5rem);
     }
+
+    .seta {
+      display: none;
+    }
   }
 
   /* ---------- Trabalhos (categorias) ---------- */
@@ -275,7 +487,7 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
 
   .trabalhos h2,
   .sobre h2 {
-    font-size: var(--t-lg);
+    font-size: var(--t-secao);
     color: var(--ouro);
     margin-bottom: 1.25rem;
   }
@@ -287,6 +499,8 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
   }
 
   .tile {
+    /* Respiro entre o nome da categoria e as bordas da foto (dos dois lados). */
+    --respiro: 0.9rem;
     position: relative;
     display: block;
     aspect-ratio: 3 / 4;
@@ -324,10 +538,14 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
     position: absolute;
     inset: auto 0 0 0;
     display: grid;
+    /* minmax(0, 1fr): a coluna nunca cresce além do respiro por causa de uma
+       palavra longa; o excesso fica no próprio nome, onde o script mede. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.15rem;
-    padding: 0.9rem;
+    padding: var(--respiro);
   }
 
+  /* Se o nome não couber, o script da página reduz a fonte só dele. */
   .tile-nome {
     font-family: var(--fonte-titulo);
     font-size: clamp(1.5rem, 1rem + 2.4vw, 2.5rem);
@@ -354,8 +572,8 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
       gap: 0.75rem;
     }
 
-    .tile-texto {
-      padding: 1.25rem;
+    .tile {
+      --respiro: 1.25rem;
     }
   }
 

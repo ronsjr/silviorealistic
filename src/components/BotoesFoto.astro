@@ -1,0 +1,103 @@
+---
+// Botões de canto de uma foto: Instagram (atalho visual para o post, que o
+// clique na foto já abre) e Ampliar (abre o lightbox; ver src/lib/lightbox.ts).
+// O <li> da foto precisa de position: relative.
+import Icone from './Icone.astro';
+
+interface Props {
+  instagram?: string;
+  ampliada: { src: string; largura: number; altura: number };
+  /** Rótulo acessível do botão Ampliar, ex.: "Ampliar trabalho 2 de 9". */
+  rotulo: string;
+}
+
+const { instagram, ampliada, rotulo } = Astro.props;
+---
+
+<div class="cantos">
+  {
+    instagram && (
+      <a
+        class="canto"
+        href={instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Ver no Instagram"
+        tabindex="-1"
+        aria-hidden="true"
+      >
+        <span class="circulo">
+          <Icone nome="instagram" tamanho={15} />
+        </span>
+      </a>
+    )
+  }
+  <button
+    type="button"
+    class="canto ampliar"
+    title="Ampliar"
+    aria-label={rotulo}
+    data-src={ampliada.src}
+    data-largura={ampliada.largura}
+    data-altura={ampliada.altura}
+  >
+    <span class="circulo">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path>
+      </svg>
+    </span>
+  </button>
+</div>
+
+<style>
+  /* Área de toque de 44 px, com o círculo visível menor para não cobrir a foto. */
+  .cantos {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    display: flex;
+  }
+
+  .canto {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--osso);
+    cursor: pointer;
+  }
+
+  .circulo {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid color-mix(in srgb, var(--osso) 40%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tinta) 70%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition:
+      border-color 0.18s,
+      color 0.18s;
+  }
+
+  .ampliar svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (hover: hover) {
+    .canto:hover .circulo {
+      border-color: var(--ouro);
+      color: var(--ouro);
+    }
+  }
+</style>

@@ -1,24 +1,14 @@
 ---
-import { site } from '../data/site';
 import BotaoWhatsapp from './BotaoWhatsapp.astro';
-import Icone from './Icone.astro';
 ---
 
+<!-- O botão "Ver o Instagram" fica no topo da home (pedido do mantenedor). -->
 <section class="orcamento" id="orcamento" aria-labelledby="titulo-orcamento">
   <div class="contem">
     <h2 id="titulo-orcamento">Peça o seu orçamento</h2>
     <p>Conte a ideia, o tamanho e o local do corpo. O Silvio responde pelo WhatsApp.</p>
     <div class="acoes">
       <BotaoWhatsapp />
-      <a
-        class="botao botao--vazado"
-        href={site.instagram.url}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Icone nome="instagram" />
-        <span>Ver o Instagram</span>
-      </a>
     </div>
   </div>
 </section>
@@ -39,9 +29,23 @@ import Icone from './Icone.astro';
     margin-bottom: 2rem;
   }
 
+  /* No celular os botões ocupam a largura toda (itens de grid se esticam). */
+  .acoes {
+    display: grid;
+  }
+
   @media (min-width: 48rem) {
     .orcamento {
       padding-block: 6rem 7rem;
+    }
+
+    .acoes {
+      display: flex;
+    }
+
+    /* Sem o limite global de 62ch: a frase só quebra se faltar espaço. */
+    p {
+      max-width: none;
     }
   }
 </style>

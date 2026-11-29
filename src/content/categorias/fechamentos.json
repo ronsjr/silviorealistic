@@ -1,5 +1,9 @@
 {
   "titulo": "Fechamentos",
   "descricao": "Braços, pernas e costas fechados num único projeto.",
-  "ordem": 3
+  "ordem": 3,
+  "instagramPadrao": "https://www.instagram.com/stories/highlights/17984024756269592/",
+  "posts": {
+    "provisorio-01.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DEkRPVtxX5g/"
+  }
 }
