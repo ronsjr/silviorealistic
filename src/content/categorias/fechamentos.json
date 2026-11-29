@@ -2,8 +2,46 @@
   "titulo": "Fechamentos",
   "descricao": "Braços, pernas e costas fechados num único projeto.",
   "ordem": 3,
-  "instagramPadrao": "https://www.instagram.com/stories/highlights/17984024756269592/",
   "posts": {
-    "provisorio-01.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DEkRPVtxX5g/"
+    "provisorio-01.jpg": "https://www.instagram.com/silviorealistictattoo/reel/CcAYqj4grD9/",
+    "provisorio-02.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DEkRPVtxX5g/",
+    "provisorio-03.jpg": "https://www.instagram.com/silviorealistictattoo/reel/CwY_y8Qgqgw/",
+    "provisorio-04.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DBEKDb5xlPb/",
+    "provisorio-05.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DS0yfOmjdDQ/",
+    "provisorio-06.jpg": "https://www.instagram.com/silviorealistictattoo/reel/C-HPjfGxJeY/"
+  },
+  "descricoes": {
+    "provisorio-01.jpg": "Coringa (Joaquin Phoenix) nas costas: 35 h, 1º lugar",
+    "provisorio-02.jpg": "Braço fechado com carro em chamas",
+    "provisorio-03.jpg": "Braço fechado colorido (\"minha melhor obra\")",
+    "provisorio-04.jpg": "Costas: Coringa e Batman (\"Bathomer\")",
+    "provisorio-05.jpg": "Braço com coruja, mapa e bússola",
+    "provisorio-06.jpg": "Anjo (Fibonacci) nas costas"
+  },
+  "info": {
+    "provisorio-01.jpg": {
+      "titulo": "Joker (Joaquin Phoenix)",
+      "resumo": "Fechamento de costas feito em uma única sessão de 35 horas. 1º lugar em competição."
+    },
+    "provisorio-02.jpg": {
+      "titulo": "Fechamento de braço",
+      "resumo": "Conta a história de vida do cliente."
+    },
+    "provisorio-03.jpg": {
+      "titulo": "Minha melhor obra",
+      "resumo": "Braço fechado em realismo colorido."
+    },
+    "provisorio-04.jpg": {
+      "titulo": "Bathomer",
+      "resumo": "Costas com Coringa e Batman."
+    },
+    "provisorio-05.jpg": {
+      "titulo": "Esse braço conta uma história",
+      "resumo": "Cada parte do fechamento guarda lembranças de uma caminhada."
+    },
+    "provisorio-06.jpg": {
+      "titulo": "Anjo",
+      "resumo": "Costas em preto e branco, com composição na espiral de Fibonacci."
+    }
   }
 }

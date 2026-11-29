@@ -1,0 +1,36 @@
+{
+  "titulo": "Outros trabalhos",
+  "descricao": "Anime, restaurações e trabalhos em outros estilos.",
+  "ordem": 6,
+  "capa": "provisorio-01.jpg",
+  "posts": {
+    "provisorio-01.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DPeGJROjYTJ/",
+    "provisorio-02.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DWFt1netR9g/",
+    "provisorio-03.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DYTYSZ4NraM/",
+    "provisorio-04.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DT-Hl3wDb0j/"
+  },
+  "descricoes": {
+    "provisorio-01.jpg": "Naruto, feito em convenção",
+    "provisorio-02.jpg": "Restaurações em andamento",
+    "provisorio-03.jpg": "\"Si vis pacem\" em grafite",
+    "provisorio-04.jpg": "O Menino, a Toupeira, a Raposa e o Cavalo"
+  },
+  "info": {
+    "provisorio-01.jpg": {
+      "titulo": "Naruto",
+      "resumo": "Feito em evento de anime: 38 horas de trabalho."
+    },
+    "provisorio-02.jpg": {
+      "titulo": "Restaurações",
+      "resumo": "Restauração de tatuagem, em andamento."
+    },
+    "provisorio-03.jpg": {
+      "titulo": "Si vis pacem, para bellum",
+      "resumo": "\"Se queres paz, prepara-te para a guerra.\""
+    },
+    "provisorio-04.jpg": {
+      "titulo": "O Menino, a Toupeira, a Raposa e o Cavalo",
+      "resumo": "Personagens do livro de Charlie Mackesy."
+    }
+  }
+}

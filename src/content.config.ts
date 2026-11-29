@@ -7,6 +7,8 @@ import { glob } from 'astro/loaders';
 // "posts": link do post no Instagram de cada foto (nome do arquivo → URL).
 // "instagramPadrao": link usado pelas fotos sem post próprio (ex.: o destaque
 // de stories da categoria).
+// "capa": arquivo da foto do tile da categoria (sem ela, vale a 1ª da galeria).
+// "info": título e resumo de uma foto, mostrados pelo botão "i" (em teste).
 const categorias = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/categorias' }),
   schema: z.object({
@@ -14,8 +16,15 @@ const categorias = defineCollection({
     descricao: z.string(),
     ordem: z.number(),
     destaqueNaHome: z.boolean().default(false),
+    capa: z.string().optional(),
     posts: z.record(z.string(), z.string().url()).default({}),
+    // "descricoes": o que está em cada foto (nome do arquivo → texto), usado no
+    // texto alternativo (leitores de tela e buscadores; não aparece na tela).
+    descricoes: z.record(z.string(), z.string()).default({}),
     instagramPadrao: z.string().url().optional(),
+    info: z
+      .record(z.string(), z.object({ titulo: z.string(), resumo: z.string().optional() }))
+      .default({}),
   }),
 });
 

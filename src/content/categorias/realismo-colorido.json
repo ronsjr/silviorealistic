@@ -1,0 +1,196 @@
+{
+  "titulo": "Realismo colorido",
+  "descricao": "Retratos, personagens e animais em cores vivas, com volume, luz e textura.",
+  "ordem": 1,
+  "destaqueNaHome": true,
+  "capa": "provisorio-14.jpg",
+  "posts": {
+    "provisorio-01.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DVxHtnLjfqS/",
+    "provisorio-02.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DfPS7e6hCZb/",
+    "provisorio-03.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DgG0vALNpvu/",
+    "provisorio-04.jpg": "https://www.instagram.com/silviorealistictattoo/p/CbiK2WXKD3N/",
+    "provisorio-05.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DEq28OmRYRl/",
+    "provisorio-06.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DXjkLyfNonR/",
+    "provisorio-07.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DSMv7pqDoBR/",
+    "provisorio-08.jpg": "https://www.instagram.com/silviorealistictattoo/reel/CVzDxB2AqyC/",
+    "provisorio-09.jpg": "https://www.instagram.com/silviorealistictattoo/reel/C4-41GoLV1n/",
+    "provisorio-10.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DdZEIDzSM66/",
+    "provisorio-11.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DHOAjoZxUvY/",
+    "provisorio-12.jpg": "https://www.instagram.com/silviorealistictattoo/reel/CcDtDeLA31U/",
+    "provisorio-13.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DMlz1hKxvA6/",
+    "provisorio-14.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DFVUWFNxeWM/",
+    "provisorio-15.jpg": "https://www.instagram.com/silviorealistictattoo/reel/CSMpabnA2lt/",
+    "provisorio-16.jpg": "https://www.instagram.com/silviorealistictattoo/reel/C-nH6rfR0Mz/",
+    "provisorio-17.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DVvp8pHDYxy/",
+    "provisorio-18.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DJKnNWGRcIV/",
+    "provisorio-19.jpg": "https://www.instagram.com/silviorealistictattoo/reel/CSmF5saA_En/",
+    "provisorio-20.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DLzktFbRTRV/",
+    "provisorio-21.jpg": "https://www.instagram.com/silviorealistictattoo/reel/C9kURZ2xSe9/",
+    "provisorio-22.jpg": "https://www.instagram.com/silviorealistictattoo/reel/C-5ypzPRRHu/",
+    "provisorio-23.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DaT5V8MtPj2/",
+    "provisorio-24.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DZ-IDieNWK6/",
+    "provisorio-25.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DDdOXIzRcvJ/",
+    "provisorio-26.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DCfhmOKREK2/",
+    "provisorio-27.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DRwo9RrjT1_/",
+    "provisorio-28.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DXU7mU8MG5P/",
+    "provisorio-29.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DPrbRX0Deh-/",
+    "provisorio-30.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DSmgv19jofL/",
+    "provisorio-31.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DULIPNaDur0/",
+    "provisorio-32.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DDTLhanR6gF/"
+  },
+  "descricoes": {
+    "provisorio-01.jpg": "Coringa (Heath Ledger) na perna",
+    "provisorio-02.jpg": "Máscara",
+    "provisorio-03.jpg": "Kizaru (One Piece)",
+    "provisorio-04.jpg": "Van Gogh, Noite estrelada no ombro",
+    "provisorio-05.jpg": "Mulher com plástico",
+    "provisorio-06.jpg": "Wanda (Feiticeira Escarlate)",
+    "provisorio-07.jpg": "Leonardo da Vinci",
+    "provisorio-08.jpg": "Mulher com colar sob a água",
+    "provisorio-09.jpg": "Manon Bico Negro (Trono de Vidro)",
+    "provisorio-10.jpg": "Mão e rosto feminino",
+    "provisorio-11.jpg": "Retrato de menina como Arlequina",
+    "provisorio-12.jpg": "Mulher de óculos sob a água",
+    "provisorio-13.jpg": "Catrina (caveira mexicana)",
+    "provisorio-14.jpg": "Retrato feminino com crucifixo",
+    "provisorio-15.jpg": "Retrato do rapper Orochi",
+    "provisorio-16.jpg": "Retrato de senhora no peito",
+    "provisorio-17.jpg": "Tigre na perna",
+    "provisorio-18.jpg": "Mulher zumbi de olhos em brasa",
+    "provisorio-19.jpg": "Retrato feminino com fundo laranja",
+    "provisorio-20.jpg": "Índio com pizza",
+    "provisorio-21.jpg": "Urso na panturrilha",
+    "provisorio-22.jpg": "Retrato de menino",
+    "provisorio-23.jpg": "Gato de Cheshire (Alice)",
+    "provisorio-24.jpg": "Andorinhas e granada (casal)",
+    "provisorio-25.jpg": "Darth Maul",
+    "provisorio-26.jpg": "Neymar",
+    "provisorio-27.jpg": "Tigre no ombro",
+    "provisorio-28.jpg": "Retrato de menina de óculos",
+    "provisorio-29.jpg": "Criatura colorida na perna (projeto)",
+    "provisorio-30.jpg": "Macaco (Planeta dos Macacos)",
+    "provisorio-31.jpg": "Perna colorida feita em convenção",
+    "provisorio-32.jpg": "Kobe e criança, cicatrizado há 2 anos"
+  },
+  "info": {
+    "provisorio-01.jpg": {
+      "titulo": "Joker",
+      "resumo": "Realismo colorido em 4 sessões."
+    },
+    "provisorio-02.jpg": {
+      "titulo": "O Máskara",
+      "resumo": "Feito em convenção em São Paulo: 2 dias, 19 horas de trabalho."
+    },
+    "provisorio-03.jpg": {
+      "titulo": "Kizaru — Borsalino",
+      "resumo": "Personagem de One Piece, da cena do arco de Egghead."
+    },
+    "provisorio-04.jpg": {
+      "titulo": "Van Gogh — A Noite Estrelada",
+      "resumo": "Releitura da obra de Van Gogh, em 16 horas de trabalho."
+    },
+    "provisorio-05.jpg": {
+      "titulo": "Mulher com plástico",
+      "resumo": "Arte criada com inteligência artificial e tatuada em realismo colorido."
+    },
+    "provisorio-06.jpg": {
+      "titulo": "Wanda",
+      "resumo": "A Feiticeira Escarlate, da Marvel."
+    },
+    "provisorio-07.jpg": {
+      "titulo": "Leonardo da Vinci",
+      "resumo": "Retrato do artista e inventor do Renascimento."
+    },
+    "provisorio-08.jpg": {
+      "titulo": "Mulher sob a água",
+      "resumo": "32 horas de dedicação."
+    },
+    "provisorio-09.jpg": {
+      "titulo": "Manon Bico Negro",
+      "resumo": "Personagem do livro \"Trono de Vidro\"."
+    },
+    "provisorio-10.jpg": {
+      "titulo": "Rosto e mão",
+      "resumo": "27 horas de trabalho."
+    },
+    "provisorio-11.jpg": {
+      "titulo": "Arlequina",
+      "resumo": "Retrato a partir de fotografia, com características da personagem."
+    },
+    "provisorio-12.jpg": {
+      "titulo": "Mulher de óculos sob a água"
+    },
+    "provisorio-13.jpg": {
+      "titulo": "Catrina",
+      "resumo": "Feita em 3 sessões, a partir de arte criada com inteligência artificial."
+    },
+    "provisorio-14.jpg": {
+      "titulo": "Retrato com crucifixo",
+      "resumo": "Feito em convenção: 3 dias, 24 horas de trabalho, a partir de imagem criada com inteligência artificial."
+    },
+    "provisorio-15.jpg": {
+      "titulo": "Orochi",
+      "resumo": "Retrato do rapper."
+    },
+    "provisorio-16.jpg": {
+      "titulo": "Retrato a partir de fotografia",
+      "resumo": "10 horas de sessão."
+    },
+    "provisorio-17.jpg": {
+      "titulo": "Tigre"
+    },
+    "provisorio-18.jpg": {
+      "titulo": "Mulher zumbi"
+    },
+    "provisorio-19.jpg": {
+      "titulo": "Retrato com fundo laranja"
+    },
+    "provisorio-20.jpg": {
+      "titulo": "Índio",
+      "resumo": "Feito em 3 sessões. Na foto, 90% cicatrizado."
+    },
+    "provisorio-21.jpg": {
+      "titulo": "Urso"
+    },
+    "provisorio-22.jpg": {
+      "titulo": "Retrato de menino",
+      "resumo": "Retrato a partir de fotografia."
+    },
+    "provisorio-23.jpg": {
+      "titulo": "Gato de Alice",
+      "resumo": "O gato de \"Alice no País das Maravilhas\", em 2 sessões."
+    },
+    "provisorio-24.jpg": {
+      "titulo": "Ubi amor, ibi dolor",
+      "resumo": "Arte criada para um casal: \"onde há amor, há dor\"."
+    },
+    "provisorio-25.jpg": {
+      "titulo": "Darth Maul",
+      "resumo": "Personagem de Star Wars."
+    },
+    "provisorio-26.jpg": {
+      "titulo": "Neymar"
+    },
+    "provisorio-27.jpg": {
+      "titulo": "Tigre"
+    },
+    "provisorio-28.jpg": {
+      "titulo": "Retrato",
+      "resumo": "Feito em 2 sessões. Na foto, o rosto cicatrizado e o restante recém-feito."
+    },
+    "provisorio-29.jpg": {
+      "titulo": "Criatura colorida"
+    },
+    "provisorio-30.jpg": {
+      "titulo": "Macaco"
+    },
+    "provisorio-31.jpg": {
+      "titulo": "Perna colorida",
+      "resumo": "Feita em 3 dias seguidos em convenção. Na foto, cicatrizada."
+    },
+    "provisorio-32.jpg": {
+      "titulo": "Kobe Bryant",
+      "resumo": "Na foto, cicatrizado há 2 anos."
+    }
+  }
+}

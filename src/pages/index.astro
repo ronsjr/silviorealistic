@@ -9,19 +9,32 @@ import BotoesFoto from '../components/BotoesFoto.astro';
 import Icone from '../components/Icone.astro';
 import { site } from '../data/site';
 import { url } from '../lib/url';
-import { fotosDaCategoria, destaquesDaHome, linkDoPost, versaoAmpliada } from '../lib/portfolio';
+import {
+  colunasPara,
+  destaquesDaHome,
+  fotosDaCategoria,
+  linkDoPost,
+  textoAlternativo,
+  versaoAmpliada,
+} from '../lib/portfolio';
 
 const categorias = (await getCollection('categorias')).sort((a, b) => a.data.ordem - b.data.ordem);
 
+// Capa do tile: a foto indicada em "capa" no JSON da categoria (ex.: para não
+// repetir uma foto da faixa do topo) ou, sem ela, a primeira da galeria.
 const lista = categorias.map((categoria) => {
   const fotos = fotosDaCategoria(categoria.id);
+  const capa = fotos.find((foto) => foto.nome === categoria.data.capa) ?? fotos[0];
   return {
     id: categoria.id,
     titulo: categoria.data.titulo,
     total: fotos.length,
-    capa: fotos[0]?.imagem,
+    capa: capa?.imagem,
   };
 });
+
+// Colunas dos tiles conforme o número de categorias, para a última linha fechar.
+const colunasTiles = colunasPara(lista.length);
 
 // Só as categorias marcadas com "destaqueNaHome" abastecem a faixa de abertura.
 // Cada foto leva o link do post no Instagram e a versão ampliada (lightbox).
@@ -31,11 +44,17 @@ const destaques = await Promise.all(
     categorias
       .filter((categoria) => categoria.data.destaqueNaHome)
       .map((categoria) => ({ id: categoria.id, titulo: categoria.data.titulo })),
-  ).map(async (destaque) => ({
-    ...destaque,
-    instagram: linkDoPost(dadosPorId.get(destaque.categoriaId)!, destaque.nome),
-    ampliada: await versaoAmpliada(destaque.imagem),
-  })),
+  ).map(async (destaque, indice) => {
+    const dados = dadosPorId.get(destaque.categoriaId)!;
+    return {
+      ...destaque,
+      instagram: linkDoPost(dados, destaque.nome),
+      alt: textoAlternativo(dados, destaque.nome, site.nome, indice + 1),
+      descricao: dados.descricoes[destaque.nome],
+      info: dados.info[destaque.nome],
+      ampliada: await versaoAmpliada(destaque.imagem),
+    };
+  }),
 );
 
 const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
@@ -73,34 +92,24 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
             <ul class="destaques" id="destaques" aria-label="Alguns trabalhos">
               {destaques.map((destaque, indice) => (
                 <li style={`--i:${indice}`}>
-                  {/* Como na galeria: a foto leva ao post; os cantos ampliam ou levam ao Instagram. */}
-                  <a
-                    class="foto"
-                    href={destaque.instagram ?? destaque.ampliada.src}
-                    {...(destaque.instagram
-                      ? {
-                          target: '_blank',
-                          rel: 'noopener noreferrer',
-                          'aria-label': `Ver o trabalho ${indice + 1} de ${destaques.length} no Instagram`,
-                        }
-                      : {
-                          'data-ampliar': '',
-                          'aria-label': `Ampliar trabalho ${indice + 1} de ${destaques.length}`,
-                        })}
-                  >
+                  {/* Na faixa a foto não é link (tocar nela só pausa o carrossel);
+                      os botões de canto ampliam, mostram o "info" ou levam ao Instagram. */}
+                  <div class="foto">
                     <Image
                       src={destaque.imagem}
                       widths={[360, 540, 720, 960]}
                       sizes="(min-width: 64rem) 22vw, (min-width: 48rem) 34vw, 64vw"
-                      alt={`Trabalho de ${destaque.categoria}`}
+                      alt={destaque.alt}
                       loading={indice < 3 ? 'eager' : 'lazy'}
                       decoding="async"
                     />
-                  </a>
+                  </div>
                   <BotoesFoto
                     instagram={destaque.instagram}
                     ampliada={destaque.ampliada}
                     rotulo={`Ampliar trabalho ${indice + 1} de ${destaques.length}`}
+                    info={destaque.info}
+                    rotuloInstagram={`Ver no Instagram: ${destaque.descricao ?? `trabalho ${indice + 1} de ${destaques.length}`}`}
                   />
                 </li>
               ))}
@@ -137,7 +146,10 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
   <section class="trabalhos" id="trabalhos" aria-labelledby="titulo-trabalhos">
     <div class="contem">
       <h2 id="titulo-trabalhos">Trabalhos</h2>
-      <ul class="grade">
+      <ul
+        class="grade"
+        style={`--col-celular:${colunasTiles.celular};--col-tablet:${colunasTiles.tablet};--col-desktop:${colunasTiles.desktop}`}
+      >
         {
           lista.map((categoria) => (
             <li>
@@ -147,7 +159,7 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
                     class="tile-foto"
                     src={categoria.capa}
                     widths={[360, 540, 720]}
-                    sizes="(min-width: 80rem) 25vw, (min-width: 48rem) 33vw, 50vw"
+                    sizes={`(min-width: 80rem) ${Math.ceil(100 / colunasTiles.desktop)}vw, (min-width: 48rem) ${Math.ceil(100 / colunasTiles.tablet)}vw, 50vw`}
                     alt=""
                     loading="lazy"
                     decoding="async"
@@ -189,43 +201,17 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
 
 <script>
   import { iniciarLightbox } from '../lib/lightbox';
+  import { iniciarCarrossel } from '../lib/carrossel';
 
-  // Setas da faixa de fotos da abertura: cada clique rola uma foto; a seta
-  // da ponta alcançada fica apagada (aria-disabled, para não perder o foco).
+  // Faixa de fotos da abertura: "Ampliar" abre o lightbox (só as fotos
+  // originais; as cópias do carrossel apontam para elas) e, no celular e no
+  // tablet, a faixa anda sozinha como carrossel contínuo (src/lib/carrossel.ts).
   const faixa = document.querySelector<HTMLElement>('#destaques');
   const setas = document.querySelectorAll<HTMLButtonElement>('.seta');
 
   if (faixa) {
-    // Fotos da faixa: clique leva ao Instagram; botão "Ampliar" abre o lightbox.
-    iniciarLightbox(faixa);
-
-    const atualiza = () => {
-      const fim = faixa.scrollWidth - faixa.clientWidth - 2;
-      setas.forEach((seta) => {
-        const naPonta = Number(seta.dataset.direcao) < 0 ? faixa.scrollLeft <= 2 : faixa.scrollLeft >= fim;
-        seta.setAttribute('aria-disabled', String(naPonta));
-      });
-    };
-
-    setas.forEach((seta) =>
-      seta.addEventListener('click', () => {
-        if (seta.getAttribute('aria-disabled') === 'true') return;
-        // Posição de rolagem em que cada foto fica alinhada no início da faixa.
-        const fotos = [...faixa.children] as HTMLElement[];
-        const posicoes = fotos.map((foto) => foto.offsetLeft - fotos[0].offsetLeft);
-        const atual = faixa.scrollLeft;
-        const destino =
-          Number(seta.dataset.direcao) > 0
-            ? (posicoes.find((p) => p > atual + 2) ?? faixa.scrollWidth)
-            : (posicoes.filter((p) => p < atual - 2).pop() ?? 0);
-        const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-        faixa.scrollTo({ left: destino, behavior: suave ? 'smooth' : 'auto' });
-      }),
-    );
-
-    faixa.addEventListener('scroll', atualiza, { passive: true });
-    addEventListener('resize', atualiza);
-    atualiza();
+    const abrir = iniciarLightbox(faixa);
+    iniciarCarrossel(faixa, setas, abrir);
   }
 
   // Nome da categoria sobre a capa: se não couber entre os respiros, reduz a
@@ -338,7 +324,14 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
     background: var(--carvao);
   }
 
-  .destaques img {
+  /* Carrossel contínuo (celular e tablet): sem encaixe foto a foto, que
+     brigaria com o movimento. As cópias (para o giro sem fim) somem no
+     mosaico do desktop. */
+  .destaques.continuo {
+    scroll-snap-type: none;
+  }
+
+    .destaques img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -471,6 +464,10 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
       scroll-snap-type: none;
     }
 
+    .destaques li.copia {
+      display: none;
+    }
+
     .destaques li:nth-child(3n + 2) {
       transform: translateY(2.5rem);
     }
@@ -494,7 +491,8 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
 
   .grade {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    /* Colunas pelo número de categorias (colunasPara), para a última linha fechar. */
+    grid-template-columns: repeat(var(--col-celular), minmax(0, 1fr));
     gap: 0.5rem;
   }
 
@@ -568,7 +566,7 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
     }
 
     .grade {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(var(--col-tablet), minmax(0, 1fr));
       gap: 0.75rem;
     }
 
@@ -579,7 +577,7 @@ const [primeiroNome, ...demaisNomes] = site.nome.split(' ');
 
   @media (min-width: 80rem) {
     .grade {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(var(--col-desktop), minmax(0, 1fr));
     }
   }
 

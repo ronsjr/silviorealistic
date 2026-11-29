@@ -48,6 +48,34 @@ export function linkDoPost(
   return dados.posts[nome] ?? dados.instagramPadrao;
 }
 
+/**
+ * Texto alternativo de uma foto: o que ela mostra (campo "descricoes" da
+ * categoria), a categoria e o autor. Não aparece na tela, nem ao passar o
+ * mouse; serve a leitores de tela e buscadores.
+ */
+export function textoAlternativo(
+  dados: { titulo: string; descricoes: Record<string, string> },
+  nome: string,
+  autor: string,
+  posicao: number,
+): string {
+  const descricao = dados.descricoes[nome] ?? `Trabalho ${posicao}`;
+  return `${descricao} (${dados.titulo}), tatuagem de ${autor}`;
+}
+
+/**
+ * Colunas de uma grade (celular, tablet e desktop) escolhidas para que a última
+ * linha feche sem lacuna: o número de fotos precisa ser divisível por elas.
+ * Poucas fotos (até 8) usam no máximo 4 colunas; mais fotos, até 6.
+ */
+export function colunasPara(total: number) {
+  if (total < 2) return { celular: 1, tablet: 1, desktop: 1 };
+  const divisor = (opcoes: number[]) => opcoes.find((c) => total % c === 0);
+  const desktop = (total <= 8 ? divisor([4, 3, 2]) : divisor([5, 4, 6, 3])) ?? 4;
+  const tablet = divisor([4, 3, 2].filter((c) => c <= desktop)) ?? Math.min(3, desktop);
+  return { celular: 2, tablet, desktop };
+}
+
 /** Versão ampliada da foto (até 1600 px, WebP), usada pelo lightbox. */
 export async function versaoAmpliada(imagem: ImageMetadata) {
   const ampliada = await getImage({

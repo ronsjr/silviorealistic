@@ -5,7 +5,13 @@ import Base from '../../layouts/Base.astro';
 import Orcamento from '../../components/Orcamento.astro';
 import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
 import BotoesFoto from '../../components/BotoesFoto.astro';
-import { fotosDaCategoria, linkDoPost, versaoAmpliada } from '../../lib/portfolio';
+import {
+  fotosDaCategoria,
+  linkDoPost,
+  textoAlternativo,
+  versaoAmpliada,
+} from '../../lib/portfolio';
+import { site } from '../../data/site';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -23,24 +29,39 @@ export async function getStaticPaths() {
 }
 
 const { categoria, outras } = Astro.props;
-const { titulo, descricao } = categoria.data;
+const { titulo, descricao, descricoes, info } = categoria.data;
 
-// Para cada foto: o link do post no Instagram (ou o padrão da categoria) e a
-// versão ampliada, usada pelo lightbox (zoom com pinça e arrasto).
+// Para cada foto: o link do post no Instagram (ou o padrão da categoria), o
+// texto alternativo, o "info" (se houver) e a versão ampliada (lightbox).
 const itens = await Promise.all(
-  fotosDaCategoria(categoria.id).map(async (foto) => ({
+  fotosDaCategoria(categoria.id).map(async (foto, indice) => ({
     ...foto,
     instagram: linkDoPost(categoria.data, foto.nome),
+    alt: textoAlternativo(categoria.data, foto.nome, site.nome, indice + 1),
+    descricao: descricoes[foto.nome],
+    info: info[foto.nome],
     ampliada: await versaoAmpliada(foto.imagem),
   })),
 );
+
+// Grade de células iguais (9:16): 2 fotos por linha no celular, 4 no tablet e
+// 5 no desktop (a última linha pode ficar incompleta). Largura de cada foto
+// para o navegador escolher o tamanho do arquivo:
+const larguraImagem = '(min-width: 64rem) 15rem, (min-width: 48rem) 25vw, 50vw';
 ---
 
 <Base titulo={titulo} descricao={descricao}>
   <div class="pagina">
     <header class="contem topo-categoria">
-      <a class="voltar" href={url('#trabalhos')}>Todos os trabalhos</a>
-      <h1>{titulo}</h1>
+      <div class="titulo-linha">
+        <h1>{titulo}</h1>
+        {/* Voltar para "Trabalhos" na home; alinhado à 1ª linha do título. */}
+        <a class="voltar" href={url('#trabalhos')} aria-label="Voltar para todos os trabalhos" title="Todos os trabalhos">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+        </a>
+      </div>
       <p>{descricao}</p>
     </header>
 
@@ -57,15 +78,15 @@ const itens = await Promise.all(
                   ? {
                       target: '_blank',
                       rel: 'noopener noreferrer',
-                      'aria-label': `Ver o trabalho ${indice + 1} de ${itens.length} no Instagram`,
+                      'aria-label': `Ver no Instagram: ${foto.descricao ?? `trabalho ${indice + 1} de ${itens.length}`}`,
                     }
                   : { 'data-ampliar': '', 'aria-label': `Ampliar trabalho ${indice + 1} de ${itens.length}` })}
               >
                 <Image
                   src={foto.imagem}
                   widths={[320, 480, 640, 800]}
-                  sizes="(min-width: 80rem) 25vw, (min-width: 48rem) 33vw, 50vw"
-                  alt={`${titulo}: trabalho ${indice + 1}`}
+                  sizes={larguraImagem}
+                  alt={foto.alt}
                   loading={indice < 4 ? 'eager' : 'lazy'}
                   decoding="async"
                 />
@@ -74,6 +95,7 @@ const itens = await Promise.all(
                 instagram={foto.instagram}
                 ampliada={foto.ampliada}
                 rotulo={`Ampliar trabalho ${indice + 1} de ${itens.length}`}
+                info={foto.info}
               />
             </li>
           ))}
@@ -124,30 +146,62 @@ const itens = await Promise.all(
     padding-block: 2rem 2.5rem;
   }
 
-  .voltar {
-    justify-self: start;
-    color: var(--nevoa);
-    font-size: var(--t-sm);
-    text-decoration: none;
-    padding-block: 0.75rem;
-  }
-
-  .voltar:hover {
-    color: var(--osso);
+  /* Título e botão "voltar" na mesma linha; o botão fica centralizado na
+     altura da 1ª linha do título, mesmo que o título quebre em duas. */
+  .titulo-linha {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 1rem;
+    font-size: var(--t-2xl);
   }
 
   h1 {
-    font-size: var(--t-2xl);
+    font-size: 1em;
+  }
+
+  .voltar {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    /* 1.05em = altura de uma linha do h1 (line-height 1.05). */
+    margin-top: calc((1.05em - 2.75rem) / 2);
+    border: 1px solid color-mix(in srgb, var(--osso) 45%, transparent);
+    border-radius: 50%;
+    color: var(--osso);
+    text-decoration: none;
+    transition:
+      border-color 0.18s,
+      color 0.18s;
+  }
+
+  .voltar svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (hover: hover) {
+    .voltar:hover {
+      border-color: var(--ouro);
+      color: var(--ouro);
+    }
   }
 
   .topo-categoria p {
     color: var(--nevoa);
   }
 
-  /* Galeria em colunas (mosaico): cada foto mantém a proporção original. */
+  /* Galeria em grade de células iguais (9:16, o formato dos reels): 2 fotos
+     por linha no celular, 4 no tablet e 5 no desktop. A última linha pode
+     ficar incompleta (começa à esquerda). A foto inteira aparece no Ampliar. */
   .galeria {
-    columns: 2;
-    column-gap: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
     padding-inline: 0.5rem;
     max-width: 100rem;
     margin-inline: auto;
@@ -155,12 +209,11 @@ const itens = await Promise.all(
 
   .galeria li {
     position: relative;
-    break-inside: avoid;
-    margin-bottom: 0.5rem;
   }
 
   .foto {
     display: block;
+    aspect-ratio: 9 / 16;
     border-radius: 2px;
     overflow: hidden;
     background: var(--carvao);
@@ -168,7 +221,8 @@ const itens = await Promise.all(
 
   .galeria img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     transition: filter 0.25s;
   }
 
@@ -193,17 +247,32 @@ const itens = await Promise.all(
     margin-bottom: 1rem;
   }
 
+  /* Uma categoria por linha, com um floreio (❧) como marcador e pouco espaço
+     entre as linhas (celular e desktop). */
   .outras ul {
+    display: grid;
+    gap: 0;
+  }
+
+  .outras li {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .outras li::before {
+    content: '❧';
+    color: var(--ouro);
+    font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', serif;
+    font-size: 1.1rem;
+    line-height: 1;
   }
 
   .outras a {
     display: inline-block;
-    padding-block: 0.4rem;
+    padding-block: 0.3rem;
     font-family: var(--fonte-titulo);
-    font-size: var(--t-xl);
+    font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.6rem);
     text-decoration: none;
   }
 
@@ -216,20 +285,22 @@ const itens = await Promise.all(
       padding-block: 3rem 3.5rem;
     }
 
+    /* Tablet: 4 fotos por linha. */
     .galeria {
-      columns: 3;
-      column-gap: 0.75rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
       padding-inline: 0.75rem;
-    }
-
-    .galeria li {
-      margin-bottom: 0.75rem;
     }
   }
 
-  @media (min-width: 80rem) {
+  /* Desktop: 5 fotos por linha, na mesma largura e alinhamento do conteúdo
+     (começa à esquerda, junto do título). Cada foto fica com no máximo ~227 px
+     de largura, então não fica alta demais. */
+  @media (min-width: 64rem) {
     .galeria {
-      columns: 4;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      max-width: var(--larg-max);
+      padding-inline: var(--margem);
     }
   }
 </style>

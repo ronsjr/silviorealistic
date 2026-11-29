@@ -1,6 +1,7 @@
 ---
-// Botões de canto de uma foto: Instagram (atalho visual para o post, que o
-// clique na foto já abre) e Ampliar (abre o lightbox; ver src/lib/lightbox.ts).
+// Botões de canto de uma foto: Info (opcional: título e resumo da obra, em
+// teste), Instagram (atalho visual para o post, que o clique na foto já abre)
+// e Ampliar (abre o lightbox; ver src/lib/lightbox.ts).
 // O <li> da foto precisa de position: relative.
 import Icone from './Icone.astro';
 
@@ -9,12 +10,38 @@ interface Props {
   ampliada: { src: string; largura: number; altura: number };
   /** Rótulo acessível do botão Ampliar, ex.: "Ampliar trabalho 2 de 9". */
   rotulo: string;
+  info?: { titulo: string; resumo?: string };
+  /**
+   * Rótulo do botão do Instagram quando a foto NÃO é link (faixa da home): aí
+   * o botão é o caminho até o post e precisa ser acessível. Sem ele, o botão é
+   * só um atalho visual (o link da foto já leva ao mesmo post).
+   */
+  rotuloInstagram?: string;
 }
 
-const { instagram, ampliada, rotulo } = Astro.props;
+const { instagram, ampliada, rotulo, info, rotuloInstagram } = Astro.props;
+const idPainel = `info-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
 <div class="cantos">
+  {
+    info && (
+      <button
+        type="button"
+        class="canto abre-info"
+        title="Sobre esta obra"
+        aria-label={`Sobre esta obra: ${info.titulo}`}
+        aria-expanded="false"
+        aria-controls={idPainel}
+      >
+        <span class="circulo">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+            <path d="M12 10.5v8M12 5.8v.01" />
+          </svg>
+        </span>
+      </button>
+    )
+  }
   {
     instagram && (
       <a
@@ -23,8 +50,7 @@ const { instagram, ampliada, rotulo } = Astro.props;
         target="_blank"
         rel="noopener noreferrer"
         title="Ver no Instagram"
-        tabindex="-1"
-        aria-hidden="true"
+        {...(rotuloInstagram ? { 'aria-label': rotuloInstagram } : { tabindex: '-1', 'aria-hidden': 'true' })}
       >
         <span class="circulo">
           <Icone nome="instagram" tamanho={15} />
@@ -48,6 +74,48 @@ const { instagram, ampliada, rotulo } = Astro.props;
     </span>
   </button>
 </div>
+
+{
+  info && (
+    <div class="painel" id={idPainel} role="region" aria-label="Sobre esta obra" hidden>
+      <p class="painel-titulo">{info.titulo}</p>
+      {info.resumo && <p class="painel-resumo">{info.resumo}</p>}
+      <button type="button" class="painel-fechar" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+  )
+}
+
+<script>
+  // Painel "info": abre e fecha pelo botão "i", pelo X ou com Esc. Um só
+  // painel aberto por vez.
+  const fecha = (painel: HTMLElement) => {
+    painel.hidden = true;
+    document.querySelector(`[aria-controls="${painel.id}"]`)?.setAttribute('aria-expanded', 'false');
+  };
+
+  document.addEventListener('click', (evento) => {
+    const alvo = evento.target as HTMLElement;
+    const botao = alvo.closest<HTMLButtonElement>('.abre-info');
+    if (botao) {
+      const painel = document.getElementById(botao.getAttribute('aria-controls')!)!;
+      const abrir = painel.hidden;
+      document.querySelectorAll<HTMLElement>('.painel:not([hidden])').forEach(fecha);
+      painel.hidden = !abrir;
+      botao.setAttribute('aria-expanded', String(abrir));
+      return;
+    }
+    const fechar = alvo.closest('.painel-fechar');
+    if (fechar) fecha(fechar.closest<HTMLElement>('.painel')!);
+  });
+
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape') document.querySelectorAll<HTMLElement>('.painel:not([hidden])').forEach(fecha);
+  });
+</script>
 
 <style>
   /* Área de toque de 44 px, com o círculo visível menor para não cobrir a foto. */
@@ -86,7 +154,9 @@ const { instagram, ampliada, rotulo } = Astro.props;
       color 0.18s;
   }
 
-  .ampliar svg {
+  .ampliar svg,
+  .abre-info svg,
+  .painel-fechar svg {
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -94,10 +164,89 @@ const { instagram, ampliada, rotulo } = Astro.props;
     stroke-linejoin: round;
   }
 
+  /* "i" maior e mais grosso que os outros ícones (é só um traço e um ponto),
+     ainda dentro do círculo de 32 px. */
+  .abre-info svg {
+    stroke-width: 3;
+  }
+
+  .abre-info[aria-expanded='true'] .circulo {
+    border-color: var(--ouro);
+    color: var(--ouro);
+  }
+
   @media (hover: hover) {
     .canto:hover .circulo {
       border-color: var(--ouro);
       color: var(--ouro);
     }
+  }
+
+  /* Painel "info": só aparece quando o visitante pede, na parte de baixo da foto. */
+  .painel {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 2;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.7rem 2.5rem 0.75rem 0.75rem;
+    border-top: 1px solid var(--grafite);
+    border-radius: 0 0 2px 2px;
+    background: color-mix(in srgb, var(--tinta) 90%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .painel[hidden] {
+    display: none;
+  }
+
+  /* No celular a célula é estreita (2 colunas): texto menor para o painel
+     não cobrir a foto inteira. */
+  .painel-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 1.0625rem;
+    line-height: 1.15;
+  }
+
+  .painel-resumo {
+    color: var(--nevoa);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 48rem) {
+    .painel {
+      gap: 0.35rem;
+      padding: 0.9rem 2.75rem 0.9rem 0.9rem;
+    }
+
+    .painel-titulo {
+      font-size: var(--t-lg);
+    }
+
+    .painel-resumo {
+      font-size: var(--t-sm);
+      line-height: 1.45;
+    }
+  }
+
+  .painel-fechar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--nevoa);
+    cursor: pointer;
+  }
+
+  .painel-fechar:hover {
+    color: var(--osso);
   }
 </style>

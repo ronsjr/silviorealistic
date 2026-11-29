@@ -1,0 +1,91 @@
+---
+// Botão flutuante de voltar ao topo (canto inferior direito). Aparece assim
+// que a página sai do topo e some quando o topo volta a estar todo visível.
+---
+
+<a class="topo-botao" href="#conteudo" aria-label="Voltar ao topo da página" title="Voltar ao topo" data-oculto>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5M6 11l6-6 6 6"></path>
+  </svg>
+</a>
+
+<script>
+  const botao = document.querySelector<HTMLAnchorElement>('.topo-botao');
+
+  const rodape = document.querySelector<HTMLElement>('.rodape');
+
+  if (botao) {
+    const atualiza = () => {
+      // Disponível sempre que o topo não está 100% visível (qualquer rolagem).
+      botao.toggleAttribute('data-oculto', scrollY <= 0);
+      // No fim da página, sobe o quanto o rodapé aparece, para não cobri-lo.
+      const rodapeVisivel = rodape ? Math.max(0, innerHeight - rodape.getBoundingClientRect().top) : 0;
+      botao.style.setProperty('--subir', `${Math.round(rodapeVisivel)}px`);
+    };
+    addEventListener('scroll', atualiza, { passive: true });
+    addEventListener('resize', atualiza);
+    atualiza();
+
+    botao.addEventListener('click', (evento) => {
+      evento.preventDefault();
+      const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
+      // Leva o foco ao início (logo do cabeçalho), para quem navega pelo teclado.
+      document.querySelector<HTMLElement>('header a')?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .topo-botao {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    /* Abaixo do menu lateral (<dialog>) e do lightbox, acima das fotos. */
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid color-mix(in srgb, var(--osso) 45%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tinta) 75%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--osso);
+    /* --subir: altura do rodapé visível (definida pelo script). */
+    transform: translateY(calc(-1 * var(--subir, 0px)));
+    transition:
+      opacity 0.25s,
+      visibility 0.25s,
+      border-color 0.18s,
+      color 0.18s;
+  }
+
+  .topo-botao[data-oculto] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .topo-botao svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (hover: hover) {
+    .topo-botao:hover {
+      border-color: var(--ouro);
+      color: var(--ouro);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .topo-botao {
+      right: 1.5rem;
+      bottom: 1.5rem;
+    }
+  }
+</style>

@@ -69,6 +69,39 @@ Registro das decisões e do motivo. Conteúdo estritamente técnico (o repositó
 
 Fotos casadas com os posts por imagem (dHash, distância 0) e pela capa em alta da página de cada post, em 2026-11-29. Os links ficam em `src/content/categorias/realismo.json`. O reel `DEtW32WRvNr` (mesma tatuagem da `provisorio-03`) e o `DgNcatxtDYi` (mesma tatuagem da `provisorio-04`) ficaram de fora por repetirem trabalhos.
 
+## 2026-11-29 — Categorias a partir do Instagram
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Coleta | 99 posts do Silvio lidos sem login a partir da lista de links coletada pelo mantenedor (comando em `scripts/coletar-links-instagram.js`). Catálogo local em `originals/instagram-posts.md` (fora do git: as legendas citam clientes) | Ter todas as fotos com link para o post e material (legendas, títulos) para outros usos. |
+| Categorias | Realismo colorido (32), Realismo preto e branco (18), Fechamentos (6), Cover up (6), Pet (4) e Outros trabalhos (4: anime, restauração e outros estilos). Sem "reserva": todo trabalho terminado e sem repetição entra. Telas pintadas fora | Decisão do mantenedor, seguindo a divisão que o próprio Silvio usa numa legenda. Categorias pequenas juntas para não ter tiles com 1 foto. |
+| Capas dos tiles | Campo `capa` no JSON: Realismo colorido usa a 14ª foto (a 1ª, o Coringa, já está na faixa do topo), Pet a 5ª, Outros trabalhos o Naruto | Pedido do mantenedor: não repetir a foto da faixa no tile. |
+| Grade das galerias | Células iguais 9:16 e colunas pelo número de fotos (`colunasPara`), também nos tiles da home | Pedido do mantenedor: a última linha de cada grade sempre completa. Antes era um mosaico em colunas (alturas diferentes). A faixa do topo da home não mudou. |
+| Cover up com texto na capa | Quadro do próprio vídeo (1080x1920), capturado no navegador com canvas (o vídeo do reel é servido por MSE/blob e não bloqueia o canvas) | A capa tinha "COBERTURA" escrito no meio, incompatível com o design. |
+| Texto alternativo | Descrição da foto + categoria + autor | Confirmado que não aparece na tela nem ao passar o mouse (só o `title` aparece); ajuda buscadores e leitores de tela. |
+| Botão "info" | Em teste numa única foto (1ª de Fechamentos): painel com título e resumo na parte de baixo da foto, aberto pelo "i" | O mantenedor quer ver antes de decidir. Sem rótulo permanente sobre as fotos. |
+| Menu lateral | Saiu o item "Orçamento" | Repetia o botão "Pedir orçamento" do próprio menu. |
+| Grades ímpares | Saíram a "Reprodução de obra na mão" (preto e branco, 640 px) e o "Blake" (Pet, tatuagem pequena) | Aprovado pelo mantenedor, para a última linha fechar (18 e 4 fotos). |
+| Botão "info" aprovado | Visual aprovado (painel com título e resumo, aberto pelo "i"). Por enquanto só na 1ª foto de Fechamentos | Estender às demais exige título e resumo de cada foto. |
+| Nomes no menu e em "Outras categorias" | De `--t-xl` (até 44 px) para ~21 a 26 px; menu sem contador de fotos | Pedido do mantenedor: com nomes longos ("Realismo preto e branco") ficou grande demais. O contador saiu pelo mesmo motivo dos tiles (impreciso). |
+| Altura das fotos no desktop | A partir de 64rem, cada célula tem no máximo 15rem de largura (9:16 mantido, ~427 px de altura) e a grade fica centralizada | Pedido do mantenedor: com a largura livre as fotos chegavam a 600 a 800 px de altura. |
+| Ícone do botão "info" | "i" maior (19 px) e mais grosso (traço 3), no mesmo círculo de 32 px | Pedido do mantenedor: estava pouco visível. |
+| "Info" em todas as fotos | Título e resumo das 70 fotos das galerias (campo `info`, gerado pelo montador a partir de `INFO` em `classificacao.mjs`, local). Só fatos da legenda; sem nome de cliente nem @ de terceiros | Aprovado pelo mantenedor depois do teste numa foto. |
+| Topo das páginas de categoria | Saiu o link "Todos os trabalhos"; entrou um botão redondo com seta (←) à direita do título, alinhado à 1ª linha | Pedido do mantenedor: ganhar a linha inteira. Alinhamento pela 1ª linha calculado com `1.05em` (line-height do h1) no próprio contêiner, que tem o tamanho de fonte do título. |
+| Voltar ao topo | Botão fixo no canto inferior direito, visível depois de ~1 tela de rolagem | Pedido do mantenedor (padrão de sites no celular). Mantido também no desktop, onde as galerias são longas. |
+| "Outras categorias" no celular | Uma por linha, marcador ❧ (floreio tipográfico, remete a arabesco) em ouro, linhas de ~43 px | Pedido do mantenedor. O ❧ vem de fonte de símbolos do sistema; se o visual variar entre aparelhos, trocar por SVG. |
+| Fotos por linha (revisão) | Sem a regra de "última linha completa": 2 por linha no celular, 4 no tablet e 5 no desktop, alinhadas à esquerda com o conteúdo. Substitui as colunas por quantidade (`colunasPara` ficou só para os tiles da home) e o limite de 15rem centralizado | Pedido do mantenedor, depois de ver as fotos menores no desktop: cabem mais por linha. Tablet com 4 foi sugestão aceita. |
+| Voltar ao topo (revisão) | Visível a qualquer rolagem (antes, depois de ~1 tela) | Pedido do mantenedor: disponível sempre que o topo não está todo à vista. |
+| "Outras categorias" no desktop | Igual ao celular: uma por linha, com o floreio ❧ | Pedido do mantenedor. |
+| Ordem do Pet | "Flor e Zezinho" em 1º na galeria (e capa) | Pedido do mantenedor. |
+| "Info" na faixa do topo da home | As 6 fotos da faixa também têm o "i" (mesmos textos da galeria de Realismo colorido) | Pedido do mantenedor. |
+| Lista de cursos | Sem a linha depois do último curso | Pedido do mantenedor: sobrava, não há item depois. O divisor de seção antes de "Peça o seu orçamento" continua. |
+| Voltar ao topo no fim da página | Sobe a altura do rodapé visível, ficando logo acima da faixa de crédito | Pedido do mantenedor: o rodapé precisa ficar visível. |
+| Carrossel na faixa do topo | Celular e tablet (até 64rem): a faixa anda sozinha (~35 s por volta) e repete sem fim, rolando a própria faixa (arrastar e setas continuam). Pausa ao tocar, com "info"/foto ampliada abertos, fora da tela e em segundo plano; volta 3 s depois. Setas mantidas e sempre ativas. "Reduzir movimento": parada. Desktop: mosaico parado | Pedido do mantenedor. Mudou a regra de design de "um único movimento automático" (aprovado). Rolagem da própria faixa (e não animação CSS) para manter arraste e setas; posição fracionária guardada em variável porque o navegador arredonda o scrollLeft. Eventos de toque além dos de ponteiro, porque o navegador cancela o ponteiro quando o toque vira arraste. |
+| Foto da faixa sem link | Na faixa do topo, tocar na foto só pausa; o Instagram abre pelo botão de canto (acessível, com rótulo). Nas galerias, a foto continua levando ao post | Pedido do mantenedor: com a faixa em movimento, tocar na foto por acidente não pode tirar o visitante do site. |
+| Menu lateral sem o título "Trabalhos" | A lista de categorias aparece direto, sem o título dourado acima (o rótulo "Trabalhos" fica só para leitores de tela). Demais itens e botões mantidos | Pedido do mantenedor. |
+| Barra do Astro | Mantida no dev (só aparece no `npm run dev`, não vai para produção) | O mantenedor quer aprender a usar. |
+
 ## Pendências
 
 - Texto da marca d'água definitivo.

@@ -72,14 +72,16 @@ const categorias = (await getCollection('categorias'))
     </div>
 
     <nav aria-label="Principal">
-      <h2 class="menu-grupo">Trabalhos</h2>
-      <ul class="menu-categorias">
+      {/* Sem o título visível "Trabalhos" (pedido do mantenedor); o rótulo fica
+          só para leitores de tela. */}
+      <ul class="menu-categorias" aria-label="Trabalhos">
         {
           categorias.map((categoria) => (
             <li>
               <a href={url(`trabalhos/${categoria.id}/`)}>
                 <span class="nome">{categoria.titulo}</span>
-                <span class="total">{categoria.total > 0 ? categoria.total : 'em breve'}</span>
+                {/* Sem contador de fotos (impreciso: há muito mais trabalhos que os do site). */}
+                {categoria.total === 0 && <span class="total">em breve</span>}
               </a>
             </li>
           ))
@@ -89,7 +91,7 @@ const categorias = (await getCollection('categorias'))
       <ul class="menu-links">
         <li><a href={url('#sobre')}>Sobre</a></li>
         <li><a href={url('#cursos')}>Cursos</a></li>
-        <li><a href="#orcamento">Orçamento</a></li>
+        <!-- Sem item "Orçamento": o botão "Pedir orçamento" logo abaixo já cumpre o papel. -->
       </ul>
     </nav>
 
@@ -327,12 +329,6 @@ const categorias = (await getCollection('categorias'))
     color: var(--ouro);
   }
 
-  .menu-grupo {
-    margin-bottom: 0.5rem;
-    font-size: var(--t-base);
-    color: var(--ouro);
-  }
-
   .menu-categorias a {
     display: flex;
     align-items: baseline;
@@ -343,10 +339,11 @@ const categorias = (await getCollection('categorias'))
     text-decoration: none;
   }
 
+  /* Nomes longos ("Realismo preto e branco") cabem numa linha no celular. */
   .menu-categorias .nome {
     font-family: var(--fonte-titulo);
-    font-size: var(--t-xl);
-    line-height: 1.1;
+    font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.6rem);
+    line-height: 1.15;
     transition: color 0.18s;
   }
 

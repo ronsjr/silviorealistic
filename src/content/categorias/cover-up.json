@@ -1,6 +1,47 @@
 {
   "titulo": "Cover up",
   "descricao": "Tatuagens antigas cobertas por um novo desenho.",
-  "ordem": 2,
-  "instagramPadrao": "https://www.instagram.com/stories/highlights/18026904745746878/"
+  "ordem": 4,
+  "posts": {
+    "provisorio-01.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DEr_xDuxWw9/",
+    "provisorio-02.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DJO4w_nx8IE/",
+    "provisorio-03.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DbGJJWbhHI9/",
+    "provisorio-04.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DbUX4zBtjRz/",
+    "provisorio-05.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DcrHi53sMsa/",
+    "provisorio-06.jpg": "https://www.instagram.com/silviorealistictattoo/reel/C_E9haDRMwH/"
+  },
+  "descricoes": {
+    "provisorio-01.jpg": "Cobertura cicatrizada: guerreiro no ombro",
+    "provisorio-02.jpg": "Disfarce de cicatrizes: cena noturna na perna",
+    "provisorio-03.jpg": "Cobertura: cenário com castelo",
+    "provisorio-04.jpg": "Cobertura em andamento",
+    "provisorio-05.jpg": "Cobertura com casa e lua",
+    "provisorio-06.jpg": "Coração anatômico no ombro: fechamento + cobertura"
+  },
+  "info": {
+    "provisorio-01.jpg": {
+      "titulo": "Cobertura cicatrizada",
+      "resumo": "Cover up a partir de arte criada com inteligência artificial. Na foto, cicatrizado."
+    },
+    "provisorio-02.jpg": {
+      "titulo": "Disfarce de cicatrizes",
+      "resumo": "Primeira tatuagem do cliente, disfarçando cicatrizes, em 3 sessões."
+    },
+    "provisorio-03.jpg": {
+      "titulo": "Sem fazer barulho",
+      "resumo": "Cenário montado a partir de várias imagens, com desfoque livre."
+    },
+    "provisorio-04.jpg": {
+      "titulo": "Cobertura com girassol",
+      "resumo": "Em andamento: falta uma sessão para finalizar."
+    },
+    "provisorio-05.jpg": {
+      "titulo": "Casinha e lua",
+      "resumo": "Em andamento: 5 sessões feitas, falta 1."
+    },
+    "provisorio-06.jpg": {
+      "titulo": "Coração anatômico",
+      "resumo": "Fechamento e cobertura, em andamento."
+    }
+  }
 }

@@ -1,0 +1,110 @@
+{
+  "titulo": "Realismo preto e branco",
+  "descricao": "Retratos e cenas em tons de cinza, com contraste e profundidade.",
+  "ordem": 2,
+  "posts": {
+    "provisorio-01.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DCU-RsrRKv_/",
+    "provisorio-02.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DNshRv32pX3/",
+    "provisorio-03.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DMrEqByRi-l/",
+    "provisorio-04.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DH7N6XnRDFq/",
+    "provisorio-05.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DHN8wDoRJF5/",
+    "provisorio-06.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DF5Eswjxy7Q/",
+    "provisorio-07.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DEn7bNBx0KL/",
+    "provisorio-08.jpg": "https://www.instagram.com/silviorealistictattoo/reel/C19h9hhrSoM/",
+    "provisorio-09.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DborXsbtt3c/",
+    "provisorio-10.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DMJsByWxwSS/",
+    "provisorio-11.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DHioDkjxxE5/",
+    "provisorio-12.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DDswRMExQQC/",
+    "provisorio-13.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DJHuBmYRFIk/",
+    "provisorio-14.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DGnmvUoxy6k/",
+    "provisorio-15.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DDsuFIvxVyz/",
+    "provisorio-16.jpg": "https://www.instagram.com/silviorealistictattoo/reel/C7cB5ZDxitv/",
+    "provisorio-17.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DZqnja3td0g/",
+    "provisorio-18.jpg": "https://www.instagram.com/silviorealistictattoo/reel/DXU4ggaycC2/"
+  },
+  "descricoes": {
+    "provisorio-01.jpg": "Jesus",
+    "provisorio-02.jpg": "\"He is risen\" (jornal)",
+    "provisorio-03.jpg": "Elefante",
+    "provisorio-04.jpg": "Santos Dumont (Le Petit Journal)",
+    "provisorio-05.jpg": "Paraquedas",
+    "provisorio-06.jpg": "Mulher gritando com jornal",
+    "provisorio-07.jpg": "Lobo no ombro",
+    "provisorio-08.jpg": "Olho de leão (4 sessões)",
+    "provisorio-09.jpg": "Homenagem: dois retratos",
+    "provisorio-10.jpg": "Faraó de pedra (Egito)",
+    "provisorio-11.jpg": "Leão \"Liderança\"",
+    "provisorio-12.jpg": "Onça em tons de cinza",
+    "provisorio-13.jpg": "Frank (Donnie Darko)",
+    "provisorio-14.jpg": "Panda samurai cicatrizado",
+    "provisorio-15.jpg": "Águia",
+    "provisorio-16.jpg": "Onça e tigre cicatrizados (antebraço)",
+    "provisorio-17.jpg": "Ronin (samurai)",
+    "provisorio-18.jpg": "Família de leões"
+  },
+  "info": {
+    "provisorio-01.jpg": {
+      "titulo": "Jesus"
+    },
+    "provisorio-02.jpg": {
+      "titulo": "Ele vive!",
+      "resumo": "Manchete de jornal com o versículo Lucas 24:6."
+    },
+    "provisorio-03.jpg": {
+      "titulo": "Elefante"
+    },
+    "provisorio-04.jpg": {
+      "titulo": "Santos Dumont",
+      "resumo": "Homenagem ao pai da aviação, em página de jornal antigo."
+    },
+    "provisorio-05.jpg": {
+      "titulo": "Paraquedas"
+    },
+    "provisorio-06.jpg": {
+      "titulo": "Mulher gritando com jornal"
+    },
+    "provisorio-07.jpg": {
+      "titulo": "Lobo"
+    },
+    "provisorio-08.jpg": {
+      "titulo": "Leão",
+      "resumo": "Feito em 4 sessões."
+    },
+    "provisorio-09.jpg": {
+      "titulo": "Homenagem",
+      "resumo": "Dois retratos, em 2 sessões."
+    },
+    "provisorio-10.jpg": {
+      "titulo": "Faraó de pedra"
+    },
+    "provisorio-11.jpg": {
+      "titulo": "Força e liderança"
+    },
+    "provisorio-12.jpg": {
+      "titulo": "Onça",
+      "resumo": "Tons de cinza em pele morena."
+    },
+    "provisorio-13.jpg": {
+      "titulo": "Frank (Donnie Darko)",
+      "resumo": "O coelho do filme \"Donnie Darko\"."
+    },
+    "provisorio-14.jpg": {
+      "titulo": "Panda samurai",
+      "resumo": "Na foto, cicatrizado."
+    },
+    "provisorio-15.jpg": {
+      "titulo": "Águia"
+    },
+    "provisorio-16.jpg": {
+      "titulo": "Onça e tigre",
+      "resumo": "Na foto, cicatrizados."
+    },
+    "provisorio-17.jpg": {
+      "titulo": "Ronin"
+    },
+    "provisorio-18.jpg": {
+      "titulo": "Família",
+      "resumo": "Família de leões."
+    }
+  }
+}
