@@ -9,6 +9,7 @@
 //   src/assets/marca/logo.png      logo com fundo transparente
 //   public/favicon.png             ícone da aba (64 px)
 //   public/apple-touch-icon.png    ícone do iPhone (180 px, sobre o fundo do site)
+//   public/compartilhar.jpg        prévia do link nas redes (scripts/gerar-imagem-compartilhar.mjs)
 //
 // Quando o Silvio mandar a logo em alta resolução ou em vetor, basta rodar de novo.
 
@@ -54,3 +55,6 @@ console.log(`Logo preparada a partir de ${path.relative(RAIZ, entrada)} (${info.
 if (info.width < 400) {
   console.log('Aviso: o arquivo é pequeno. Serve para tamanhos pequenos (cabeçalho, menu, ícone); peça uma versão maior ou em vetor ao Silvio.');
 }
+
+// A prévia de compartilhamento usa a logo: gerar de novo junto.
+await import('./gerar-imagem-compartilhar.mjs');

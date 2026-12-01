@@ -18,7 +18,8 @@ Requer Node 20 (o da máquina de desenvolvimento). Sem Docker: o site é estáti
 | `npm run build` | Gera o site em `dist/` |
 | `npm run preview` | Serve o `dist/` (conferir o build antes de publicar) |
 | `npm run imagens` | Processa `originals/` e grava em `src/assets/portfolio/` (marca d'água, sem EXIF) |
-| `npm run logo` | Prepara a logo (fundo transparente e ícones do navegador) a partir de `originals/logo-insta.jpg`; aceita outro arquivo: `npm run logo -- caminho.png` |
+| `npm run logo` | Prepara a logo (fundo transparente e ícones do navegador) a partir de `originals/logo-insta.jpg` e refaz a imagem de compartilhamento; aceita outro arquivo: `npm run logo -- caminho.png` |
+| `npm run compartilhar` | Gera `public/compartilhar.jpg` (prévia do link nas redes) a partir da logo já preparada |
 | `npm run imagens:teste` | Gera imagens de teste. Com `-- --limpar` remove `teste-*.jpg` |
 
 **Atenção:** rodar `npm run build` com o `npm run dev` ligado desatualiza o cache de dependências do servidor de desenvolvimento (no navegador, erro 504 "Outdated Optimize Dep" e o Ampliar das fotos para de abrir). Depois do build, reiniciar o `npm run dev` (apagar `node_modules/.vite` garante). Mudanças no `<style>` de um componente às vezes também só aparecem depois de reiniciar; antes disso, vale tocar no arquivo de novo (`touch src/components/X.astro`), que costuma bastar.
@@ -111,7 +112,10 @@ O repositório é público e o risco real é cópia indevida das fotos. Portanto
 - Domínio: **`silviorealistictattoo.com.br`** (decisão do mantenedor em 2026-12-01), registrado na Hostinger em nome do Silvio, com o DNS gerenciado no painel da Hostinger: 4 registros A no `@` para os IPs do GitHub Pages e `www` em CNAME para `ronsjr.github.io` (o GitHub redireciona o `www` para o domínio sem `www`). O domínio fica em `site` no `astro.config.mjs` (sem `base`), em `public/CNAME` e nas configurações do Pages no GitHub. O endereço antigo (`https://ronsjr.github.io/silviorealistic/`) redireciona para o domínio.
 - Todos os links internos devem usar o helper `url()` de `src/lib/url.ts` (continua valendo se o site voltar a um subcaminho).
 - O domínio vence em 2028-03-01 e a renovação automática da Hostinger estava desligada em 2026-12-01.
-- Enquanto o site estiver em construção: `noindex` ligado (flag em `src/data/site.ts`). Desligar o `noindex` só no lançamento.
+- **Lançado em 2026-12-01**, com aprovação do Silvio: `noindex` desligado (flag em `src/data/site.ts`; `true` volta a bloquear os buscadores em todas as páginas). As páginas de erro têm `noindex` sempre.
+- **Buscadores**: `/sitemap.xml` (home e categorias nos três idiomas, cada uma com as versões nos outros idiomas) e `/robots.txt` (libera tudo e aponta o sitemap) são gerados no build por `src/pages/sitemap.xml.ts` e `src/pages/robots.txt.ts`; página ou categoria nova entra sozinha.
+- **Prévia ao compartilhar o link** (WhatsApp, Instagram, Facebook): `public/compartilhar.jpg`, 1200 x 630, com a logo e o nome em Cinzel sobre o fundo Tinta, conteúdo centralizado para caber no recorte quadrado do WhatsApp. Gerada por `npm run compartilhar` (o `npm run logo` também gera); as tags `og:image` e `og:url` ficam no `Base`. As redes guardam a prévia em cache, então uma imagem nova pode demorar a aparecer.
+- **Google Search Console**: o DNS do domínio tem um TXT `google-site-verification` de uma conta Google que não é a do mantenedor (anterior ao site). Não apagar (a conta dona perderia a verificação). Para usar o Search Console, verificar o domínio com a conta própria (outro TXT, que convive com esse) e enviar o `sitemap.xml`.
 - Plano B se o GitHub Pages não servir: **Cloudflare Pages** (aceita repositório privado).
 
 ## CMS
@@ -125,8 +129,8 @@ silviorealistic/
 ├── CLAUDE.md
 ├── memory/                  decisões e contexto (versionado, só conteúdo técnico)
 ├── originals/               fotos originais, LOCAL, ignorada pelo git
-├── scripts/                 processar-imagens.mjs, gerar-imagens-teste.mjs, preparar-logo.mjs, coletar-links-instagram.js (console do Chrome)
-├── public/                  favicon.png, apple-touch-icon.png, CNAME (domínio)
+├── scripts/                 processar-imagens.mjs, gerar-imagens-teste.mjs, preparar-logo.mjs, gerar-imagem-compartilhar.mjs, coletar-links-instagram.js (console do Chrome)
+├── public/                  favicon.png, apple-touch-icon.png, compartilhar.jpg (prévia nas redes), CNAME (domínio)
 └── src/
     ├── assets/marca/logo.png           logo do estúdio (fundo transparente)
     ├── assets/cursos/                  capas dos cursos (extraídas da Hotmart)
@@ -141,7 +145,7 @@ silviorealistic/
     ├── i18n/                idiomas.ts (idiomas e URLs), textos.ts (textos da interface), conteudo.ts (conteúdo traduzido)
     ├── layouts/Base.astro
     ├── lib/                 url.ts, portfolio.ts, lightbox.ts, carrossel.ts, encaixar.ts
-    ├── pages/               rotas curtas: index, trabalhos/[slug], 404; en/ (index, work/[slug], 404); es/ (index, trabajos/[slug], 404)
+    ├── pages/               rotas curtas: index, trabalhos/[slug], 404; en/ (index, work/[slug], 404); es/ (index, trabajos/[slug], 404); sitemap.xml.ts, robots.txt.ts
     └── styles/global.css    tokens e estilos base
 ```
 

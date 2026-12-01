@@ -64,6 +64,15 @@ const absoluto = (caminho: string) => new URL(caminho, Astro.site).href;
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descricao} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.nome} />
+    {!erro && <meta property="og:url" content={absoluto(alternativas[idioma])} />}
+    {/* Prévia ao compartilhar o link (gerada por scripts/gerar-imagem-compartilhar.mjs). */}
+    <meta property="og:image" content={absoluto(url('compartilhar.jpg'))} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.nome} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={configIdioma[idioma].og} />
     {
       idiomas

@@ -137,6 +137,11 @@ Fotos casadas com os posts por imagem (dHash, distância 0) e pela capa em alta 
 | Domínio | **`silviorealistictattoo.com.br`**, o que já estava registrado na Hostinger em nome do Silvio (revê a decisão de 2026-11-24) | O registro de um domínio novo direto no Registro.br foi recusado: o CPF do titular está sob a administração da Hostinger como provedor de serviços, e o Registro.br exige o mesmo provedor para todos os domínios de um titular. Usar o domínio existente evita trocar o provedor. |
 | DNS | No painel da Hostinger: 4 registros A no `@` (`185.199.108.153` a `185.199.111.153`), AAAA opcionais e `www` em CNAME para `ronsjr.github.io` | Configuração recomendada pelo GitHub Pages para domínio raiz com `www`. O GitHub redireciona o `www` para o domínio raiz. |
 | Configuração do site | `site` com o domínio, **sem `base`**, e `public/CNAME` | Com domínio próprio o site fica na raiz. No deploy por GitHub Actions o domínio vale pelas configurações do Pages; o `CNAME` fica como registro. |
+| GitHub | Domínio verificado na conta `ronsjr` e "Enforce HTTPS" ligado | A verificação impede que outra conta do GitHub use o domínio. |
+| Lançamento | `noindex` desligado, com aprovação do Silvio (site, textos e categorias) | As categorias viram endereços (`/trabalhos/<slug>/`); mudar depois quebra links já indexados, já que o GitHub Pages não faz redirecionamento. |
+| Prévia nas redes | `public/compartilhar.jpg` (1200 x 630): logo com o nome em Cinzel, como no cabeçalho, gerada por script (`npm run compartilhar`) | Pedido do mantenedor. Quase todo o público chega por links no WhatsApp e no Instagram, que mostravam a prévia sem imagem. O texto é desenhado pelo sharp (Pango), que não lê WOFF: o script converte a Cinzel do Fontsource para TTF. |
+| Sitemap e robots | Gerados por rotas próprias (`src/pages/sitemap.xml.ts`, `robots.txt.ts`), sem o `@astrojs/sitemap` | Reaproveitam os helpers de idioma (as mesmas URLs e hreflang das páginas) e não adicionam dependência que possa exigir Node mais novo. |
+| TXT do Google no DNS | Manter o `google-site-verification` existente | É de uma conta Google desconhecida (o código não revela o dono). Apagar tiraria a verificação dessa conta. O Search Console do site será verificado com outro TXT. |
 
 ## Pendências
 
@@ -147,5 +152,6 @@ Fotos casadas com os posts por imagem (dHash, distância 0) e pela capa em alta 
 - Retrato para a seção Sobre.
 - Revisão das traduções (inglês e espanhol) por alguém fluente, se o mantenedor quiser; hoje são do Claude.
 - Atendimento em outros idiomas: decidir se o site avisa que o atendimento é em português.
-- Domínio: ativar a renovação automática na Hostinger (vence em 2028-03-01) e, no lançamento, desligar o `noindex`.
+- Domínio: ativar a renovação automática na Hostinger (vence em 2028-03-01).
+- Search Console: verificar o domínio com a conta do mantenedor e enviar o `sitemap.xml`. Perguntar ao Silvio se ele sabe de que conta é o TXT do Google que já existe.
 - Node 20 saiu de suporte em abril de 2026. Quando o mantenedor decidir atualizar o Node da máquina, reavaliar a migração para o Astro mais recente.

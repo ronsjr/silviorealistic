@@ -12,9 +12,9 @@ export const site = {
   // Informado pelo mantenedor em 2026-11-29 (+55 21 98155-7164). Se ficar
   // vazio, o botão abre o WhatsApp com a mensagem pronta, sem destinatário.
   whatsapp: '5521981557164',
-  // Site em construção: bloqueia a indexação em buscadores.
-  // Mudar para false SÓ no lançamento.
-  noindex: true,
+  // true bloqueia a indexação em buscadores (meta robots noindex em todas as
+  // páginas). Desligado no lançamento, em 2026-12-01.
+  noindex: false,
 };
 
 /** Link do WhatsApp com a mensagem pronta (no idioma da página). */
