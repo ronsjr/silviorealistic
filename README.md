@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost:4321/silviorealistic/. Requer Node 20.3 ou superior. Mais detalhes em [CLAUDE.md](CLAUDE.md).
+Abra http://localhost:4321/. Requer Node 20.3 ou superior. Mais detalhes em [CLAUDE.md](CLAUDE.md).
 
 ## Direitos
 

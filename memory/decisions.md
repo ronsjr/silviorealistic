@@ -19,7 +19,7 @@ Registro das decisões e do motivo. Conteúdo estritamente técnico (o repositó
 | Contato | Botões de WhatsApp (não flutuantes, cheio com hover invertido) e link do Instagram | Sem formulário nem backend. |
 | Volume | Algumas centenas de fotos, sem passar disso | Cabe no limite do GitHub Pages. |
 | CMS | Adiar; avaliar Pages CMS ou Sveltia CMS | Conteúdo já fica em arquivos. Um CMS que envie fotos direto ao repo pularia marca d'água e remoção de EXIF. |
-| Domínio | **Será registrado um domínio novo, depois.** O `silviorealistictattoo.com.br` (estacionado na Hostinger) **não será usado** | Usar `site` + `base` agora; ao registrar o novo, apontar o DNS para o GitHub Pages. |
+| Domínio | **Será registrado um domínio novo, depois.** O `silviorealistictattoo.com.br` (estacionado na Hostinger) **não será usado** (revisto em 2026-12-01: ver "Domínio" abaixo) | Usar `site` + `base` agora; ao registrar o novo, apontar o DNS para o GitHub Pages. |
 
 ## 2026-11-24 — Direção visual e implementação
 
@@ -130,6 +130,14 @@ Fotos casadas com os posts por imagem (dHash, distância 0) e pela capa em alta 
 | Encaixe de textos | O ajuste de fonte dos tiles virou `src/lib/encaixar.ts`, usado também na faixa de patrocínio (papel e link numa linha) | Pedido do mantenedor: as traduções podem ser mais longas e precisam caber sozinhas. |
 | CMS | Não haverá | Decisão do mantenedor. |
 
+## 2026-12-01 — Domínio
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Domínio | **`silviorealistictattoo.com.br`**, o que já estava registrado na Hostinger em nome do Silvio (revê a decisão de 2026-11-24) | O registro de um domínio novo direto no Registro.br foi recusado: o CPF do titular está sob a administração da Hostinger como provedor de serviços, e o Registro.br exige o mesmo provedor para todos os domínios de um titular. Usar o domínio existente evita trocar o provedor. |
+| DNS | No painel da Hostinger: 4 registros A no `@` (`185.199.108.153` a `185.199.111.153`), AAAA opcionais e `www` em CNAME para `ronsjr.github.io` | Configuração recomendada pelo GitHub Pages para domínio raiz com `www`. O GitHub redireciona o `www` para o domínio raiz. |
+| Configuração do site | `site` com o domínio, **sem `base`**, e `public/CNAME` | Com domínio próprio o site fica na raiz. No deploy por GitHub Actions o domínio vale pelas configurações do Pages; o `CNAME` fica como registro. |
+
 ## Pendências
 
 - Texto da marca d'água definitivo.
@@ -139,5 +147,5 @@ Fotos casadas com os posts por imagem (dHash, distância 0) e pela capa em alta 
 - Retrato para a seção Sobre.
 - Revisão das traduções (inglês e espanhol) por alguém fluente, se o mantenedor quiser; hoje são do Claude.
 - Atendimento em outros idiomas: decidir se o site avisa que o atendimento é em português.
-- Registrar o domínio novo e conectar ao GitHub Pages.
+- Domínio: ativar a renovação automática na Hostinger (vence em 2028-03-01) e, no lançamento, desligar o `noindex`.
 - Node 20 saiu de suporte em abril de 2026. Quando o mantenedor decidir atualizar o Node da máquina, reavaliar a migração para o Astro mais recente.

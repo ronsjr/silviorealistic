@@ -14,7 +14,7 @@ Requer Node 20 (o da máquina de desenvolvimento). Sem Docker: o site é estáti
 | Comando | O que faz |
 |---|---|
 | `npm install` | Instala as dependências |
-| `npm run dev` | Servidor local com recarga automática: http://localhost:4321/silviorealistic/ |
+| `npm run dev` | Servidor local com recarga automática: http://localhost:4321/ |
 | `npm run build` | Gera o site em `dist/` |
 | `npm run preview` | Serve o `dist/` (conferir o build antes de publicar) |
 | `npm run imagens` | Processa `originals/` e grava em `src/assets/portfolio/` (marca d'água, sem EXIF) |
@@ -107,9 +107,10 @@ O repositório é público e o risco real é cópia indevida das fotos. Portanto
 ## Hospedagem e deploy
 
 - **GitHub Pages**, com deploy por GitHub Actions (`.github/workflows/deploy.yml`) a cada push na `main`.
-- **Publicar só com aprovação (regra obrigatória)**: como o push na `main` vai direto para produção, o Claude **não faz commit nem push sem o "pode publicar" explícito do mantenedor**, a cada rodada de alterações (uma aprovação não vale para a próxima). Fluxo: alterar os arquivos → deixar o `npm run dev` rodando e passar o link local (http://localhost:4321/silviorealistic/) → o mantenedor confere → ajustes, se houver → após a aprovação, `npm run build` para garantir que o build passa, depois commit e push. Para conferir o resultado final igual ao de produção: `npm run build` + `npm run preview`.
-- URL provisória: `https://ronsjr.github.io/silviorealistic/`. Por isso o `astro.config.mjs` usa `site` e `base`. Todos os links internos devem usar o helper `url()` de `src/lib/url.ts`.
-- Domínio: **ainda não existe**; será registrado um novo depois. O `silviorealistictattoo.com.br` (estacionado na Hostinger) **não será usado**. Ao conectar o novo: criar `public/CNAME`, ajustar `site`, remover `base` e apontar o DNS.
+- **Publicar só com aprovação (regra obrigatória)**: como o push na `main` vai direto para produção, o Claude **não faz commit nem push sem o "pode publicar" explícito do mantenedor**, a cada rodada de alterações (uma aprovação não vale para a próxima). Fluxo: alterar os arquivos → deixar o `npm run dev` rodando e passar o link local (http://localhost:4321/) → o mantenedor confere → ajustes, se houver → após a aprovação, `npm run build` para garantir que o build passa, depois commit e push. Para conferir o resultado final igual ao de produção: `npm run build` + `npm run preview`.
+- Domínio: **`silviorealistictattoo.com.br`** (decisão do mantenedor em 2026-12-01), registrado na Hostinger em nome do Silvio, com o DNS gerenciado no painel da Hostinger: 4 registros A no `@` para os IPs do GitHub Pages e `www` em CNAME para `ronsjr.github.io` (o GitHub redireciona o `www` para o domínio sem `www`). O domínio fica em `site` no `astro.config.mjs` (sem `base`), em `public/CNAME` e nas configurações do Pages no GitHub. O endereço antigo (`https://ronsjr.github.io/silviorealistic/`) redireciona para o domínio.
+- Todos os links internos devem usar o helper `url()` de `src/lib/url.ts` (continua valendo se o site voltar a um subcaminho).
+- O domínio vence em 2028-03-01 e a renovação automática da Hostinger estava desligada em 2026-12-01.
 - Enquanto o site estiver em construção: `noindex` ligado (flag em `src/data/site.ts`). Desligar o `noindex` só no lançamento.
 - Plano B se o GitHub Pages não servir: **Cloudflare Pages** (aceita repositório privado).
 
@@ -125,7 +126,7 @@ silviorealistic/
 ├── memory/                  decisões e contexto (versionado, só conteúdo técnico)
 ├── originals/               fotos originais, LOCAL, ignorada pelo git
 ├── scripts/                 processar-imagens.mjs, gerar-imagens-teste.mjs, preparar-logo.mjs, coletar-links-instagram.js (console do Chrome)
-├── public/                  favicon.png, apple-touch-icon.png (e CNAME no futuro)
+├── public/                  favicon.png, apple-touch-icon.png, CNAME (domínio)
 └── src/
     ├── assets/marca/logo.png           logo do estúdio (fundo transparente)
     ├── assets/cursos/                  capas dos cursos (extraídas da Hotmart)
