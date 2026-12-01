@@ -5,17 +5,21 @@
   "logo": "../../assets/patrocinio/intenze.png",
   "link": "https://www.instagram.com/intenzebrazil/p/DLzrqEUsM5n/",
   "rotuloLink": "Ver no Instagram da Intenze Brasil",
+  "linkMarca": "https://www.instagram.com/intenzetattooink/",
+  "rotuloLinkMarca": "Conheça a Intenze",
   "ordem": 1,
   "traducoes": {
     "en": {
       "papel": "Pro Team Artist",
       "descricao": "Silvio is part of the team of artists sponsored by Intenze Tattoo Ink.",
-      "rotuloLink": "See it on Intenze Brasil's Instagram"
+      "rotuloLink": "See it on Intenze Brasil's Instagram",
+      "rotuloLinkMarca": "Discover Intenze"
     },
     "es": {
       "papel": "Artista Pro Team",
       "descricao": "Silvio forma parte del equipo de artistas patrocinados por Intenze Tattoo Ink.",
-      "rotuloLink": "Ver en el Instagram de Intenze Brasil"
+      "rotuloLink": "Ver en el Instagram de Intenze Brasil",
+      "rotuloLinkMarca": "Conoce Intenze"
     }
   }
 }

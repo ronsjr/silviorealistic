@@ -80,14 +80,17 @@ const patrocinios = defineCollection({
       papel: z.string(), // ex.: "Artista Pro Team"
       descricao: z.string(),
       logo: image(),
-      link: z.string().url(),
+      link: z.string().url(), // prova do patrocínio (ex.: post da marca)
       rotuloLink: z.string(),
+      linkMarca: z.string().url().optional(), // perfil ou site da marca ("Conheça a ...")
+      rotuloLinkMarca: z.string().optional(),
       ordem: z.number(),
       traducoes: traducoes(
         z.object({
           papel: z.string(),
           descricao: z.string(),
           rotuloLink: z.string(),
+          rotuloLinkMarca: z.string().optional(),
         }),
       ),
     }),

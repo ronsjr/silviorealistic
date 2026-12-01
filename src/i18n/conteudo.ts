@@ -104,6 +104,12 @@ export function textosDoCurso(curso: CollectionEntry<'cursos'>, idioma: Idioma) 
 
 /** Patrocínio no idioma da página. */
 export function textosDoPatrocinio(patrocinio: CollectionEntry<'patrocinios'>, idioma: Idioma) {
-  const { papel, descricao, rotuloLink, traducoes } = patrocinio.data;
-  return traducao(traducoes, idioma, `patrocínio "${patrocinio.id}"`) ?? { papel, descricao, rotuloLink };
+  const { papel, descricao, rotuloLink, rotuloLinkMarca, traducoes } = patrocinio.data;
+  const onde = `patrocínio "${patrocinio.id}"`;
+  const traduzido = traducao(traducoes, idioma, onde);
+  if (!traduzido) return { papel, descricao, rotuloLink, rotuloLinkMarca };
+  if (rotuloLinkMarca && !traduzido.rotuloLinkMarca) {
+    avisar(`${onde}: sem "rotuloLinkMarca" em "${idioma}"; usando o português.`);
+  }
+  return { ...traduzido, rotuloLinkMarca: traduzido.rotuloLinkMarca ?? rotuloLinkMarca };
 }

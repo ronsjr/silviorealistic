@@ -5,8 +5,10 @@
 // uma marca, então a faixa já aceita várias: uma por linha no celular, lado a
 // lado a partir de 48rem.
 // Logo oficial de cada marca, com as cores originais (não recolorir).
-// O papel e o link ficam numa linha só; se a tradução não couber, a fonte
+// O papel e cada link ficam numa linha só; se a tradução não couber, a fonte
 // daquele texto diminui (src/lib/encaixar.ts), como nos tiles das categorias.
+// Dois links: a prova do patrocínio ("link") e, opcional, o perfil da marca
+// ("linkMarca", ex.: "Conheça a Intenze").
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import { idiomaDe } from '../i18n/idiomas';
@@ -39,9 +41,16 @@ const patrocinios = (await getCollection('patrocinios'))
               <div class="texto">
                 <p class="papel encaixa">{patrocinio.papel}</p>
                 <p class="descricao">{patrocinio.descricao}</p>
-                <a class="link encaixa" href={patrocinio.link} target="_blank" rel="noopener noreferrer">
-                  {patrocinio.rotuloLink}
-                </a>
+                <div class="links">
+                  <a class="link encaixa" href={patrocinio.link} target="_blank" rel="noopener noreferrer">
+                    {patrocinio.rotuloLink}
+                  </a>
+                  {patrocinio.linkMarca && patrocinio.rotuloLinkMarca && (
+                    <a class="link encaixa" href={patrocinio.linkMarca} target="_blank" rel="noopener noreferrer">
+                      {patrocinio.rotuloLinkMarca}
+                    </a>
+                  )}
+                </div>
               </div>
             </li>
           ))}
@@ -118,6 +127,20 @@ const patrocinios = (await getCollection('patrocinios'))
     color: var(--nevoa);
     font-size: var(--t-sm);
     line-height: 1.45;
+  }
+
+  /* Os links (prova do patrocínio e "Conheça a ...") ficam lado a lado quando
+     cabem; senão, um embaixo do outro. Cada um continua numa linha só. */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+    justify-self: stretch;
+    min-width: 0;
+  }
+
+  .links .link {
+    min-width: 0;
   }
 
   /* Link de texto com área de toque de 44 px. */

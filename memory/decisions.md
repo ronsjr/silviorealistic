@@ -111,6 +111,7 @@ Fotos casadas com os posts por imagem (dHash, distância 0) e pela capa em alta 
 | Prova do Pro Team | Link para o post da `@intenzebrazil` de 07/07/2025 ("Tattoos feitas pelos nossos artistas Pro Team"), em coautoria com o Silvio | Confirmação vinda da própria marca. Nos posts do Silvio, 76 de 99 legendas citam a Intenze (2021 a 2026), com "patrocínio" e #intenzeproteam. Na internet não há página pública do programa nem lista de artistas. |
 | Logo | Versão branca oficial do rodapé de intenzetattooink.com (403 x 92 px depois de cortar a margem transparente), cores originais mantidas | O Silvio tem autorização da marca. O site oficial foi achado pelo Linktree da conta `@intenzetattooink` (o domínio intenzeink.com está à venda). Não recolorir: marcas costumam vetar logo alterado. |
 | Outras marcas das legendas | Cheyenne (máquina), Kwadron (agulhas), Tropical Derme e Rattori ficam de fora | Só a Intenze aparece como patrocínio nas legendas; outras só com confirmação do Silvio. |
+| "Conheça a Intenze" (2026-12-01) | Segundo link na faixa, para o Instagram oficial da marca (`@intenzetattooink`, Intenze USA), sem os parâmetros de rastreamento do link recebido. Campos opcionais `linkMarca` e `rotuloLinkMarca` (traduzido: "Discover Intenze", "Conoce Intenze"). Fica depois do link da prova; os dois lado a lado quando cabem | Pedido do mantenedor, que indicou a conta. O link da `@intenzebrazil` continua como prova do Pro Team. |
 
 ## 2026-11-29 — Site em três idiomas
 
